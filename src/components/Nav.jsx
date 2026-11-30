@@ -110,11 +110,8 @@ export default function Nav({ logoVariant = 'default', links = LINKS, contactLab
   const closeMobile = () => setMobileOpen(false);
   return (
     <motion.header
-      className={`nav${mobileOpen ? ' is-open' : ''}`}
-      style={{ width: navW }}
-      initial={{ y: -70, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: EASE_MODAL, delay: 0.1 }}
+      className={`nav enter${mobileOpen ? ' is-open' : ''}`}
+      style={{ width: navW, '--enter-y': '-70px', '--enter-dur': '0.7s', '--enter-delay': '0.1s' }}
     >
       <div className="nav__pill">
         <a className="nav__brand" href="#home" rel="home" aria-label="Rush, torna all'inizio" onClick={closeMobile}>

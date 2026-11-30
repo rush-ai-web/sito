@@ -529,6 +529,24 @@ main {
   z-index: 0;
 }
 
+/* Entrate della prima schermata in CSS puro: partono al primo paint
+   dell'HTML prerenderizzato, senza aspettare JS e idratazione. Con Motion
+   la pagina restava ferma finché il JS non arrivava e poi si "svegliava"
+   di colpo. `translate` si somma ai transform esistenti; fill backwards
+   rilascia le proprietà a fine entrata (hover e layout di Motion restano). */
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    translate: 0 var(--enter-y, 22px);
+  }
+}
+.enter {
+  animation: enterUp var(--enter-dur, 0.62s) cubic-bezier(0.16, 1, 0.3, 1) var(--enter-delay, 0s) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter { animation: none; }
+}
+
 /* Pause offscreen decorative loops, not Motion's one-shot entrances. */
 [data-entrance] {
   /* A moving entrance must not become the browser's scroll anchor. */
@@ -559,6 +577,12 @@ main {
 .page-hidden *::before,
 .page-hidden *::after {
   animation-play-state: paused !important;
+}
+/* Le entrate CSS sono one-shot: non vanno sospese quando warmup marca
+   la sezione come inattiva prima della prima risposta dell'observer. */
+[data-motion-active] .enter,
+.enter {
+  animation-play-state: running !important;
 }
 
 .aurora {

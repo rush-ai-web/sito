@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useReducedMotion } from '../lib/preferences';
 import { ArrowDown, Sparkles, Link2, Database, Lightbulb } from 'lucide-react';
 import HeroScene from './HeroScene';
-import { wordUp, fadeUp, EASE_MODAL } from '../lib/motion';
+import { EASE_MODAL } from '../lib/motion';
 import { useAnimationActivity } from '../lib/hooks';
 
 /* titolo principale, fisso */
@@ -52,15 +52,12 @@ export function OutcomeTicker() {
 function Word({ w, i }) {
   return (
     <span className="hero__word">
-      <motion.span
-        style={{ display: 'inline-block' }}
-        variants={wordUp}
-        custom={i}
-        initial="hidden"
-        animate="show"
+      <span
+        className="enter"
+        style={{ display: 'inline-block', '--enter-y': '0.42em', '--enter-dur': '0.75s', '--enter-delay': `${0.06 + i * 0.055}s` }}
       >
       {w}{' '}
-      </motion.span>
+      </span>
     </span>
   );
 }
@@ -102,18 +99,13 @@ function RotatingSlot() {
 
   return (
     <motion.span
-      className="hero__pill"
+      className="hero__pill enter"
+      style={{ '--enter-y': '10px', '--enter-dur': '0.75s', '--enter-delay': '0.35s' }}
       layout={layoutReady}
       ref={slotRef}
-      initial={reduce ? false : { opacity: 0, y: 10 }}
-      animate={reduce ? {} : { opacity: 1, y: 0 }}
-      transition={{
-        opacity: { duration: 0.7, ease: EASE_MODAL, delay: 0.35 },
-        y: { duration: 0.75, ease: EASE_MODAL, delay: 0.35 },
-        layout: { type: 'spring', damping: 32, stiffness: 240 },
-      }}
+      transition={{ layout: { type: 'spring', damping: 32, stiffness: 240 } }}
     >
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={i}
           className="hero__pill-in"
@@ -180,13 +172,7 @@ export default function Hero() {
       <span className="hero__aurora" aria-hidden="true" />
 
       <div className="wrap hero__wrap">
-        <motion.div
-          className="hero__logo-eyebrow"
-          variants={fadeUp}
-          custom={0}
-          initial="hidden"
-          animate="show"
-        >
+        <div className="hero__logo-eyebrow enter">
           <img
             src="./rush-logo.png"
             srcSet="./rush-logo-192.png 192w, ./rush-logo-320.png 320w, ./rush-logo.png 800w"
@@ -207,7 +193,7 @@ export default function Hero() {
             loading="eager"
             className="hero__logo-img hero__logo-img--d"
           />
-        </motion.div>
+        </div>
 
         <h1 className="hero__title" aria-label="Rush AI - Il centralizzatore operativo che integra l’AI">
           <span className="hero__line">
@@ -221,25 +207,13 @@ export default function Hero() {
           </span>
         </h1>
 
-        <motion.p
-          className="hero__note"
-          variants={fadeUp}
-          custom={0}
-          initial="hidden"
-          animate="show"
-        >
+        <p className="hero__note enter">
           <strong>Rush AI: un sistema che si adatta alla tua azienda.</strong>{' '}
           <br className="hero-note-break hero-note-break--home" />
           Collega processi e strumenti e automatizza il lavoro ripetitivo.
-        </motion.p>
+        </p>
 
-        <motion.div
-          className="btn-row hero__cta"
-          variants={fadeUp}
-          custom={9}
-          initial="hidden"
-          animate="show"
-        >
+        <div className="btn-row hero__cta enter" style={{ '--enter-delay': '0.54s' }}>
           <a className="btn btn--hero btn--accent" href="#contatti">
             Parliamo della tua attività
             <span className="btn__badge">
@@ -252,20 +226,18 @@ export default function Hero() {
               <ArrowDown size={16} strokeWidth={2.2} />
             </span>
           </a>
-        </motion.div>
+        </div>
       </div>
 
-      <motion.div
-        className="hero__stage"
-        initial={{ opacity: 0, transform: 'translateY(44px)' }}
-        animate={{ opacity: 1, transform: 'none' }}
-        transition={{ duration: 1, ease: EASE_MODAL, delay: 0.4 }}
+      <div
+        className="hero__stage enter"
+        style={{ '--enter-y': '44px', '--enter-dur': '1s', '--enter-delay': '0.4s' }}
       >
         <span className="hero__beam" aria-hidden="true" />
         <div className="wrap">
           <HeroScene />
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
