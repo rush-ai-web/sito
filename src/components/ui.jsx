@@ -2,9 +2,8 @@ import { createContext, forwardRef, useContext, useMemo, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Entrance } from './Entrance';
 import { fadeUp, inView } from '../lib/motion';
-import { useIsMobile } from '../lib/hooks';
+import { useIsMobile, useThemeValue } from '../lib/hooks';
 
-export const ThemeCtx = createContext('light');
 const SectionMotionCtx = createContext('up');
 const EntranceGroupCtx = createContext(null);
 
@@ -51,7 +50,7 @@ export function Section({
   className = '',
   children,
 }) {
-  const theme = useContext(ThemeCtx);
+  const theme = useThemeValue();
   /* niente più alternanza chiaro/scuro: ogni sezione segue il tema.
      `invert` resta accettato come prop per non rompere i call-site, ma
      non cambia più tono né sfondo - lo stravolgimento aurora vive su un

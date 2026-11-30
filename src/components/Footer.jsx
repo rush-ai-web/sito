@@ -1,5 +1,4 @@
-import { useContext } from 'react';
-import { ThemeCtx } from './ui';
+import { useThemeValue } from '../lib/hooks';
 
 const COLONNE = [
   [
@@ -26,7 +25,7 @@ const COLONNE = [
 ];
 
 export default function Footer({ logoVariant = 'default', columns = COLONNE }) {
-  const theme = useContext(ThemeCtx);
+  const theme = useThemeValue();
   const isRisto = logoVariant === 'ristorazione';
   const logoSrc = isRisto
     ? theme === 'dark' ? './rush-logo-orange-dark.webp' : './rush-logo-orange.webp'

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useAppReady, useTheme, useSmoothScroll } from './lib/hooks';
-import { ThemeCtx } from './components/ui';
+import { useAppReady, useSmoothScroll } from './lib/hooks';
 import BootScreen from './components/BootScreen';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
@@ -20,7 +19,6 @@ import Fab from './components/Fab';
 import ThemeSwitch from './components/ThemeSwitch';
 
 export default function App() {
-  const [theme, toggleTheme] = useTheme();
   const prepared = useAppReady();
   const [visible, setVisible] = useState(true);
   useSmoothScroll(visible);
@@ -40,7 +38,7 @@ export default function App() {
   }, [prepared]);
 
   return (
-    <ThemeCtx.Provider value={theme}>
+    <>
       {!visible ? <BootScreen /> : null}
       {prepared ? (
         <div className={`site-shell${visible ? ' is-visible' : ''}`} aria-hidden={visible ? undefined : true}>
@@ -92,10 +90,10 @@ export default function App() {
         <Cta />
       </main>
       <Fab page="home" />
-      <ThemeSwitch theme={theme} onToggle={toggleTheme} />
+      <ThemeSwitch />
       <Footer />
         </div>
       ) : null}
-    </ThemeCtx.Provider>
+    </>
   );
 }

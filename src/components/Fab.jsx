@@ -1,10 +1,10 @@
-import { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, Sparkles, X } from 'lucide-react';
 import { DUR, EASE_MODAL } from '../lib/motion';
 import { useHotkey, useIsMobile } from '../lib/hooks';
 import { watchBackToTop } from '../lib/scrollControls';
-import { ThemeCtx } from './ui';
+import { useThemeValue } from '../lib/hooks';
 
 /* stesso endpoint del form di contatto: /chat e /chat-summary vivono
    sullo stesso Worker, vedi worker/index.js e worker/README.md. */
@@ -117,7 +117,7 @@ const SUGGESTS = {
 };
 
 export default function Fab({ page = 'home' }) {
-  const theme = useContext(ThemeCtx);
+  const theme = useThemeValue();
   const logoSrc = LOGO[page]?.[theme === 'dark' ? 'dark' : 'light'] || LOGO.home.light;
   const suggests = SUGGESTS[page] || SUGGESTS.home;
   const triggerLabel = page === 'ristorazione' ? 'Chiedi a RUSH' : 'Chiedi a Rush';

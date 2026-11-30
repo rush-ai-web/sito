@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { animate, useInView } from 'framer-motion';
 import { useMediaQuery, useReducedMotion } from './preferences';
 import { warmupScroll } from './warmup';
@@ -91,62 +91,64 @@ export function useSceneEntrancePause() {
   return ref;
 }
 
-/* ---------- Tema: light di default, dark alla pari ---------- */
-export function useTheme() {
-  /* tema del sistema (impostazione del dispositivo/browser) */
-  const systemTheme = () =>
-    typeof window !== 'undefined' &&
-    window.matchMedia &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
+/* ---------- Tema: light di default, dark alla pari ----------
+   Store esterno a React. Lo script inline nel <head> scrive data-theme prima
+   del primo paint; qui lo si legge e ci si abbona. Niente stato in App: al
+   passaggio a dark dopo l'idratazione si aggiornano solo i componenti che
+   usano il tema, non l'intera pagina in un unico task sincrono. */
+const themeListeners = new Set();
+let watchingSystem = false;
 
-  /* Lo script inline nel <head> ha già scritto data-theme prima del primo
-     paint. React parte da 'light' come l'HTML prerenderizzato (idratazione
-     coerente) e poi legge quel valore, senza riscrivere l'attributo: ogni
-     scrittura su <html> ricalcola lo stile dell'intera pagina. */
-  const [theme, setTheme] = useState('light');
+const savedTheme = () => {
+  try {
+    const saved = localStorage.getItem('rush-theme');
+    return saved === 'light' || saved === 'dark' ? saved : null;
+  } catch {
+    return null;
+  }
+};
+const systemTheme = () =>
+  window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
-  const applyTheme = (next) => {
-    const root = document.documentElement;
-    if (root.getAttribute('data-theme') !== next) root.setAttribute('data-theme', next);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#17171A' : '#FAFAF9');
-    setTheme(next);
-  };
+function readTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  return current === 'dark' ? 'dark' : 'light';
+}
 
-  const isomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
-  isomorphicLayoutEffect(() => {
-    const current = document.documentElement.getAttribute('data-theme');
-    if (current === 'light' || current === 'dark') {
-      setTheme(current);
-      return;
-    }
-    let saved = null;
-    try { saved = window.localStorage.getItem('rush-theme'); } catch { /* storage bloccato */ }
-    applyTheme(saved === 'light' || saved === 'dark' ? saved : systemTheme());
-  }, []);
+function applyTheme(next) {
+  const root = document.documentElement;
+  if (root.getAttribute('data-theme') !== next) root.setAttribute('data-theme', next);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', next === 'dark' ? '#17171A' : '#FAFAF9');
+  themeListeners.forEach((listener) => listener());
+}
 
+function subscribeTheme(listener) {
+  if (!document.documentElement.hasAttribute('data-theme')) {
+    applyTheme(savedTheme() || systemTheme());
+  }
   /* finché l'utente NON ha scelto a mano, il sito segue in tempo reale le
      impostazioni del dispositivo (chiaro/scuro) */
-  useEffect(() => {
-    let saved = null;
-    try { saved = localStorage.getItem('rush-theme'); } catch { /* storage bloccato */ }
-    if (saved === 'light' || saved === 'dark') return undefined;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => applyTheme(mq.matches ? 'dark' : 'light');
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
+  if (!watchingSystem) {
+    watchingSystem = true;
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light');
+    });
+  }
+  themeListeners.add(listener);
+  return () => themeListeners.delete(listener);
+}
 
-  const toggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    /* scelta manuale: da ora in poi vince sulle impostazioni del sistema */
-    try { localStorage.setItem('rush-theme', next); } catch { /* storage bloccato */ }
-    applyTheme(next);
-  };
+/* 'light' lato server e in idratazione, come l'HTML prerenderizzato. */
+export function useThemeValue() {
+  return useSyncExternalStore(subscribeTheme, readTheme, () => 'light');
+}
 
-  return [theme, toggle];
+export function toggleTheme() {
+  const next = readTheme() === 'dark' ? 'light' : 'dark';
+  /* scelta manuale: da ora in poi vince sulle impostazioni del sistema */
+  try { localStorage.setItem('rush-theme', next); } catch { /* storage bloccato */ }
+  applyTheme(next);
 }
 
 /* ---------- Numeri in formato italiano ----------

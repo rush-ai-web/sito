@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Moon, Sun } from 'lucide-react';
 import { EASE_MODAL } from '../lib/motion';
+import { toggleTheme, useThemeValue } from '../lib/hooks';
 
-export default function ThemeSwitch({ theme, onToggle }) {
-  const isDark = theme === 'dark';
+export default function ThemeSwitch() {
+  const isDark = useThemeValue() === 'dark';
   /* icona mostrata = destinazione del click (opposto del tema attuale):
      in light → luna (passa al dark), in dark → sole (passa al light) */
   const Icon = isDark ? Sun : Moon;
@@ -11,7 +12,7 @@ export default function ThemeSwitch({ theme, onToggle }) {
   return (
     <motion.button
       className="tsw"
-      onClick={onToggle}
+      onClick={toggleTheme}
       initial={{ opacity: 0, transform: 'translateY(24px) scale(1)' }}
       animate={{ opacity: 1, transform: 'translateY(0px) scale(1)' }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 1.2 }}

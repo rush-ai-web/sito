@@ -1,7 +1,8 @@
 import { Entrance } from './Entrance';
-import { useContext, useRef } from 'react';
+import { useRef } from 'react';
 import { ArrowRight, UtensilsCrossed, Boxes, Coins, Users, Megaphone, Check } from 'lucide-react';
-import { Section, Pill, ThemeCtx } from './ui';
+import { Section, Pill } from './ui';
+import { useThemeValue } from '../lib/hooks';
 import { EASE_MODAL, inView } from '../lib/motion';
 
 const VANTAGGI = [
@@ -24,7 +25,7 @@ const INCLUSO = [
 ];
 
 export default function Ristorazione() {
-  const theme = useContext(ThemeCtx);
+  const theme = useThemeValue();
   const cardRef = useRef(null);
   /* La card è volutamente inversa rispetto alla pagina. */
   const logoSrc = theme === 'dark'

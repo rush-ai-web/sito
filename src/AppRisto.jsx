@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useAppReady, useTheme, useSmoothScroll } from './lib/hooks';
-import { ThemeCtx } from './components/ui';
+import { useAppReady, useSmoothScroll } from './lib/hooks';
 import BootScreen from './components/BootScreen';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
@@ -65,7 +64,6 @@ function BootWrap() {
 }
 
 export default function AppRisto() {
-  const [theme, toggleTheme] = useTheme();
   const prepared = useAppReady();
   const [visible, setVisible] = useState(true);
   useSmoothScroll(visible);
@@ -85,7 +83,7 @@ export default function AppRisto() {
   }, [prepared]);
 
   return (
-    <ThemeCtx.Provider value={theme}>
+    <>
       {/* tutta la pagina vive nello scope arancione del verticale
           ristorazione: bottoni, chip, bulb e logo si ricolorano da soli. */}
       <div className="risto-orange">
@@ -119,11 +117,11 @@ export default function AppRisto() {
               <CtaRisto />
             </main>
             <Fab page="ristorazione" />
-            <ThemeSwitch theme={theme} onToggle={toggleTheme} />
+            <ThemeSwitch />
             <Footer logoVariant="ristorazione" columns={FOOTER_COLUMNS} />
           </div>
         ) : null}
       </div>
-    </ThemeCtx.Provider>
+    </>
   );
 }
