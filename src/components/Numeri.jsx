@@ -60,7 +60,7 @@ export default function Numeri() {
       <Head
         className="head--wide-summary"
         icon={TrendingUp}
-        label="Obiettivi tipici"
+        label="Risultati"
         title={<>MENO TEMPO A RINCORRERE DATI, PIÙ SPAZIO PER GUIDARE L’ATTIVITÀ</>}
         sub="Tempo recuperato, meno inserimenti manuali e informazioni più accessibili: il valore della centralizzazione si misura nel lavoro di ogni giorno."
       />
@@ -70,9 +70,6 @@ export default function Numeri() {
           <Kpi key={k.label} {...k} />
         ))}
       </Group>
-      <p className="t-small" style={{ opacity: 0.7, marginTop: 'var(--s-2)' }}>
-        Valori indicativi, basati sugli obiettivi di progetto: pubblicheremo i primi dati reali dei clienti appena disponibili.
-      </p>
 
       {!isMobile && (
         <div style={{ marginTop: 'var(--s-block)' }}>
