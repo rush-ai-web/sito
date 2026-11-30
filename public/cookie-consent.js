@@ -141,11 +141,12 @@
   .rc-card { padding: 16px; border-radius: 16px; }
   .rc-btn { min-width: 0; }
 }
-:root { --rc-bg: #fcfcfc; --rc-text: #1d1d1f; --rc-text-2: #3b3b3d; --rc-border: rgba(0,0,0,.12); --rc-accent: #416bdb; --rc-btn-fill: #1d1d1f; --rc-btn-ink: #ffffff; }
+/* Banner in contrasto col tema: scuro sul sito chiaro, chiaro sul sito scuro. */
+:root { --rc-bg: #1b1b1d; --rc-text: #f5f5f7; --rc-text-2: #e1e1e1; --rc-border: rgba(255,255,255,.14); --rc-accent: #5b7fe0; --rc-btn-fill: #f5f5f7; --rc-btn-ink: #1d1d1f; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { --rc-bg: #1b1b1d; --rc-text: #f5f5f7; --rc-text-2: #e1e1e1; --rc-border: rgba(255,255,255,.14); --rc-accent: #5b7fe0; --rc-btn-fill: #f5f5f7; --rc-btn-ink: #1d1d1f; }
+  :root:not([data-theme='light']) { --rc-bg: #fcfcfc; --rc-text: #1d1d1f; --rc-text-2: #3b3b3d; --rc-border: rgba(0,0,0,.12); --rc-accent: #416bdb; --rc-btn-fill: #1d1d1f; --rc-btn-ink: #ffffff; }
 }
-:root[data-theme='dark'] { --rc-bg: #1b1b1d; --rc-text: #f5f5f7; --rc-text-2: #e1e1e1; --rc-border: rgba(255,255,255,.14); --rc-accent: #5b7fe0; --rc-btn-fill: #f5f5f7; --rc-btn-ink: #1d1d1f; }
+:root[data-theme='dark'] { --rc-bg: #fcfcfc; --rc-text: #1d1d1f; --rc-text-2: #3b3b3d; --rc-border: rgba(0,0,0,.12); --rc-accent: #416bdb; --rc-btn-fill: #1d1d1f; --rc-btn-ink: #ffffff; }
 `;
 
   function injectStyle() {
