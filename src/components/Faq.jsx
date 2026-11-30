@@ -34,7 +34,7 @@ export const FAQ_DATA = {
   processo: [
     {
       q: 'Quanto tempo ci vuole per partire?',
-      a: "Un primo modulo operativo è tipicamente pronto in 4-8 settimane dall'analisi. Non aspetti mesi prima di vedere qualcosa: rilasciamo per moduli, così cominci ad usare il sistema mentre il resto si costruisce.",
+      a: "Un primo modulo operativo è pronto in massimo 8 settimane dall'analisi. Non aspetti mesi prima di vedere qualcosa: rilasciamo per moduli, così cominci ad usare il sistema mentre il resto si costruisce.",
     },
     {
       q: 'Come funziona la fase di analisi?',

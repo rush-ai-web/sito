@@ -39,7 +39,7 @@ export default function Principi() {
     <Section id="principi" large>
       <Head
         icon={Fingerprint}
-        label="Perché Rush"
+        label="Perché RUSH"
         title={
           <>
             Una software house, non un rivenditore di licenze

@@ -4,6 +4,7 @@ import BootScreen from './components/BootScreen';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Problema from './components/Problema';
+import Settori from './components/Settori';
 import Soluzione from './components/Soluzione';
 import Ecosistema from './components/Ecosistema';
 import Metodo from './components/Metodo';
@@ -71,6 +72,8 @@ export default function App() {
         <Hero />
         {/* scuro */}
         <Problema />
+        {/* chiaro */}
+        <Settori />
         {/* chiaro */}
         <Soluzione />
         {/* tutto in un unico posto - diagramma di convergenza */}

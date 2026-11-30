@@ -120,7 +120,7 @@ export default function Fab({ page = 'home' }) {
   const theme = useThemeValue();
   const logoSrc = LOGO[page]?.[theme === 'dark' ? 'dark' : 'light'] || LOGO.home.light;
   const suggests = SUGGESTS[page] || SUGGESTS.home;
-  const triggerLabel = page === 'ristorazione' ? 'Chiedi a RUSH' : 'Chiedi a Rush';
+  const triggerLabel = 'Chiedi a Rush';
   /* stessa soglia del CSS mobile del pannello (@media max-width: 560px) */
   const isMobile = useIsMobile('(max-width: 560px)');
 
