@@ -359,8 +359,8 @@ export default function Fab({ page = 'home' }) {
       <motion.button
         className="fab"
         onClick={() => setOpen(true)}
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, transform: 'translateY(24px)' }}
+        animate={{ opacity: 1, transform: 'translateY(0px)' }}
         transition={{ duration: 0.6, ease: EASE_MODAL, delay: 1.1 }}
         whileHover={{ opacity: 0.9 }}
         aria-label={triggerLabel}

@@ -101,44 +101,50 @@ export function useTheme() {
       ? 'dark'
       : 'light';
 
-  /* Si parte da 'light' come nell'HTML prerenderizzato, così l'idratazione
-     combacia; il tema vero arriva subito dopo, prima del primo paint. */
+  /* Lo script inline nel <head> ha già scritto data-theme prima del primo
+     paint. React parte da 'light' come l'HTML prerenderizzato (idratazione
+     coerente) e poi legge quel valore, senza riscrivere l'attributo: ogni
+     scrittura su <html> ricalcola lo stile dell'intera pagina. */
   const [theme, setTheme] = useState('light');
+
+  const applyTheme = (next) => {
+    const root = document.documentElement;
+    if (root.getAttribute('data-theme') !== next) root.setAttribute('data-theme', next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#17171A' : '#FAFAF9');
+    setTheme(next);
+  };
 
   const isomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
   isomorphicLayoutEffect(() => {
-    const saved = window.localStorage.getItem('rush-theme');
-    /* se l'utente ha scelto a mano si rispetta, altrimenti si segue il sistema */
-    setTheme(saved === 'light' || saved === 'dark' ? saved : systemTheme());
+    const current = document.documentElement.getAttribute('data-theme');
+    if (current === 'light' || current === 'dark') {
+      setTheme(current);
+      return;
+    }
+    let saved = null;
+    try { saved = window.localStorage.getItem('rush-theme'); } catch { /* storage bloccato */ }
+    applyTheme(saved === 'light' || saved === 'dark' ? saved : systemTheme());
   }, []);
 
   /* finché l'utente NON ha scelto a mano, il sito segue in tempo reale le
      impostazioni del dispositivo (chiaro/scuro) */
   useEffect(() => {
-    const saved = localStorage.getItem('rush-theme');
+    let saved = null;
+    try { saved = localStorage.getItem('rush-theme'); } catch { /* storage bloccato */ }
     if (saved === 'light' || saved === 'dark') return undefined;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => setTheme(mq.matches ? 'dark' : 'light');
+    const onChange = () => applyTheme(mq.matches ? 'dark' : 'light');
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  /* NB: qui NON salviamo su localStorage, altrimenti il primo render
-     "congelerebbe" il tema di sistema come se fosse una scelta manuale.
-     Il salvataggio avviene solo nel toggle sotto. */
-  isomorphicLayoutEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#17171A' : '#FAFAF9');
-  }, [theme]);
-
-  const toggle = () =>
-    setTheme((t) => {
-      const next = t === 'dark' ? 'light' : 'dark';
-      /* scelta manuale: da ora in poi vince sulle impostazioni del sistema */
-      localStorage.setItem('rush-theme', next);
-      return next;
-    });
+  const toggle = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    /* scelta manuale: da ora in poi vince sulle impostazioni del sistema */
+    try { localStorage.setItem('rush-theme', next); } catch { /* storage bloccato */ }
+    applyTheme(next);
+  };
 
   return [theme, toggle];
 }

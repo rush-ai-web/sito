@@ -545,24 +545,10 @@ main {
   [data-entry-prepared] { will-change: auto; }
 }
 
-[data-entry-pending],
-[data-entry-pending]::before,
-[data-entry-pending]::after,
-[data-entry-pending] *,
-[data-entry-pending] *::before,
-[data-entry-pending] *::after,
-[data-entry-running],
-[data-entry-running]::before,
-[data-entry-running]::after,
-[data-entry-running] *,
-[data-entry-running] *::before,
-[data-entry-running] *::after,
-[data-scene-entering],
-[data-scene-entering]::before,
-[data-scene-entering]::after,
-[data-scene-entering] *,
-[data-scene-entering] *::before,
-[data-scene-entering] *::after,
+/* Gli attributi d'entrata (pending/running/scene-entering) non mettono in
+   pausa i discendenti via CSS: un selettore "attributo *" ricalcola lo
+   stile dell'intero sotto-albero a ogni inizio e fine entrata, proprio
+   mentre l'animazione parte. Le SVG animate le pausa già warmup.js. */
 [data-motion-active='false'],
 [data-motion-active='false']::before,
 [data-motion-active='false']::after,
@@ -627,25 +613,31 @@ main {
 
 /* haze: un lavaggio d'accento largo, ellittico e molto sfocato - luce
    d'ambiente diffusa, l'opposto della banda diagonale netta del beam. */
+/* La morbidezza viene tutta dal gradiente, più largo e a più stop: un
+   filter: blur di 110px su un'area di mezzo schermo costava molto in
+   rasterizzazione a ogni nuova porzione di pagina scrollata. */
 .glow.haze {
-  width: 92vw;
-  height: 42vh;
+  width: 120vw;
+  height: 70vh;
+  margin-left: -14vw;
+  margin-top: -14vh;
   border-radius: 50%;
-  filter: blur(110px);
   opacity: 0.85;
 }
 .glow.haze.accent {
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--accent) 30%, transparent),
-    transparent 70%
+    color-mix(in srgb, var(--accent) 24%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 17%, transparent) 30%,
+    color-mix(in srgb, var(--accent) 8%, transparent) 60%,
+    color-mix(in srgb, var(--accent) 2%, transparent) 82%,
+    transparent 100%
   );
 }
 
 /* Keep the mobile override AFTER the base rules at equal specificity. */
 @media (max-width: 760px), (pointer: coarse) {
   .glow.beam { filter: blur(40px); }
-  .glow.haze { filter: blur(56px); }
 }
 
 /* rings: onde concentriche tenui - motivo diverso dai bulb, richiama la

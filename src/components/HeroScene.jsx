@@ -223,9 +223,9 @@ export default function HeroScene() {
                     <motion.span
                       key={q}
                       className="dash__search-q"
-                      initial={{ opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
+                      initial={{ opacity: 0, transform: 'translateY(4px)' }}
+                      animate={{ opacity: 1, transform: 'translateY(0px)' }}
+                      exit={{ opacity: 0, transform: 'translateY(-4px)' }}
                       transition={{ duration: 0.3, ease: EASE_MODAL }}
                     >
                       "{QUERIES[q]}"

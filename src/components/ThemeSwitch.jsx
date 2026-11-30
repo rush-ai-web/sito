@@ -12,20 +12,20 @@ export default function ThemeSwitch({ theme, onToggle }) {
     <motion.button
       className="tsw"
       onClick={onToggle}
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, transform: 'translateY(24px) scale(1)' }}
+      animate={{ opacity: 1, transform: 'translateY(0px) scale(1)' }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 1.2 }}
-      whileHover={{ scale: 1.04 }}
-      whileTap={{ scale: 0.96 }}
+      whileHover={{ transform: 'translateY(0px) scale(1.04)', transition: { duration: 0.15 } }}
+      whileTap={{ transform: 'translateY(0px) scale(0.96)', transition: { duration: 0.1 } }}
       aria-label={isDark ? 'Passa al tema chiaro' : 'Passa al tema scuro'}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={isDark ? 'sun' : 'moon'}
           className="tsw__ic"
-          initial={{ opacity: 0, rotate: -60, scale: 0.6 }}
-          animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          exit={{ opacity: 0, rotate: 60, scale: 0.6 }}
+          initial={{ opacity: 0, transform: 'rotate(-60deg) scale(0.6)' }}
+          animate={{ opacity: 1, transform: 'rotate(0deg) scale(1)' }}
+          exit={{ opacity: 0, transform: 'rotate(60deg) scale(0.6)' }}
           transition={{ duration: 0.28, ease: EASE_MODAL }}
         >
           <Icon size={18} strokeWidth={1.9} />

@@ -133,9 +133,9 @@ function RotatingSlot() {
                   <span key={cIdx} className="hero__pill-c-wrap">
                     <motion.span
                       className="hero__pill-c"
-                      initial={{ y: '100%', opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: '-120%', opacity: 0 }}
+                      initial={{ transform: 'translateY(100%)', opacity: 0 }}
+                      animate={{ transform: 'translateY(0%)', opacity: 1 }}
+                      exit={{ transform: 'translateY(-120%)', opacity: 0 }}
                       transition={{
                         type: 'spring',
                         damping: 26,
@@ -155,9 +155,9 @@ function RotatingSlot() {
           ) : (
             <motion.span
               className="hero__pill-ic"
-              initial={{ rotate: 25, scale: 0.7, opacity: 0 }}
-              animate={{ rotate: 0, scale: 1, opacity: 1 }}
-              exit={{ rotate: -20, scale: 0.7, opacity: 0 }}
+              initial={{ transform: 'rotate(25deg) scale(0.7)', opacity: 0 }}
+              animate={{ transform: 'rotate(0deg) scale(1)', opacity: 1 }}
+              exit={{ transform: 'rotate(-20deg) scale(0.7)', opacity: 0 }}
               transition={{ type: 'spring', damping: 22, stiffness: 320 }}
             >
               <Icon size={30} strokeWidth={2} />

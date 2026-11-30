@@ -9,6 +9,16 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FAFAF9" />
+    <!-- Tema applicato prima del primo paint: niente lampo chiaro→scuro. -->
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem('rush-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#17171A');
+      })();
+    </script>
     <meta name="application-name" content="Rush Ristorazione" />
     <meta name="author" content="Rush" />
 
