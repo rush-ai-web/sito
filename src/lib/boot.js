@@ -52,6 +52,8 @@ export function releasePrerender() {
   };
 }
 
+export const isHydrating = () => !released;
+
 /* I loop decorativi partono solo a idratazione conclusa: avviati mentre le
    entrate vengono saltate, Motion li chiuderebbe subito e resterebbero fermi. */
 export function onPrerenderReleased(listener) {

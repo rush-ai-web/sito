@@ -76,8 +76,18 @@ export function watchMobileKeyboard(win = window, doc = document) {
   win.addEventListener('resize', update);
   viewport?.addEventListener('resize', update);
   mobile.addEventListener('change', update);
-  update();
+  // Al caricamento nessun campo è attivo: la prima lettura serve solo a
+  // fissare l'altezza di riferimento. Leggerla subito, durante il commit
+  // dell'idratazione, forzava il ricalcolo di stile dell'intera pagina;
+  // dopo il primo frame disegnato il layout è già pulito e costa nulla.
+  let initFrame;
+  let initTimer;
+  if (acceptsKeyboard(doc.activeElement)) update();
+  else if (win.requestAnimationFrame) initFrame = win.requestAnimationFrame(() => { initTimer = win.setTimeout(update, 0); });
+  else initTimer = win.setTimeout(update, 0);
   return () => {
+    if (initFrame) win.cancelAnimationFrame(initFrame);
+    win.clearTimeout(initTimer);
     win.clearTimeout(blurTimer);
     doc.removeEventListener('focusin', onFocus);
     doc.removeEventListener('focusout', onBlur);

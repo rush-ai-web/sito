@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { animate, useInView } from 'framer-motion';
-import { useMediaQuery, useReducedMotion } from './preferences';
+import { useDeferredMediaQuery, useMediaQuery, useReducedMotion } from './preferences';
 import { warmupScroll } from './warmup';
 import { EASE_MODAL } from './motion';
 import { watchMobileKeyboard } from './mobileKeyboard';
@@ -18,7 +18,7 @@ export function useAppReady() {
 
 /* ---------- Viewport: mobile vs desktop ---------- */
 export function useIsMobile(query = '(max-width: 760px)') {
-  return useMediaQuery(query);
+  return useDeferredMediaQuery(query);
 }
 
 /* Native wheel/touch scrolling; smooth scrolling only for navigation links. */
