@@ -2,8 +2,35 @@ import { createServer } from 'vite';
 import { readFile, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { resolve, dirname, extname } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { PurgeCSS } from 'purgecss';
 import { versionLogoUrls } from './static-assets.mjs';
+
+// lastmod reale dal commit più recente che ha toccato il file; un file non
+// ancora committato (es. appena creato) usa la data di oggi come fallback.
+function lastCommitDate(path) {
+  try {
+    const iso = execFileSync('git', ['log', '-1', '--format=%cI', '--', path], { encoding: 'utf8' }).trim();
+    if (iso) return iso.slice(0, 10);
+  } catch {}
+  return new Date().toISOString().slice(0, 10);
+}
+
+async function writeSitemap() {
+  const urls = [
+    { loc: 'https://rush-ai.it/', path: 'index.html' },
+    { loc: 'https://rush-ai.it/ristorazione', path: 'ristorazione.html' },
+    { loc: 'https://rush-ai.it/privacy.html', path: 'public/privacy.html' },
+    { loc: 'https://rush-ai.it/termini.html', path: 'public/termini.html' },
+    { loc: 'https://rush-ai.it/cookie-policy.html', path: 'public/cookie-policy.html' },
+  ];
+  const body = urls
+    .map(({ loc, path }) => `  <url><loc>${loc}</loc><lastmod>${lastCommitDate(path)}</lastmod></url>`)
+    .join('\n');
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+  await writeFile('public/sitemap.xml', xml);
+  await writeFile('docs/sitemap.xml', xml);
+}
 
 // Include every reachable component, not just the initial HTML: modal, menu,
 // theme, form steps and responsive variants must keep their styles as well.
@@ -74,4 +101,6 @@ try {
     await writeFile(path, versionLogoUrls(document));
     console.log(`Prerendered ${file}: ${html.length} characters`);
   }
+  await writeSitemap();
+  console.log('Sitemap regenerated with real lastmod dates');
 } finally { await server.close(); }

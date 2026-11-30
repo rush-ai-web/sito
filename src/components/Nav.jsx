@@ -5,7 +5,7 @@ import { ArrowRight, Menu, UtensilsCrossed, X } from 'lucide-react';
 import { EASE_MODAL } from '../lib/motion';
 
 /* variante ristorazione: stesso lockup, logo con R arancione al posto
-   del blu. Un solo file per tono (niente srcset: uso di nicchia). */
+   del blu. */
 const LOGO_SETS = {
   default: {
     dark: {
@@ -18,8 +18,14 @@ const LOGO_SETS = {
     },
   },
   ristorazione: {
-    dark: { src: './rush-logo-orange-dark.webp' },
-    light: { src: './rush-logo-orange.webp' },
+    dark: {
+      src: './rush-logo-orange-dark.webp',
+      srcSet: './rush-logo-orange-dark-192.webp 192w, ./rush-logo-orange-dark-320.webp 320w, ./rush-logo-orange-dark.webp 800w',
+    },
+    light: {
+      src: './rush-logo-orange.webp',
+      srcSet: './rush-logo-orange-192.webp 192w, ./rush-logo-orange-320.webp 320w, ./rush-logo-orange.webp 800w',
+    },
   },
 };
 
