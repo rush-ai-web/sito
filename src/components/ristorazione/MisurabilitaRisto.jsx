@@ -17,7 +17,7 @@ export default function MisurabilitaRisto() {
     <Section id="misurabilita" large>
       <Head
         icon={Gauge}
-        label="Risultati misurabili"
+        label="Esempio di dashboard"
         title={<>Sai in cosa investi,{' '}<br />vedi quali risposte arrivano</>}
         className="head--wide-summary"
         sub={
@@ -46,7 +46,7 @@ export default function MisurabilitaRisto() {
           <span className="rh-metrics__dot" />
           <span className="rh-metrics__dot" />
           <span className="rh-metrics__dot" />
-          <span className="rh-metrics__title">RUSH · I risultati delle tue iniziative</span>
+          <span className="rh-metrics__title">RUSH · I risultati delle tue iniziative (dati di esempio)</span>
         </div>
 
         <div className="rh-metrics__grid">
