@@ -1,0 +1,94 @@
+{
+  "pillar": {
+    "id": "pillar",
+    "title": "Centralizzare i dati della tua PMI: la guida completa",
+    "keyword": "centralizzare dati pmi",
+    "template": "ultimate-guide",
+    "wordCount": 3200,
+    "url": "/blog/centralizzare-dati-pmi-guida",
+    "status": "planned"
+  },
+  "clusters": [
+    {
+      "id": "cluster-excel",
+      "name": "Da Excel al sistema unico",
+      "color": "#5B7FE0",
+      "posts": [
+        { "id": "excel-1", "title": "Excel, gestionale unico o centralizzatore: quale serve davvero alla tua PMI", "keyword": "alternativa a excel gestione attivita", "template": "comparison", "wordCount": 1500, "url": "/blog/excel-gestionale-centralizzatore-pmi", "status": "planned" },
+        { "id": "excel-2", "title": "5 segnali che Excel non basta più per la tua attività", "keyword": "excel non basta pmi", "template": "listicle", "wordCount": 1300, "url": "/blog/segnali-excel-non-basta-pmi", "status": "planned" },
+        { "id": "excel-3", "title": "Centralizzatore, ERP o CRM: le differenze che contano per una PMI", "keyword": "differenza erp crm centralizzatore", "template": "explainer", "wordCount": 1400, "url": "/blog/erp-crm-centralizzatore-differenze", "status": "planned" }
+      ]
+    },
+    {
+      "id": "cluster-automazione",
+      "name": "Automazione e AI per PMI",
+      "color": "#2FA36B",
+      "posts": [
+        { "id": "auto-1", "title": "Automazione dei processi in PMI: cosa si automatizza davvero (e cosa no)", "keyword": "automazione processi pmi", "template": "explainer", "wordCount": 1600, "url": "/blog/automazione-processi-pmi", "status": "planned" },
+        { "id": "auto-2", "title": "AI per PMI: cosa può fare oggi senza promesse vaghe", "keyword": "ai per pmi italiane", "template": "explainer", "wordCount": 1400, "url": "/blog/ai-per-pmi-italiane", "status": "planned" },
+        { "id": "auto-3", "title": "Fatturazione elettronica e doppio inserimento dati: come eliminarlo", "keyword": "automazione fatturazione elettronica pmi", "template": "how-to", "wordCount": 1300, "url": "/blog/automazione-fatturazione-elettronica", "status": "planned" }
+      ]
+    },
+    {
+      "id": "cluster-ristorazione",
+      "name": "Ristorazione: food cost e fornitori",
+      "color": "#E07B39",
+      "posts": [
+        { "id": "risto-1", "title": "Food cost ristorante: come calcolarlo e perché sale senza che te ne accorgi", "keyword": "food cost ristorante calcolo", "template": "how-to", "wordCount": 1500, "url": "/blog/food-cost-ristorante-calcolo", "status": "planned" },
+        { "id": "risto-2", "title": "Gestionale ristorante: cosa deve fare oltre alla cassa", "keyword": "gestionale ristorante funzioni", "template": "best-of", "wordCount": 1400, "url": "/blog/gestionale-ristorante-funzioni", "status": "planned" },
+        { "id": "risto-3", "title": "Fornitori che alzano i prezzi: come accorgersene prima che sia tardi", "keyword": "monitoraggio prezzi fornitori ristorante", "template": "how-to", "wordCount": 1200, "url": "/blog/monitoraggio-prezzi-fornitori-ristorante", "status": "planned" }
+      ]
+    },
+    {
+      "id": "cluster-confronto",
+      "name": "Confronto e scelta",
+      "color": "#8B5CF6",
+      "posts": [
+        { "id": "conf-1", "title": "Rush AI vs gestionale tradizionale: quando ha senso un centralizzatore", "keyword": "centralizzatore vs gestionale", "template": "comparison", "wordCount": 1600, "url": "/blog/centralizzatore-vs-gestionale", "status": "planned" },
+        { "id": "conf-2", "title": "Quanto costa centralizzare i dati della tua PMI (e quanto costa non farlo)", "keyword": "costo centralizzazione dati pmi", "template": "explainer", "wordCount": 1300, "url": "/blog/costo-centralizzazione-dati-pmi", "status": "planned" }
+      ]
+    }
+  ],
+  "links": [
+    { "from": "pillar", "to": "excel-1", "type": "mandatory", "anchor": "alternativa a excel per PMI" },
+    { "from": "excel-1", "to": "pillar", "type": "mandatory", "anchor": "centralizzare i dati della tua PMI" },
+    { "from": "pillar", "to": "excel-2", "type": "mandatory", "anchor": "segnali che Excel non basta più" },
+    { "from": "excel-2", "to": "pillar", "type": "mandatory", "anchor": "centralizzare i dati della tua PMI" },
+    { "from": "pillar", "to": "excel-3", "type": "mandatory", "anchor": "differenze tra ERP, CRM e centralizzatore" },
+    { "from": "excel-3", "to": "pillar", "type": "mandatory", "anchor": "centralizzare i dati della tua PMI" },
+    { "from": "excel-1", "to": "excel-2", "type": "cluster", "anchor": "Excel non basta più" },
+    { "from": "excel-1", "to": "excel-3", "type": "cluster", "anchor": "differenza tra ERP, CRM e centralizzatore" },
+    { "from": "pillar", "to": "auto-1", "type": "mandatory", "anchor": "cosa si automatizza davvero in una PMI" },
+    { "from": "auto-1", "to": "pillar", "type": "mandatory", "anchor": "centralizzare i dati della tua PMI" },
+    { "from": "pillar", "to": "auto-2", "type": "mandatory", "anchor": "AI per PMI italiane" },
+    { "from": "auto-2", "to": "pillar", "type": "mandatory", "anchor": "centralizzare i dati della tua PMI" },
+    { "from": "pillar", "to": "auto-3", "type": "mandatory", "anchor": "eliminare il doppio inserimento dati" },
+    { "from": "auto-3", "to": "pillar", "type": "mandatory", "anchor": "centralizzare i dati della tua PMI" },
+    { "from": "auto-1", "to": "auto-2", "type": "cluster", "anchor": "cosa può fare l'AI per una PMI" },
+    { "from": "auto-2", "to": "auto-3", "type": "cluster", "anchor": "automatizzare la fatturazione elettronica" },
+    { "from": "pillar", "to": "risto-1", "type": "mandatory", "anchor": "come calcolare il food cost" },
+    { "from": "risto-1", "to": "pillar", "type": "mandatory", "anchor": "centralizzare i dati della tua PMI" },
+    { "from": "pillar", "to": "risto-2", "type": "mandatory", "anchor": "cosa deve fare un gestionale ristorante" },
+    { "from": "risto-2", "to": "pillar", "type": "mandatory", "anchor": "centralizzare i dati della tua PMI" },
+    { "from": "pillar", "to": "risto-3", "type": "mandatory", "anchor": "monitorare i prezzi dei fornitori" },
+    { "from": "risto-3", "to": "pillar", "type": "mandatory", "anchor": "centralizzare i dati della tua PMI" },
+    { "from": "risto-1", "to": "risto-2", "type": "cluster", "anchor": "funzioni di un gestionale ristorante" },
+    { "from": "risto-2", "to": "risto-3", "type": "cluster", "anchor": "monitorare i fornitori" },
+    { "from": "auto-2", "to": "risto-1", "type": "cross-cluster", "anchor": "food cost ristorante" },
+    { "from": "pillar", "to": "conf-1", "type": "mandatory", "anchor": "centralizzatore vs gestionale tradizionale" },
+    { "from": "conf-1", "to": "pillar", "type": "mandatory", "anchor": "centralizzare i dati della tua PMI" },
+    { "from": "pillar", "to": "conf-2", "type": "mandatory", "anchor": "quanto costa centralizzare i dati" },
+    { "from": "conf-2", "to": "pillar", "type": "mandatory", "anchor": "centralizzare i dati della tua PMI" },
+    { "from": "conf-1", "to": "conf-2", "type": "cluster", "anchor": "quanto costa un centralizzatore" },
+    { "from": "excel-1", "to": "conf-1", "type": "cross-cluster", "anchor": "Rush AI vs gestionale tradizionale" }
+  ],
+  "meta": {
+    "totalPosts": 11,
+    "totalClusters": 4,
+    "totalLinks": 29,
+    "estimatedWords": 17700,
+    "cadence": "1 post/settimana",
+    "wave": 1,
+    "coveragePeriodWeeks": 12
+  }
+}
