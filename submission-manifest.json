@@ -1,0 +1,52 @@
+{
+  "product": {
+    "name": "Rush AI",
+    "slug": "rush-ai",
+    "domain": "rush-ai.it",
+    "url": "https://rush-ai.it/",
+    "pricing_url": "https://rush-ai.it/#prezzi",
+    "contact_email": "info@rush-ai.it",
+    "contact_page": "https://rush-ai.it/#contatti",
+    "privacy_url": "https://rush-ai.it/privacy.html",
+    "terms_url": "https://rush-ai.it/termini.html"
+  },
+  "copy": {
+    "tagline_40c": "Centro operativo AI per le PMI",
+    "tagline_60c": "Rush AI collega gestionali, dati e reparti delle PMI",
+    "description_160c": "Rush AI collega gli strumenti che una PMI usa già (cassa, fatturazione, banca, magazzino) in un unico centro operativo, con automazioni e un'AI che risponde su dati reali.",
+    "description_500c": "Rush AI è un centro operativo intelligente per piccole e medie imprese italiane. Collega cassa, fatturazione elettronica, banca, e-commerce, magazzino e CRM già in uso, riunendo i loro dati in un'unica vista condivisa tra reparti. Sopra i dati collegati lavora un'AI che risponde a domande dirette sui numeri reali dell'attività (margini, scorte, fornitori, personale) e automatizza i passaggi ripetitivi concordati con il cliente. Il prodotto è venduto con un percorso consulenziale: analisi dei processi, configurazione su misura, primo modulo operativo in massimo 8 settimane. Il verticale più maturo oggi è la ristorazione (gestione cassa, food cost, fornitori, turni), con altri settori PMI (produzione, logistica, retail, studi medici, edilizia, servizi, artigianato) in roadmap.",
+    "key_features": [
+      "Centralizza dati da cassa, fatturazione elettronica (SDI), banca, e-commerce e magazzino",
+      "AI che risponde a domande dirette sui dati reali collegati, non un chatbot generico",
+      "Automazioni su misura per i processi già esistenti dell'attività",
+      "Dashboard operativa condivisa tra i reparti",
+      "Verticale dedicato per la ristorazione (food cost, fornitori, turni)"
+    ],
+    "awesome_list_bullet": "- [Rush AI](https://rush-ai.it) - Centro operativo che collega cassa, fatturazione, banca e magazzino delle PMI italiane con automazioni e un'AI sui dati reali."
+  },
+  "taxonomy": {
+    "primary_category": "Business Operations / SaaS / AI Tools",
+    "tags": ["ai", "saas", "pmi", "gestionale", "automazione", "ristorazione", "fatturazione-elettronica", "business-intelligence"],
+    "competitors_replaced": ["Fatture in Cloud", "Odoo", "Excel/fogli di calcolo"],
+    "pricing_model": "Paid (no free tier)",
+    "starting_price_usd": null,
+    "starting_price_eur": 300,
+    "free_tier_details": "Nessun free tier o trial self-service. C'è una call di analisi gratuita di 30 minuti prima di ogni proposta."
+  },
+  "assets": {
+    "favicon_64": "https://rush-ai.it/favicon.png",
+    "logo_square_512": null,
+    "og_image_1200x630": "https://rush-ai.it/og-logo.png",
+    "screenshots_16x9": []
+  },
+  "agent_and_mcp": {
+    "mcp_endpoint": null,
+    "github_repo": null
+  },
+  "_gaps": [
+    "logo_square_512 e screenshots_16x9 mancanti: non esistono asset di prodotto 512x512 o screenshot 1280x800 dell'app/dashboard — servono per molte directory (G2, Capterra, Product Hunt).",
+    "Nessun indirizzo email generico press@ o team@: solo info@rush-ai.it. Usabile, ma alcune directory preferiscono un indirizzo dedicato.",
+    "agent_and_mcp vuoto: Rush AI non è un server MCP/agent pubblico, quindi la Wave 2 (registri MCP) del processo non si applica — da saltare.",
+    "Azienda non ancora formalizzata (nessuna P.IVA/ragione sociale): le directory che richiedono verifica di un'entità legale registrata (G2, GoodFirms, Capterra/Gartner Digital Markets) sono da rimandare finché l'azienda non è costituita, per evitare un profilo con dati societari inventati o incompleti."
+  ]
+}
