@@ -22,6 +22,7 @@ const NAV_LINKS = [
   ['Prezzi', '#prezzi'],
   ['Come partiamo', '#avvio'],
   ['FAQ', '#faq'],
+  ['Blog', '/blog/'],
 ];
 
 const FOOTER_COLUMNS = [
@@ -40,6 +41,7 @@ const FOOTER_COLUMNS = [
       ['Prezzi', '#prezzi'],
       ['Come partiamo', '#avvio'],
       ['FAQ', '#faq'],
+      ['Blog', '/blog/'],
       ['Scopri RUSH', '/'],
     ],
   ],

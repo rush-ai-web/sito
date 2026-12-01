@@ -69,11 +69,12 @@ const LINKS = [
   ['Metodo', '#metodo'],
   ['Prezzi', '#prezzi'],
   ['FAQ', '#faq'],
+  ['Blog', '/blog/'],
 ];
 
-function ContactLink({ className = '', onClick, label = 'Parliamone' }) {
+function ContactLink({ className = '', onClick, label = 'Parliamone', href = '#contatti' }) {
   return (
-    <a className={`btn btn--accent btn--hero nav__cta ${className}`} href="#contatti" onClick={onClick}>
+    <a className={`btn btn--accent btn--hero nav__cta ${className}`} href={href} onClick={onClick}>
       {label}
       <span className="btn__badge">
         <ArrowRight size={14} strokeWidth={2.4} />
@@ -82,7 +83,7 @@ function ContactLink({ className = '', onClick, label = 'Parliamone' }) {
   );
 }
 
-export default function Nav({ logoVariant = 'default', links = LINKS, contactLabel = 'Parliamone' }) {
+export default function Nav({ logoVariant = 'default', links = LINKS, contactLabel = 'Parliamone', homeHref = '#home', contactHref = '#contatti' }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   /* wide at the top (almost full screen), shrinks to a compact pill on scroll */
   const navW = useMotionValue(1160);
@@ -120,7 +121,7 @@ export default function Nav({ logoVariant = 'default', links = LINKS, contactLab
       style={{ width: navW, '--enter-y': '-70px', '--enter-dur': '0.7s', '--enter-delay': '0.1s' }}
     >
       <div className="nav__pill">
-        <a className="nav__brand" href="#home" rel="home" aria-label="Rush, torna all'inizio" onClick={closeMobile}>
+        <a className="nav__brand" href={homeHref} rel="home" aria-label="Rush, torna all'inizio" onClick={closeMobile}>
           <LogoMark variant={logoVariant} />
         </a>
 
@@ -136,7 +137,7 @@ export default function Nav({ logoVariant = 'default', links = LINKS, contactLab
           ))}
         </nav>
 
-        <ContactLink label={contactLabel} />
+        <ContactLink label={contactLabel} href={contactHref} />
 
         <button
           type="button"
@@ -175,7 +176,7 @@ export default function Nav({ logoVariant = 'default', links = LINKS, contactLab
                   {label}
                 </motion.a>
               ))}
-              <ContactLink className="nav__mobile-cta" onClick={closeMobile} label={contactLabel} />
+              <ContactLink className="nav__mobile-cta" onClick={closeMobile} label={contactLabel} href={contactHref} />
             </div>
           </motion.nav>
         ) : null}

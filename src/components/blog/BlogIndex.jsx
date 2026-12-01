@@ -1,0 +1,65 @@
+import BlogChrome from './BlogChrome';
+import { SECTORS, sectorBySlug } from '../../lib/sectors';
+
+function formatDate(iso) {
+  return new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+/* Usato sia per /blog/ (activeSector assente, tutti i post) sia per
+   /blog/categoria/<settore>/ (activeSector impostato, posts già filtrati). */
+export default function BlogIndex({ posts, activeSector }) {
+  const title = activeSector ? `Blog — ${sectorBySlug(activeSector).label}` : 'Blog';
+  return (
+    <BlogChrome>
+      <div className="wrap blog-index">
+        <nav className="blog-breadcrumb" aria-label="Posizione nel sito">
+          <a href="/">Rush AI</a>
+          <span aria-hidden="true">/</span>
+          {activeSector ? <a href="/blog/">Blog</a> : <span aria-current="page">Blog</span>}
+          {activeSector ? (
+            <>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{sectorBySlug(activeSector).label}</span>
+            </>
+          ) : null}
+        </nav>
+
+        <h1 className="blog-index__title">{title}</h1>
+
+        <div className="blog-index__filters" role="navigation" aria-label="Filtra per categoria">
+          <a className={`chip chip--surface${!activeSector ? ' is-active' : ''}`} href="/blog/">
+            Tutti
+          </a>
+          {SECTORS.map((s) => (
+            <a
+              key={s.slug}
+              className={`chip chip--surface${activeSector === s.slug ? ' is-active' : ''}`}
+              href={`/blog/categoria/${s.slug}/`}
+            >
+              {s.label}
+            </a>
+          ))}
+        </div>
+
+        <ul className="blog-index__list">
+          {posts.map((post) => {
+            const sector = sectorBySlug(post.sector);
+            return (
+              <li key={post.slug} className="blog-index__item">
+                <a href={`/blog/${post.slug}`} className="blog-index__link">
+                  <span className="chip chip--surface blog-index__item-sector">{sector.label}</span>
+                  <h2 className="blog-index__item-title">{post.title}</h2>
+                  <p className="blog-index__item-excerpt">{post.excerpt}</p>
+                  <time className="blog-index__item-date" dateTime={post.date}>
+                    {formatDate(post.date)}
+                  </time>
+                </a>
+              </li>
+            );
+          })}
+          {posts.length === 0 ? <li className="blog-index__empty">Ancora nessun articolo in questa categoria.</li> : null}
+        </ul>
+      </div>
+    </BlogChrome>
+  );
+}

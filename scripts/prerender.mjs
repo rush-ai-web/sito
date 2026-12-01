@@ -1,14 +1,16 @@
 import { createServer } from 'vite';
 import { readFile, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { resolve, dirname, extname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { PurgeCSS } from 'purgecss';
 import { versionLogoUrls } from './static-assets.mjs';
+import { pageSources } from './page-sources.mjs';
+import { listBlogSitemapEntries } from './blog-data.mjs';
 
 // lastmod reale dal commit più recente che ha toccato il file; un file non
 // ancora committato (es. appena creato) usa la data di oggi come fallback.
 function lastCommitDate(path) {
+  if (!path) return new Date().toISOString().slice(0, 10);
   try {
     const iso = execFileSync('git', ['log', '-1', '--format=%cI', '--', path], { encoding: 'utf8' }).trim();
     if (iso) return iso.slice(0, 10);
@@ -23,6 +25,7 @@ async function writeSitemap() {
     { loc: 'https://rush-ai.it/privacy.html', path: 'public/privacy.html' },
     { loc: 'https://rush-ai.it/termini.html', path: 'public/termini.html' },
     { loc: 'https://rush-ai.it/cookie-policy.html', path: 'public/cookie-policy.html' },
+    ...(await listBlogSitemapEntries()),
   ];
   const body = urls
     .map(({ loc, path }) => `  <url><loc>${loc}</loc><lastmod>${lastCommitDate(path)}</lastmod></url>`)
@@ -30,26 +33,6 @@ async function writeSitemap() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
   await writeFile('public/sitemap.xml', xml);
   await writeFile('docs/sitemap.xml', xml);
-}
-
-// Include every reachable component, not just the initial HTML: modal, menu,
-// theme, form steps and responsive variants must keep their styles as well.
-async function pageSources(entry, seen = new Set()) {
-  const file = resolve(entry);
-  if (seen.has(file)) return [];
-  seen.add(file);
-  const raw = await readFile(file, 'utf8');
-  const sources = [{ raw, extension: 'jsx' }];
-  for (const [, specifier] of raw.matchAll(/(?:from\s*|import\s*\()\s*['"](\.[^'"]+)['"]/g)) {
-    let dependency = resolve(dirname(file), specifier);
-    if (!extname(dependency)) {
-      for (const extension of ['.jsx', '.js']) {
-        try { await readFile(dependency + extension); dependency += extension; break; } catch {}
-      }
-    }
-    if (/\.[cm]?jsx?$/.test(dependency)) sources.push(...await pageSources(dependency, seen));
-  }
-  return sources;
 }
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });

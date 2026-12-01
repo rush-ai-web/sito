@@ -5,7 +5,7 @@ import AppRisto from './AppRisto';
 import { FAQ_DATA as general } from './components/Faq';
 import { FAQ_DATA as restaurantFaq } from './components/ristorazione/FaqRisto';
 
-const ORGANIZATION = {
+export const ORGANIZATION = {
   '@type': 'Organization',
   '@id': 'https://rush-ai.it/#organization',
   name: 'Rush',
@@ -26,7 +26,7 @@ const ORGANIZATION = {
   ],
 };
 
-const WEBSITE = {
+export const WEBSITE = {
   '@type': 'WebSite',
   '@id': 'https://rush-ai.it/#website',
   url: 'https://rush-ai.it/',

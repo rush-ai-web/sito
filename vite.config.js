@@ -116,6 +116,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         ristorazione: 'ristorazione.html',
+        blog: 'blog.html',
       },
       output: {
         manualChunks: {

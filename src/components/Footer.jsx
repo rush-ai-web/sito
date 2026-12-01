@@ -13,6 +13,7 @@ const COLONNE = [
     [
       ['Come lavoriamo', '#metodo'],
       ['Perché RUSH', '#confronto'],
+      ['Blog', '/blog/'],
     ],
   ],
   [
@@ -24,7 +25,7 @@ const COLONNE = [
   ],
 ];
 
-export default function Footer({ logoVariant = 'default', columns = COLONNE }) {
+export default function Footer({ logoVariant = 'default', columns = COLONNE, homeHref = '#home' }) {
   const theme = useThemeValue();
   const isRisto = logoVariant === 'ristorazione';
   const logoSrc = isRisto
@@ -57,7 +58,7 @@ export default function Footer({ logoVariant = 'default', columns = COLONNE }) {
         <div className="footer__grid">
           <div>
             <a
-              href="#home"
+              href={homeHref}
               className="footer__brand"
               rel="home"
               aria-label="Rush, torna all'inizio"
