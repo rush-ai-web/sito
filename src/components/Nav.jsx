@@ -69,7 +69,6 @@ const LINKS = [
   ['Metodo', '#metodo'],
   ['Prezzi', '#prezzi'],
   ['FAQ', '#faq'],
-  ['Blog', '/blog/'],
 ];
 
 function ContactLink({ className = '', onClick, label = 'Parliamone', href = '#contatti' }) {

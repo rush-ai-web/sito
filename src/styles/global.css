@@ -3554,6 +3554,8 @@ html.chat-open {
 }
 
 .tsw__ic {
+  position: absolute;
+  inset: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;

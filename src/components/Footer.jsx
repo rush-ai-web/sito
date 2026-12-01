@@ -13,7 +13,6 @@ const COLONNE = [
     [
       ['Come lavoriamo', '#metodo'],
       ['Perché RUSH', '#confronto'],
-      ['Blog', '/blog/'],
     ],
   ],
   [

@@ -18,7 +18,7 @@ export default function ThemeSwitch() {
       whileTap={{ transform: 'scale(0.96)', transition: { duration: 0.1 } }}
       aria-label={isDark ? 'Passa al tema chiaro' : 'Passa al tema scuro'}
     >
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence initial={false}>
         <motion.span
           key={isDark ? 'sun' : 'moon'}
           className="tsw__ic"
