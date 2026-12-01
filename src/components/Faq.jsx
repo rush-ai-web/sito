@@ -46,13 +46,13 @@ export const FAQ_DATA = {
     },
     {
       q: 'Chi lavora sul progetto?',
-      a: "Un team piccolo e stabile: un referente unico che conosce il tuo progetto dall'inizio, sviluppatori dedicati e chi conosce il tuo settore. Non passi mai da account manager diversi ad ogni telefonata.",
+      a: "Un referente unico che conosce il tuo progetto dall'inizio, affiancato da chi scrive il codice e da chi conosce il tuo settore. Non passi mai da account manager diversi ad ogni telefonata.",
     },
   ],
   costi: [
     {
       q: 'Come funziona il costo del sistema?',
-      a: "Canone mensile fisso e chiaro, che copre uso, hosting, aggiornamenti e supporto. Nessun extra nascosto, nessun rincaro a sorpresa: sai sempre quanto paghi.",
+      a: "Canone mensile fisso per tutto quello che è incluso nel progetto concordato: uso, hosting, aggiornamenti e supporto. Nessun rincaro a sorpresa su ciò che è già incluso — automazioni avanzate o integrazioni aggiuntive restano sempre su un preventivo separato, mai un costo che scopri dopo.",
     },
     {
       q: 'Il canone sale ogni anno?',
@@ -64,7 +64,7 @@ export const FAQ_DATA = {
     },
     {
       q: "Posso vedere una demo prima di decidere?",
-      a: "Sì. Fissiamo una call di 30 minuti in cui ti mostriamo casi reali dei nostri clienti e capiamo se ha senso proseguire con un'analisi. Zero impegno.",
+      a: "Sì. Fissiamo una call di 30 minuti in cui ti mostriamo il sistema in azione su un caso di esempio del tuo settore, e capiamo insieme se ha senso proseguire con un'analisi. Zero impegno.",
     },
   ],
   tecnologia: [

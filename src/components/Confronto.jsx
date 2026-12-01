@@ -20,7 +20,7 @@ const RIGHE = [
     vals: [true, true, false, 'partial'] },
   { label: 'Modifiche gestite direttamente dal team',
     vals: [true, false, false, true] },
-  { label: 'Team strutturato e continuità nel tempo',
+  { label: 'Un referente stabile nel tempo',
     vals: [true, true, true, false] },
 ];
 

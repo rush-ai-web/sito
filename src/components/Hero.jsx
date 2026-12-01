@@ -195,14 +195,15 @@ export default function Hero() {
           />
         </div>
 
-        <h1 className="hero__title" aria-label="Rush AI - Il centralizzatore operativo che integra l’AI">
-          <span className="hero__line">
+        <h1 className="hero__title">
+          <span className="sr-only">Rush AI - Il centralizzatore operativo che integra l’AI</span>
+          <span className="hero__line" aria-hidden="true">
             {L1.map((w, i) => [
               i === 2 ? <br key="hero-mobile-break" className="hero__mobile-break" /> : null,
               <Word key={w + i} w={w} i={i} />,
             ])}
           </span>
-          <span className="hero__line hero__line--slot">
+          <span className="hero__line hero__line--slot" aria-hidden="true">
             <RotatingSlot />
           </span>
         </h1>

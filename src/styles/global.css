@@ -1111,6 +1111,20 @@ main {
   gap: 12px;
 }
 
+/* Testo presente nel DOM per screen reader e crawler, invisibile a schermo:
+   serve dove il testo visibile è spezzato lettera per lettera per l'animazione. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ============================================================
    Chip / badge
    ============================================================ */
