@@ -1,0 +1,50 @@
+{
+  "submissions": [
+    {
+      "directory": "AlternativeTo",
+      "url": "https://alternativeto.net/manage-item/",
+      "date": "2026-12-01",
+      "status": "submitted_pending_review",
+      "notes": "Account/verifica/captcha superati via Claude su Chrome. Categoria: Business & Commerce. Tag: ai-powered, saas-for-business, automation, business-intelligence, restaurant-management, invoicing. Icona caricata da favicon.png. Alternativa aggiunta su richiesta del sito: Odoo. Revisione a pagamento ($19/$35) proposta e rifiutata: resta in coda gratuita standard. Mancano screenshot/video.",
+      "requires_backlink": false,
+      "paid": false
+    },
+    {
+      "directory": "SaaSHub",
+      "url": "https://www.saashub.com/manage/rush-ai-rush-ai-it",
+      "date": "2026-12-01",
+      "status": "submitted_pending_review",
+      "notes": "Slug rinominato rush-ai-rush-ai-it per conflitto nome. Logo/screenshot non caricati (impossibile caricare file generati in questa sessione).",
+      "requires_backlink": false,
+      "paid": false
+    },
+    {
+      "directory": "StackShare",
+      "url": "https://stackshare.io/rush-ai",
+      "date": "2026-12-01",
+      "status": "live",
+      "notes": "Pubblicato subito via login GitHub (account rush-ai-web).",
+      "requires_backlink": false,
+      "paid": false
+    },
+    {
+      "directory": "LibHunt",
+      "url": "https://www.libhunt.com/repo/3921298",
+      "date": "2026-12-01",
+      "status": "live",
+      "notes": "Approvato automaticamente. Indicizza il repo github.com/rush-ai-web/sito (il sito, non un prodotto open source a se' stante) - repo pubblico, nessuna esposizione di dati nuova, ma e' un listing concettualmente fuori fuoco rispetto al prodotto Rush AI.",
+      "requires_backlink": false,
+      "paid": false
+    }
+  ],
+  "skipped": [
+    {
+      "directory": "Awesome Tools",
+      "reason": "Listing gratuito richiede: (1) link visibile ad awesome.tools in homepage, (2) Domain Rating 20 / 30 referring domains / 200 visite al mese - nessuno di questi presente. Alternativa a pagamento (49$) non autorizzata."
+    },
+    {
+      "directory": "Alternative.me",
+      "reason": "Richiede creare un account personale (email+password) prima di poter sottomettere - rimandato, serve il coinvolgimento diretto dell'utente."
+    }
+  ]
+}
