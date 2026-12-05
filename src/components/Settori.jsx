@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import {
-  Boxes,
   UtensilsCrossed,
   Factory,
   Truck,
@@ -39,8 +38,6 @@ export default function Settori() {
     <section data-tone="light" className="section section--strip">
       <div className="wrap">
         <Head
-          icon={Boxes}
-          label="I settori"
           title="Costruiamo sistemi operativi per"
           className="head--settori"
         />
