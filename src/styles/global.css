@@ -1328,10 +1328,15 @@ a.chip {
   margin: 1.4em 0;
   color: var(--text-2);
 }
+.blog-article__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.4em 0;
+}
 .blog-article__body table {
   width: 100%;
+  min-width: 480px;
   border-collapse: collapse;
-  margin: 1.4em 0;
   font-size: 15px;
 }
 .blog-article__body th,
@@ -1463,6 +1468,13 @@ a.chip {
 
 @media (max-width: 760px) {
   .blog-main { padding-top: 110px; }
+  .blog-article__body table {
+    font-size: 13.5px;
+  }
+  .blog-article__body th,
+  .blog-article__body td {
+    padding: 6px 8px;
+  }
   .blog-article__pager {
     grid-template-columns: 1fr;
   }

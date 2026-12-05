@@ -56,6 +56,13 @@ function parseMarkdown(content) {
   // imposta dal brief SEO): lo marchiamo per uno stile da richiamo ("in breve"),
   // senza duplicarne il contenuto altrove nella pagina.
   bodyHtml = bodyHtml.replace('<p>', '<p class="blog-article__lead">');
+  // Le tabelle di confronto possono avere più colonne di quante ne entrino
+  // a 680px: un wrapper scrollabile evita che il testo si comprima parola
+  // per parola sui telefoni stretti, senza toccare la tabella in sé.
+  bodyHtml = bodyHtml.replace(
+    /<table>[\s\S]*?<\/table>/g,
+    (table) => `<div class="blog-article__table-wrap">${table}</div>`
+  );
   return { bodyHtml, headings };
 }
 
