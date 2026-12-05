@@ -26,6 +26,7 @@ function postSchema(post) {
         isPartOf: { '@id': 'https://rush-ai.it/#website' },
         keywords: post.keyword,
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        ...(post.related?.length ? { relatedLink: post.related.map((r) => `${BASE}/blog/${r.slug}`) } : {}),
       },
       {
         '@type': 'BreadcrumbList',

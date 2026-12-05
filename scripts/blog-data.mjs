@@ -1,12 +1,63 @@
 import { readdir, readFile } from 'node:fs/promises';
 import matter from 'gray-matter';
-import { marked } from 'marked';
+import { Marked } from 'marked';
 
 const CONTENT_DIR = 'content/blog';
 
 function readingMinutes(markdown) {
   const words = markdown.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
+}
+
+function decodeEntities(str) {
+  return str
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"');
+}
+
+function slugify(text) {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+}
+
+/* Istanza di marked dedicata per ogni post (non quella globale condivisa):
+   readAllPosts fa il parsing in parallelo con Promise.all, e un renderer
+   con stato (slug già usati, indice) condiviso tra post diversi darebbe
+   id duplicati o persi per via della concorrenza. Aggiunge l'id agli H2
+   (serve all'indice cliccabile) e raccoglie {id, text} per ciascuno. */
+function parseMarkdown(content) {
+  const headings = [];
+  const seen = new Map();
+  const marked = new Marked({
+    renderer: {
+      heading(token) {
+        const html = this.parser.parseInline(token.tokens);
+        const text = decodeEntities(html.replace(/<[^>]+>/g, ''));
+        let id = slugify(text) || 'sezione';
+        const count = seen.get(id) || 0;
+        seen.set(id, count + 1);
+        if (count > 0) id = `${id}-${count + 1}`;
+        if (token.depth === 2) headings.push({ id, text });
+        return `<h${token.depth} id="${id}">${html}</h${token.depth}>\n`;
+      },
+    },
+  });
+  let bodyHtml = marked.parse(content);
+  // Il primo paragrafo è sempre la risposta diretta (struttura "answer-first"
+  // imposta dal brief SEO): lo marchiamo per uno stile da richiamo ("in breve"),
+  // senza duplicarne il contenuto altrove nella pagina.
+  bodyHtml = bodyHtml.replace('<p>', '<p class="blog-article__lead">');
+  return { bodyHtml, headings };
 }
 
 let cache = null;
@@ -32,6 +83,7 @@ export async function readAllPosts() {
       if (!data.title || !data.date) {
         throw new Error(`content/blog/${file}: servono "title" e "date" nel frontmatter`);
       }
+      const { bodyHtml, headings } = parseMarkdown(content);
       return {
         slug,
         sourcePath: `${CONTENT_DIR}/${file}`,
@@ -42,13 +94,35 @@ export async function readAllPosts() {
         sector: data.sector || 'generale',
         cluster: data.cluster || null,
         keyword: data.keyword || '',
-        bodyHtml: marked.parse(content),
+        bodyHtml,
+        headings,
         readingMinutes: readingMinutes(content),
       };
     })
   );
 
-  cache = posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+  posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+
+  const toLink = (p) => ({ slug: p.slug, title: p.title, sector: p.sector });
+  for (const post of posts) {
+    const sameCluster = post.cluster
+      ? posts.filter((p) => p.slug !== post.slug && p.cluster === post.cluster)
+      : [];
+    const pool = sameCluster.length > 0 ? sameCluster : posts.filter((p) => p.slug !== post.slug && p.sector === post.sector);
+    post.related = pool.slice(0, 3).map(toLink);
+
+    if (sameCluster.length > 0) {
+      const ordered = [...sameCluster, post].sort((a, b) => (a.date < b.date ? -1 : 1));
+      const i = ordered.findIndex((p) => p.slug === post.slug);
+      post.prev = i > 0 ? toLink(ordered[i - 1]) : null;
+      post.next = i < ordered.length - 1 ? toLink(ordered[i + 1]) : null;
+    } else {
+      post.prev = null;
+      post.next = null;
+    }
+  }
+
+  cache = posts;
   return cache;
 }
 
