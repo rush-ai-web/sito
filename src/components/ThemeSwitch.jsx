@@ -14,8 +14,8 @@ export default function ThemeSwitch() {
       className="tsw enter"
       style={{ '--enter-y': '24px', '--enter-dur': '0.6s', '--enter-delay': '1.2s' }}
       onClick={toggleTheme}
-      whileHover={{ transform: 'scale(1.04)', transition: { duration: 0.15 } }}
-      whileTap={{ transform: 'scale(0.96)', transition: { duration: 0.1 } }}
+      whileHover={{ scale: 1.04, transition: { duration: 0.15 } }}
+      whileTap={{ scale: 0.96, transition: { duration: 0.1 } }}
       aria-label={isDark ? 'Passa al tema chiaro' : 'Passa al tema scuro'}
     >
       <AnimatePresence initial={false}>
