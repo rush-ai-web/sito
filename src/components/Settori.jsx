@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import {
+  Boxes,
   UtensilsCrossed,
   Factory,
   Truck,
@@ -9,7 +10,9 @@ import {
   Building2,
   Scissors,
 } from 'lucide-react';
-import { Reveal } from './ui';
+import { Head } from './ui';
+import { useAnimationActivity } from '../lib/hooks';
+import { useReducedMotion } from '../lib/preferences';
 
 const SETTORI = [
   { icon: UtensilsCrossed, label: 'Ristorazione' },
@@ -22,27 +25,39 @@ const SETTORI = [
   { icon: Scissors, label: 'Artigianato' },
 ];
 
-/* Nastro continuo: due copie identiche che scorrono, così il
-   ciclo non ha mai un salto visibile. */
+/* Nastro continuo: due copie identiche che scorrono, così il ciclo non ha
+   mai un salto visibile. Il loop parte solo a idratazione conclusa: se
+   partisse subito, mentre le entrate vengono saltate Motion lo chiuderebbe
+   di colpo sull'ultimo frame e resterebbe fermo (stesso motivo per cui gli
+   altri loop decorativi del sito usano useAnimationActivity). */
 export default function Settori() {
+  const reduce = useReducedMotion();
+  const [stripRef, active] = useAnimationActivity();
+  const loop = !reduce && active;
+
   return (
     <section data-tone="light" className="section section--strip">
       <div className="wrap">
-        <Reveal as="p" className="t-label" style={{ textAlign: 'center', marginBottom: 28 }}>
-          Costruiamo sistemi operativi per
-        </Reveal>
+        <Head
+          icon={Boxes}
+          label="I settori"
+          title="Costruiamo sistemi operativi per"
+          className="head--settori"
+        />
       </div>
 
-      <div className="marquee">
+      <div className="marquee" ref={stripRef}>
         <motion.div
           className="marquee__track"
-          animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 34, ease: 'linear', repeat: Infinity }}
+          animate={loop ? { x: ['0%', '-50%'] } : { x: '0%' }}
+          transition={loop ? { duration: 34, ease: 'linear', repeat: Infinity } : { duration: 0 }}
         >
           {[0, 1].map((copy) =>
             SETTORI.map(({ icon: Icon, label }) => (
-              <span className="marquee__item" key={`${copy}-${label}`} aria-hidden={copy === 1}>
-                <Icon size={18} strokeWidth={1.75} />
+              <span className="sector-chip" key={`${copy}-${label}`} aria-hidden={copy === 1}>
+                <span className="sector-chip__ic">
+                  <Icon size={13} strokeWidth={2.1} />
+                </span>
                 {label}
               </span>
             ))
