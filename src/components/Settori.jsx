@@ -6,7 +6,6 @@ import {
   Store,
   Stethoscope,
   HardHat,
-  Building2,
   Scissors,
 } from 'lucide-react';
 import { Head } from './ui';
@@ -17,10 +16,9 @@ const SETTORI = [
   { icon: UtensilsCrossed, label: 'Ristorazione' },
   { icon: Factory, label: 'Produzione' },
   { icon: Truck, label: 'Logistica' },
-  { icon: Store, label: 'Retail' },
+  { icon: Store, label: 'Negozi' },
   { icon: Stethoscope, label: 'Studi medici' },
   { icon: HardHat, label: 'Edilizia' },
-  { icon: Building2, label: 'Servizi' },
   { icon: Scissors, label: 'Artigianato' },
 ];
 
