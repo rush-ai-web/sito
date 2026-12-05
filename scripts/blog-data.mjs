@@ -4,9 +4,8 @@ import { Marked } from 'marked';
 
 const CONTENT_DIR = 'content/blog';
 
-function readingMinutes(markdown) {
-  const words = markdown.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
+function wordCount(markdown) {
+  return markdown.trim().split(/\s+/).filter(Boolean).length;
 }
 
 function decodeEntities(str) {
@@ -84,6 +83,7 @@ export async function readAllPosts() {
         throw new Error(`content/blog/${file}: servono "title" e "date" nel frontmatter`);
       }
       const { bodyHtml, headings } = parseMarkdown(content);
+      const words = wordCount(content);
       return {
         slug,
         sourcePath: `${CONTENT_DIR}/${file}`,
@@ -96,7 +96,8 @@ export async function readAllPosts() {
         keyword: data.keyword || '',
         bodyHtml,
         headings,
-        readingMinutes: readingMinutes(content),
+        wordCount: words,
+        readingMinutes: Math.max(1, Math.round(words / 200)),
       };
     })
   );

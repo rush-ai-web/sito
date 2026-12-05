@@ -2,6 +2,7 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import BlogApp from './BlogApp';
 import { ORGANIZATION, WEBSITE } from './render';
+import { sectorBySlug } from './lib/sectors';
 
 const BASE = 'https://rush-ai.it';
 
@@ -17,6 +18,7 @@ function postSchema(post) {
         '@id': `${url}#article`,
         headline: post.title,
         description: post.excerpt,
+        image: `${BASE}/favicon.png`,
         url,
         datePublished: post.date,
         dateModified: post.dateModified || post.date,
@@ -25,8 +27,14 @@ function postSchema(post) {
         publisher: { '@id': 'https://rush-ai.it/#organization' },
         isPartOf: { '@id': 'https://rush-ai.it/#website' },
         keywords: post.keyword,
-        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        ...(post.related?.length ? { relatedLink: post.related.map((r) => `${BASE}/blog/${r.slug}`) } : {}),
+        wordCount: post.wordCount,
+        articleSection: sectorBySlug(post.sector).label,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': url,
+          breadcrumb: { '@id': `${url}#breadcrumb` },
+          ...(post.related?.length ? { relatedLink: post.related.map((r) => `${BASE}/blog/${r.slug}`) } : {}),
+        },
       },
       {
         '@type': 'BreadcrumbList',
