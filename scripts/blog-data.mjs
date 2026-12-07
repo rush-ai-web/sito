@@ -101,6 +101,8 @@ export async function readAllPosts() {
         sector: data.sector || 'generale',
         cluster: data.cluster || null,
         keyword: data.keyword || '',
+        image: data.image || null,
+        imageAlt: data.imageAlt || '',
         bodyHtml,
         headings,
         wordCount: words,

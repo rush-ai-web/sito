@@ -1,6 +1,8 @@
 import { useRef } from 'react';
+import { Sparkles, Clock, Calendar } from 'lucide-react';
 import BlogChrome from './BlogChrome';
 import ReadingProgress from './ReadingProgress';
+import TableOfContents from './TableOfContents';
 import { sectorBySlug } from '../../lib/sectors';
 
 function formatDate(iso) {
@@ -37,69 +39,80 @@ export default function BlogPost({ post }) {
             <span aria-hidden="true">/</span>
             <span aria-current="page">{post.title}</span>
           </nav>
-          <a className="chip chip--surface blog-article__sector" href={`/blog/categoria/${sector.slug}/`}>
-            <Icon size={14} strokeWidth={2} />
-            {sector.label}
-          </a>
           <h1 className="blog-article__title">{post.title}</h1>
-          <p className="blog-article__meta">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {post.readingMinutes ? <> · {post.readingMinutes} min di lettura</> : null}
-          </p>
+          <div className="blog-article__pills">
+            <span className="chip chip--surface">
+              <Sparkles size={14} strokeWidth={2} />
+              Rush AI
+            </span>
+            <a className="chip chip--surface" href={`/blog/categoria/${sector.slug}/`}>
+              <Icon size={14} strokeWidth={2} />
+              {sector.label}
+            </a>
+            {post.readingMinutes ? (
+              <span className="chip chip--surface">
+                <Clock size={14} strokeWidth={2} />
+                {post.readingMinutes} min di lettura
+              </span>
+            ) : null}
+            <span className="chip chip--surface">
+              <Calendar size={14} strokeWidth={2} />
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+            </span>
+          </div>
         </div>
 
-        {hasToc ? (
-          <details className="wrap blog-article__toc">
-            <summary>In questo articolo</summary>
-            <ul>
-              {post.headings.map((h) => (
-                <li key={h.id}>
-                  <a href={`#${h.id}`}>{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ) : null}
-
-        <div className="wrap blog-article__body" ref={bodyRef} dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
-
-        <div className="wrap blog-article__cta">
-          <a className="btn btn--primary btn--hero" href="/#contatti">
-            Parliamo della tua attività
-          </a>
-        </div>
-
-        {hasRelated ? (
-          <div className="wrap blog-article__related">
-            <p className="blog-article__related-label">Continua a leggere</p>
-            <div className="blog-article__related-list">
-              {post.related.map((r) => (
-                <PostLink key={r.slug} post={r} />
-              ))}
-            </div>
+        {post.image ? (
+          <div className="wrap blog-article__cover">
+            <img src={post.image} alt={post.imageAlt || post.title} loading="eager" />
           </div>
         ) : null}
 
-        {hasPager ? (
-          <nav className="wrap blog-article__pager" aria-label="Articoli della stessa serie">
-            {post.prev ? (
-              <a className="blog-article__pager-link blog-article__pager-link--prev" href={`/blog/${post.prev.slug}`}>
-                <span className="blog-article__pager-dir">Precedente</span>
-                <span className="blog-article__pager-title">{post.prev.title}</span>
+        <div className="wrap blog-article__layout">
+          <div className="blog-article__main">
+            <div className="blog-article__body" ref={bodyRef} dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
+
+            <div className="blog-article__cta">
+              <a className="btn btn--primary btn--hero" href="/#contatti">
+                Parliamo della tua attività
               </a>
-            ) : (
-              <span />
-            )}
-            {post.next ? (
-              <a className="blog-article__pager-link blog-article__pager-link--next" href={`/blog/${post.next.slug}`}>
-                <span className="blog-article__pager-dir">Successivo</span>
-                <span className="blog-article__pager-title">{post.next.title}</span>
-              </a>
-            ) : (
-              <span />
-            )}
-          </nav>
-        ) : null}
+            </div>
+
+            {hasRelated ? (
+              <div className="blog-article__related">
+                <p className="blog-article__related-label">Continua a leggere</p>
+                <div className="blog-article__related-list">
+                  {post.related.map((r) => (
+                    <PostLink key={r.slug} post={r} />
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {hasPager ? (
+              <nav className="blog-article__pager" aria-label="Articoli della stessa serie">
+                {post.prev ? (
+                  <a className="blog-article__pager-link blog-article__pager-link--prev" href={`/blog/${post.prev.slug}`}>
+                    <span className="blog-article__pager-dir">Precedente</span>
+                    <span className="blog-article__pager-title">{post.prev.title}</span>
+                  </a>
+                ) : (
+                  <span />
+                )}
+                {post.next ? (
+                  <a className="blog-article__pager-link blog-article__pager-link--next" href={`/blog/${post.next.slug}`}>
+                    <span className="blog-article__pager-dir">Successivo</span>
+                    <span className="blog-article__pager-title">{post.next.title}</span>
+                  </a>
+                ) : (
+                  <span />
+                )}
+              </nav>
+            ) : null}
+          </div>
+
+          {hasToc ? <TableOfContents headings={post.headings} /> : null}
+        </div>
       </article>
     </BlogChrome>
   );

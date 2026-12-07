@@ -1214,18 +1214,32 @@ a.chip {
   position: relative;
   overflow: hidden;
 }
-.blog-article__sector {
-  margin-bottom: 16px;
-}
 .blog-article__title {
   font-size: clamp(28px, 4vw, 42px);
   line-height: 1.15;
   letter-spacing: -0.01em;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
-.blog-article__meta {
-  color: var(--text-2);
-  font-size: 14px;
+.blog-article__pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.blog-article__pills time {
+  color: inherit;
+}
+
+.blog-article__cover {
+  max-width: 720px;
+  margin: 28px auto 0;
+}
+.blog-article__cover img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--r-card);
+  display: block;
 }
 
 /* Barra di progresso lettura: sopra la navbar (z-index 60), puro feedback
@@ -1244,50 +1258,59 @@ a.chip {
   background: var(--accent);
 }
 
-.blog-article__toc {
-  max-width: 680px;
-  margin: 28px auto 0;
-  padding: 14px 18px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-card);
-  background: var(--surface);
+/* Layout a due colonne: testo a sinistra, indice "di fianco" a destra
+   (sticky, si attiva voce per voce con lo scroll). Sotto i 981px diventa
+   una sola colonna: l'indice passa sopra al testo (via `order`, il DOM
+   resta testo-poi-indice per la lettura/SEO) e perde lo sticky. */
+.blog-article__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 680px) 220px;
+  justify-content: center;
+  align-items: start;
+  gap: 64px;
+  margin-top: var(--s-block);
 }
-.blog-article__toc summary {
-  cursor: pointer;
+.blog-article__main {
+  min-width: 0;
+}
+
+.blog-article__toc-aside {
+  position: sticky;
+  top: 116px;
+}
+.blog-article__toc-label {
+  font-size: 12px;
   font-weight: 600;
-  font-size: 14px;
-  list-style: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  margin-bottom: 14px;
 }
-.blog-article__toc summary::-webkit-details-marker {
-  display: none;
+.blog-article__toc-aside ul {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
 }
-.blog-article__toc summary::after {
-  content: '+';
-  float: right;
-  color: var(--text-2);
-}
-.blog-article__toc[open] summary::after {
-  content: '\2212';
-}
-.blog-article__toc ul {
-  margin: 12px 0 2px;
-  padding-left: 1.2em;
-  font-size: 14.5px;
-}
-.blog-article__toc li {
-  margin-bottom: 6px;
-}
-.blog-article__toc a {
+.blog-article__toc-aside a {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.4;
   color: var(--text-2);
   text-decoration: none;
+  padding-left: 13px;
+  border-left: 2px solid transparent;
+  transition: color var(--d-hover) var(--e-out), border-color var(--d-hover) var(--e-out);
 }
-.blog-article__toc a:hover {
-  color: var(--accent-text);
+.blog-article__toc-aside a:hover {
+  color: var(--text);
+}
+.blog-article__toc-aside a.is-active {
+  color: var(--text);
+  font-weight: 600;
+  border-left-color: var(--accent);
 }
 
 .blog-article__body {
-  max-width: 680px;
-  margin: var(--s-block) auto 0;
   font-size: 17px;
   line-height: 1.7;
 }
@@ -1346,14 +1369,12 @@ a.chip {
   text-align: left;
 }
 .blog-article__cta {
-  max-width: 680px;
-  margin: var(--s-block) auto 0;
+  margin-top: var(--s-block);
   text-align: center;
 }
 
 .blog-article__related {
-  max-width: 680px;
-  margin: var(--s-block) auto 0;
+  margin-top: var(--s-block);
 }
 .blog-article__related-label {
   font-size: 13px;
@@ -1387,8 +1408,7 @@ a.chip {
 }
 
 .blog-article__pager {
-  max-width: 680px;
-  margin: 24px auto 0;
+  margin-top: 24px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
@@ -1464,6 +1484,24 @@ a.chip {
 .blog-index__empty {
   color: var(--text-2);
   grid-column: 1 / -1;
+}
+
+/* L'indice di fianco ha bisogno di spazio oltre alla colonna di lettura
+   (680px) più il suo stesso ingombro (220px + 64px di gap): sotto quella
+   soglia passa sopra al testo, senza sticky, su un'unica colonna. */
+@media (max-width: 980px) {
+  .blog-article__layout {
+    grid-template-columns: minmax(0, 680px);
+    max-width: 680px;
+    margin-inline: auto;
+  }
+  .blog-article__toc-aside {
+    position: static;
+    order: -1;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--hairline);
+  }
 }
 
 @media (max-width: 760px) {
