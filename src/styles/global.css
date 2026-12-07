@@ -1185,7 +1185,7 @@ a.chip {
    Blog
    ============================================================ */
 .blog-main {
-  padding-top: 140px;
+  padding-top: 104px;
   padding-bottom: var(--s-block);
   min-height: 60vh;
 }
@@ -1283,7 +1283,6 @@ a.chip {
   column-gap: 32px;
   row-gap: 32px;
   align-items: start;
-  margin-top: var(--s-block);
 }
 .blog-article__main {
   grid-area: main;
@@ -1489,6 +1488,26 @@ a.chip {
 .blog-article__cta {
   margin-top: var(--s-block);
   text-align: center;
+  padding: 40px 32px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+.blog-article__cta-title {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  max-width: 560px;
+  margin-inline: auto;
+}
+.blog-article__cta-text {
+  margin-top: 10px;
+  color: var(--text-2);
+  max-width: 480px;
+  margin-inline: auto;
+}
+.blog-article__cta .btn--hero {
+  margin-top: 24px;
 }
 
 .blog-article__related {
@@ -1620,7 +1639,7 @@ a.chip {
 }
 
 @media (max-width: 760px) {
-  .blog-main { padding-top: 110px; }
+  .blog-main { padding-top: 92px; }
   .blog-article__body table {
     font-size: 13.5px;
   }

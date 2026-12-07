@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Sparkles, Clock, Calendar } from 'lucide-react';
+import { Sparkles, Clock, Calendar, ArrowDown } from 'lucide-react';
 import BlogChrome from './BlogChrome';
 import ReadingProgress from './ReadingProgress';
 import TableOfContents from './TableOfContents';
@@ -55,25 +55,6 @@ export default function BlogPost({ post }) {
             </nav>
             <h1 className="blog-article__title">{post.title}</h1>
 
-            {post.image ? (
-              <div className="blog-article__cover">
-                <img src={post.image} alt={post.imageAlt || post.title} loading="eager" />
-                {post.imageCredit ? (
-                  <p className="blog-article__cover-credit">
-                    Foto:{' '}
-                    {post.imageCreditUrl ? (
-                      <a href={post.imageCreditUrl} target="_blank" rel="noopener noreferrer">
-                        {post.imageCredit}
-                      </a>
-                    ) : (
-                      post.imageCredit
-                    )}
-                    {' '}· CC BY 2.0
-                  </p>
-                ) : null}
-              </div>
-            ) : null}
-
             <div className="blog-article__pills">
               <span className="chip chip--surface">
                 <Sparkles size={14} strokeWidth={2} />
@@ -93,6 +74,25 @@ export default function BlogPost({ post }) {
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
               </span>
             </div>
+
+            {post.image ? (
+              <div className="blog-article__cover">
+                <img src={post.image} alt={post.imageAlt || post.title} loading="eager" />
+                {post.imageCredit ? (
+                  <p className="blog-article__cover-credit">
+                    Foto:{' '}
+                    {post.imageCreditUrl ? (
+                      <a href={post.imageCreditUrl} target="_blank" rel="noopener noreferrer">
+                        {post.imageCredit}
+                      </a>
+                    ) : (
+                      post.imageCredit
+                    )}
+                    {' '}· CC BY 2.0
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
           </div>
 
           {hasToc ? <TableOfContents headings={post.headings} /> : null}
@@ -101,8 +101,13 @@ export default function BlogPost({ post }) {
             <div className="blog-article__body" ref={bodyRef} dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
 
             <div className="blog-article__cta">
+              <p className="blog-article__cta-title">Vuoi smettere di rincorrere i dati sparsi tra Excel e gestionali?</p>
+              <p className="blog-article__cta-text">Rush AI collega gli strumenti che usi già e ti dà le risposte in un posto solo.</p>
               <a className="btn btn--primary btn--hero" href="/#contatti">
                 Parliamo della tua attività
+                <span className="btn__badge">
+                  <ArrowDown size={16} strokeWidth={2.2} />
+                </span>
               </a>
             </div>
 
