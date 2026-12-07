@@ -120,6 +120,10 @@ export async function readAllPosts() {
       : [];
     const pool = sameCluster.length > 0 ? sameCluster : posts.filter((p) => p.slug !== post.slug && p.sector === post.sector);
     post.related = pool.slice(0, 3).map(toLink);
+    // posts sono già ordinati per data decrescente: i primi 3 esclusi il
+    // post stesso sono semplicemente i più recenti, indipendentemente da
+    // cluster/settore (usato dalla sidebar "Articoli recenti").
+    post.recent = posts.filter((p) => p.slug !== post.slug).slice(0, 3).map(toLink);
 
     if (sameCluster.length > 0) {
       const ordered = [...sameCluster, post].sort((a, b) => (a.date < b.date ? -1 : 1));

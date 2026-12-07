@@ -3,7 +3,8 @@ import { Sparkles, Clock, Calendar } from 'lucide-react';
 import BlogChrome from './BlogChrome';
 import ReadingProgress from './ReadingProgress';
 import TableOfContents from './TableOfContents';
-import { sectorBySlug } from '../../lib/sectors';
+import ShareLinks from './ShareLinks';
+import { sectorBySlug, SECTORS } from '../../lib/sectors';
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -19,20 +20,32 @@ function PostLink({ post }) {
   );
 }
 
+function RecentPostCard({ post }) {
+  return (
+    <a className="blog-article__recent-link" href={`/blog/${post.slug}`}>
+      <span className="blog-article__recent-date">
+        <time dateTime={post.date}>{formatDate(post.date)}</time>
+      </span>
+      <span className="blog-article__recent-title">{post.title}</span>
+    </a>
+  );
+}
+
 export default function BlogPost({ post }) {
   const sector = sectorBySlug(post.sector);
-  const Icon = sector.icon;
   const bodyRef = useRef(null);
   const hasToc = post.headings && post.headings.length >= 2;
   const hasRelated = post.related && post.related.length > 0;
   const hasPager = post.prev || post.next;
+  const hasRecent = post.recent && post.recent.length > 0;
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://rush-ai.it';
 
   return (
     <BlogChrome>
       <ReadingProgress targetRef={bodyRef} />
       <article className="blog-article">
         <div className="wrap blog-article__header fx-spot fx-accent-glow">
-          <nav className="blog-breadcrumb" aria-label="Posizione nel sito">
+          <nav className="blog-breadcrumb blog-breadcrumb--sm" aria-label="Posizione nel sito">
             <a href="/">Rush AI</a>
             <span aria-hidden="true">/</span>
             <a href="/blog/">Blog</a>
@@ -40,26 +53,6 @@ export default function BlogPost({ post }) {
             <span aria-current="page">{post.title}</span>
           </nav>
           <h1 className="blog-article__title">{post.title}</h1>
-          <div className="blog-article__pills">
-            <span className="chip chip--surface">
-              <Sparkles size={14} strokeWidth={2} />
-              Rush AI
-            </span>
-            <a className="chip chip--surface" href={`/blog/categoria/${sector.slug}/`}>
-              <Icon size={14} strokeWidth={2} />
-              {sector.label}
-            </a>
-            {post.readingMinutes ? (
-              <span className="chip chip--surface">
-                <Clock size={14} strokeWidth={2} />
-                {post.readingMinutes} min di lettura
-              </span>
-            ) : null}
-            <span className="chip chip--surface">
-              <Calendar size={14} strokeWidth={2} />
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
-            </span>
-          </div>
         </div>
 
         {post.image ? (
@@ -68,7 +61,29 @@ export default function BlogPost({ post }) {
           </div>
         ) : null}
 
+        <div className="wrap blog-article__pills">
+          <span className="chip chip--surface">
+            <Sparkles size={14} strokeWidth={2} />
+            Rush AI
+          </span>
+          <a className="chip chip--surface" href={`/blog/categoria/${sector.slug}/`}>
+            {sector.label}
+          </a>
+          {post.readingMinutes ? (
+            <span className="chip chip--surface">
+              <Clock size={14} strokeWidth={2} />
+              {post.readingMinutes} min di lettura
+            </span>
+          ) : null}
+          <span className="chip chip--surface">
+            <Calendar size={14} strokeWidth={2} />
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+          </span>
+        </div>
+
         <div className="wrap blog-article__layout">
+          {hasToc ? <TableOfContents headings={post.headings} /> : null}
+
           <div className="blog-article__main">
             <div className="blog-article__body" ref={bodyRef} dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
 
@@ -80,7 +95,7 @@ export default function BlogPost({ post }) {
 
             {hasRelated ? (
               <div className="blog-article__related">
-                <p className="blog-article__related-label">Continua a leggere</p>
+                <p className="blog-article__side-label">Continua a leggere</p>
                 <div className="blog-article__related-list">
                   {post.related.map((r) => (
                     <PostLink key={r.slug} post={r} />
@@ -111,7 +126,34 @@ export default function BlogPost({ post }) {
             ) : null}
           </div>
 
-          {hasToc ? <TableOfContents headings={post.headings} /> : null}
+          <aside className="blog-article__side">
+            <div className="blog-article__side-block">
+              <p className="blog-article__side-label">Condividi l'articolo</p>
+              <ShareLinks url={`${origin}/blog/${post.slug}`} title={post.title} />
+            </div>
+
+            {hasRecent ? (
+              <div className="blog-article__side-block">
+                <p className="blog-article__side-label">Articoli recenti</p>
+                <div className="blog-article__recent-list">
+                  {post.recent.map((r) => (
+                    <RecentPostCard key={r.slug} post={r} />
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            <div className="blog-article__side-block">
+              <p className="blog-article__side-label">Categorie</p>
+              <div className="blog-article__side-categories">
+                {SECTORS.map((s) => (
+                  <a key={s.slug} className="chip chip--surface" href={`/blog/categoria/${s.slug}/`}>
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </aside>
         </div>
       </article>
     </BlogChrome>

@@ -26,7 +26,7 @@ export default function TableOfContents({ headings }) {
 
   return (
     <nav className="blog-article__toc-aside" aria-label="Indice dell'articolo">
-      <p className="blog-article__toc-label">In questo articolo</p>
+      <p className="blog-article__side-label">In questo articolo</p>
       <ul>
         {headings.map((h) => (
           <li key={h.id}>

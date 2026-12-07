@@ -1210,20 +1210,25 @@ a.chip {
 .blog-article__header {
   max-width: 720px;
   margin-inline: auto;
-  text-align: center;
+  text-align: left;
   position: relative;
   overflow: hidden;
+}
+.blog-breadcrumb--sm {
+  font-size: 12px;
+  margin-bottom: 14px;
 }
 .blog-article__title {
   font-size: clamp(28px, 4vw, 42px);
   line-height: 1.15;
   letter-spacing: -0.01em;
-  margin-bottom: 18px;
 }
 .blog-article__pills {
+  max-width: 720px;
+  margin: 24px auto 0;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
 }
 .blog-article__pills time {
@@ -1258,27 +1263,32 @@ a.chip {
   background: var(--accent);
 }
 
-/* Layout a due colonne: testo a sinistra, indice "di fianco" a destra
-   (sticky, si attiva voce per voce con lo scroll). Sotto i 981px diventa
-   una sola colonna: l'indice passa sopra al testo (via `order`, il DOM
-   resta testo-poi-indice per la lettura/SEO) e perde lo sticky. */
+/* Layout a tre colonne: indice a sinistra, testo al centro, sidebar
+   (condividi / articoli recenti / categorie) a destra - entrambe le
+   colonne laterali sticky, si attivano voce per voce con lo scroll.
+   Sotto i 1240px diventa una sola colonna: l'indice passa sopra al testo
+   (via `order`, il DOM resta indice-testo-sidebar) e la sidebar scorre
+   sotto, entrambe senza sticky. */
 .blog-article__layout {
   display: grid;
-  grid-template-columns: minmax(0, 680px) 220px;
+  grid-template-columns: 200px minmax(0, 680px) 260px;
   justify-content: center;
   align-items: start;
-  gap: 64px;
+  gap: 48px;
   margin-top: var(--s-block);
 }
 .blog-article__main {
+  grid-column: 2;
   min-width: 0;
 }
 
 .blog-article__toc-aside {
+  grid-column: 1;
   position: sticky;
   top: 116px;
 }
-.blog-article__toc-label {
+.blog-article__toc-label,
+.blog-article__side-label {
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -1290,6 +1300,9 @@ a.chip {
   display: flex;
   flex-direction: column;
   gap: 11px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 .blog-article__toc-aside a {
   display: block;
@@ -1308,6 +1321,67 @@ a.chip {
   color: var(--text);
   font-weight: 600;
   border-left-color: var(--accent);
+}
+
+.blog-article__side {
+  grid-column: 3;
+  position: sticky;
+  top: 116px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.blog-article__share {
+  display: flex;
+  gap: 10px;
+}
+.blog-article__share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--btn-fill);
+  color: var(--btn-ink);
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--d-hover) var(--e-out);
+}
+.blog-article__share-btn:hover {
+  opacity: 0.8;
+}
+.blog-article__recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.blog-article__recent-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid var(--hairline);
+}
+.blog-article__recent-link:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.blog-article__recent-date {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.blog-article__recent-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.blog-article__side-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .blog-article__body {
@@ -1355,6 +1429,8 @@ a.chip {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin: 1.4em 0;
+  border-radius: var(--r-card);
+  border: 1px solid var(--hairline);
 }
 .blog-article__body table {
   width: 100%;
@@ -1362,11 +1438,21 @@ a.chip {
   border-collapse: collapse;
   font-size: 15px;
 }
+.blog-article__body thead th {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.blog-article__body tbody tr:nth-child(even) {
+  background: var(--accent-soft);
+}
 .blog-article__body th,
 .blog-article__body td {
-  border: 1px solid var(--hairline);
-  padding: 8px 10px;
+  padding: 10px 12px;
   text-align: left;
+}
+.blog-article__body td {
+  border-top: 1px solid var(--hairline);
 }
 .blog-article__cta {
   margin-top: var(--s-block);
@@ -1375,14 +1461,6 @@ a.chip {
 
 .blog-article__related {
   margin-top: var(--s-block);
-}
-.blog-article__related-label {
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-2);
-  margin-bottom: 14px;
 }
 .blog-article__related-list {
   display: grid;
@@ -1486,14 +1564,19 @@ a.chip {
   grid-column: 1 / -1;
 }
 
-/* L'indice di fianco ha bisogno di spazio oltre alla colonna di lettura
-   (680px) più il suo stesso ingombro (220px + 64px di gap): sotto quella
-   soglia passa sopra al testo, senza sticky, su un'unica colonna. */
-@media (max-width: 980px) {
+/* Le due colonne laterali (indice + sidebar) hanno bisogno di spazio oltre
+   alla colonna di lettura (680px): sotto quella soglia tutto diventa una
+   sola colonna, nell'ordine indice-testo-sidebar, senza sticky. */
+@media (max-width: 1239px) {
   .blog-article__layout {
     grid-template-columns: minmax(0, 680px);
     max-width: 680px;
     margin-inline: auto;
+  }
+  .blog-article__toc-aside,
+  .blog-article__main,
+  .blog-article__side {
+    grid-column: auto;
   }
   .blog-article__toc-aside {
     position: static;
@@ -1501,6 +1584,12 @@ a.chip {
     margin-bottom: 32px;
     padding-bottom: 20px;
     border-bottom: 1px solid var(--hairline);
+  }
+  .blog-article__side {
+    position: static;
+    margin-top: var(--s-block);
+    padding-top: 28px;
+    border-top: 1px solid var(--hairline);
   }
 }
 
