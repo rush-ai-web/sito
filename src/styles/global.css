@@ -1207,9 +1207,8 @@ a.chip {
   font-weight: 500;
 }
 
-.blog-article__header {
-  max-width: 720px;
-  margin-inline: auto;
+.blog-article__headrow {
+  grid-area: head;
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -1224,8 +1223,7 @@ a.chip {
   letter-spacing: -0.01em;
 }
 .blog-article__pills {
-  max-width: 720px;
-  margin: 24px auto 0;
+  margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
@@ -1236,8 +1234,7 @@ a.chip {
 }
 
 .blog-article__cover {
-  max-width: 720px;
-  margin: 28px auto 0;
+  margin-top: 28px;
 }
 .blog-article__cover img {
   width: 100%;
@@ -1263,27 +1260,29 @@ a.chip {
   background: var(--accent);
 }
 
-/* Layout a tre colonne: indice a sinistra, testo al centro, sidebar
-   (condividi / articoli recenti / categorie) a destra - entrambe le
-   colonne laterali sticky, si attivano voce per voce con lo scroll.
-   Sotto i 1240px diventa una sola colonna: l'indice passa sopra al testo
-   (via `order`, il DOM resta indice-testo-sidebar) e la sidebar scorre
-   sotto, entrambe senza sticky. */
-.blog-article__layout {
+/* Griglia unica a tre colonne: il titolo (con breadcrumb/copertina/pill)
+   parte dalla stessa riga/colonna dell'indice a sinistra, non da una
+   colonna centrata a sé; la sidebar a destra (condividi / articoli
+   recenti / categorie) occupa entrambe le righe, "tirata su" fino alla
+   testata. Sotto i 1160px (soglia dove il .wrap raggiunge il suo
+   max-width) diventa una sola colonna, nell'ordine testata-indice-corpo-
+   sidebar, senza sticky. */
+.blog-article__grid {
   display: grid;
-  grid-template-columns: 200px minmax(0, 680px) 260px;
-  justify-content: center;
+  grid-template-columns: 180px minmax(0, 620px) 220px;
+  grid-template-areas: 'head head side' 'toc main side';
+  column-gap: 40px;
+  row-gap: 32px;
   align-items: start;
-  gap: 48px;
   margin-top: var(--s-block);
 }
 .blog-article__main {
-  grid-column: 2;
+  grid-area: main;
   min-width: 0;
 }
 
 .blog-article__toc-aside {
-  grid-column: 1;
+  grid-area: toc;
   position: sticky;
   top: 116px;
 }
@@ -1324,15 +1323,23 @@ a.chip {
 }
 
 .blog-article__side {
-  grid-column: 3;
+  grid-area: side;
   position: sticky;
   top: 116px;
+}
+.blog-article__side-card {
   display: flex;
   flex-direction: column;
   gap: 28px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-1);
 }
 .blog-article__share {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 .blog-article__share-btn {
@@ -1565,31 +1572,24 @@ a.chip {
 }
 
 /* Le due colonne laterali (indice + sidebar) hanno bisogno di spazio oltre
-   alla colonna di lettura (680px): sotto quella soglia tutto diventa una
-   sola colonna, nell'ordine indice-testo-sidebar, senza sticky. */
-@media (max-width: 1239px) {
-  .blog-article__layout {
+   alla colonna di lettura: sotto quella soglia (il .wrap raggiunge il suo
+   max-width 1160px attorno a lì) tutto diventa una sola colonna, nello
+   stesso ordine del DOM (testata, indice, corpo, sidebar), senza sticky. */
+@media (max-width: 1180px) {
+  .blog-article__grid {
     grid-template-columns: minmax(0, 680px);
+    grid-template-areas: 'head' 'toc' 'main' 'side';
     max-width: 680px;
     margin-inline: auto;
   }
-  .blog-article__toc-aside,
-  .blog-article__main,
-  .blog-article__side {
-    grid-column: auto;
-  }
   .blog-article__toc-aside {
     position: static;
-    order: -1;
     margin-bottom: 32px;
     padding-bottom: 20px;
     border-bottom: 1px solid var(--hairline);
   }
   .blog-article__side {
     position: static;
-    margin-top: var(--s-block);
-    padding-top: 28px;
-    border-top: 1px solid var(--hairline);
   }
 }
 

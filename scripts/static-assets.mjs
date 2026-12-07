@@ -13,8 +13,13 @@ export const logoAssets = readdirSync(directory)
     return { name, source, fileName: `assets/${name.replace(/\.(png|webp)$/, `-${hash}.$1`)}` };
   });
 
+// Percorso assoluto (non "./nome"): il bundle JS è condiviso da tutte le
+// pagine, comprese quelle annidate (/blog/<slug>). Un path relativo che
+// rientra dopo l'idratazione (es. tema scuro rilevato lato client, diverso
+// dal default 'light' del prerender) si risolverebbe rispetto alla
+// sotto-cartella della pagina invece che dalla radice del sito, 404.
 export function versionLogoUrls(text) {
-  for (const { name, fileName } of logoAssets) text = text.replaceAll(`./${name}`, `./${fileName}`);
+  for (const { name, fileName } of logoAssets) text = text.replaceAll(`/${name}`, `/${fileName}`);
   return text;
 }
 

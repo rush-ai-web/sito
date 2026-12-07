@@ -174,8 +174,8 @@ export default function Hero() {
       <div className="wrap hero__wrap">
         <div className="hero__logo-eyebrow enter">
           <img
-            src="./rush-logo.png"
-            srcSet="./rush-logo-192.png 192w, ./rush-logo-320.png 320w, ./rush-logo.png 800w"
+            src="/rush-logo.png"
+            srcSet="/rush-logo-192.png 192w, /rush-logo-320.png 320w, /rush-logo.png 800w"
             sizes="144px"
             alt="Logo Rush"
             width="800"
@@ -184,8 +184,8 @@ export default function Hero() {
             className="hero__logo-img hero__logo-img--l"
           />
           <img
-            src="./rush-logo-dark.png"
-            srcSet="./rush-logo-dark-192.png 192w, ./rush-logo-dark-320.png 320w, ./rush-logo-dark.png 800w"
+            src="/rush-logo-dark.png"
+            srcSet="/rush-logo-dark-192.png 192w, /rush-logo-dark-320.png 320w, /rush-logo-dark.png 800w"
             sizes="144px"
             alt="Logo Rush"
             width="800"

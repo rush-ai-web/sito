@@ -9,22 +9,22 @@ import { EASE_MODAL } from '../lib/motion';
 const LOGO_SETS = {
   default: {
     dark: {
-      src: './rush-logo-dark.png',
-      srcSet: './rush-logo-dark-192.png 192w, ./rush-logo-dark-320.png 320w, ./rush-logo-dark.png 800w',
+      src: '/rush-logo-dark.png',
+      srcSet: '/rush-logo-dark-192.png 192w, /rush-logo-dark-320.png 320w, /rush-logo-dark.png 800w',
     },
     light: {
-      src: './rush-logo.png',
-      srcSet: './rush-logo-192.png 192w, ./rush-logo-320.png 320w, ./rush-logo.png 800w',
+      src: '/rush-logo.png',
+      srcSet: '/rush-logo-192.png 192w, /rush-logo-320.png 320w, /rush-logo.png 800w',
     },
   },
   ristorazione: {
     dark: {
-      src: './rush-logo-orange-dark.webp',
-      srcSet: './rush-logo-orange-dark-192.webp 192w, ./rush-logo-orange-dark-320.webp 320w, ./rush-logo-orange-dark.webp 800w',
+      src: '/rush-logo-orange-dark.webp',
+      srcSet: '/rush-logo-orange-dark-192.webp 192w, /rush-logo-orange-dark-320.webp 320w, /rush-logo-orange-dark.webp 800w',
     },
     light: {
-      src: './rush-logo-orange.webp',
-      srcSet: './rush-logo-orange-192.webp 192w, ./rush-logo-orange-320.webp 320w, ./rush-logo-orange.webp 800w',
+      src: '/rush-logo-orange.webp',
+      srcSet: '/rush-logo-orange-192.webp 192w, /rush-logo-orange-320.webp 320w, /rush-logo-orange.webp 800w',
     },
   },
 };

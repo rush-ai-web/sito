@@ -23,10 +23,10 @@ import {
 import { EASE_MODAL } from '../lib/motion';
 import { fmt as fmtNum, useAnimationActivity } from '../lib/hooks';
 
-const logoLight = `./rush-logo.png`;
-const logoDark = `./rush-logo-dark.png`;
-const logoLightSrcSet = `./rush-logo-192.png 192w, ./rush-logo-320.png 320w, ${logoLight} 800w`;
-const logoDarkSrcSet = `./rush-logo-dark-192.png 192w, ./rush-logo-dark-320.png 320w, ${logoDark} 800w`;
+const logoLight = `/rush-logo.png`;
+const logoDark = `/rush-logo-dark.png`;
+const logoLightSrcSet = `/rush-logo-192.png 192w, /rush-logo-320.png 320w, ${logoLight} 800w`;
+const logoDarkSrcSet = `/rush-logo-dark-192.png 192w, /rush-logo-dark-320.png 320w, ${logoDark} 800w`;
 
 const NAV = [
   { icon: LayoutDashboard, t: 'Dashboard' },

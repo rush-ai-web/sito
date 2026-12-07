@@ -29,8 +29,8 @@ export default function Ristorazione() {
   const cardRef = useRef(null);
   /* La card è volutamente inversa rispetto alla pagina. */
   const logoSrc = theme === 'dark'
-    ? './rush-logo-orange.webp'
-    : './rush-logo-orange-dark.webp';
+    ? '/rush-logo-orange.webp'
+    : '/rush-logo-orange-dark.webp';
 
   const onMove = (e) => {
     const el = cardRef.current;

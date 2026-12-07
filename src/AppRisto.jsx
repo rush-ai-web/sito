@@ -57,8 +57,8 @@ function BootWrap() {
     <BootScreen
       label="Prepariamo il tuo locale"
       ariaLabel="Caricamento di Rush Ristorazione"
-      logoLight="./rush-logo-orange.webp"
-      logoDark="./rush-logo-orange-dark.webp"
+      logoLight="/rush-logo-orange.webp"
+      logoDark="/rush-logo-orange-dark.webp"
     />
   );
 }

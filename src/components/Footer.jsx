@@ -28,15 +28,15 @@ export default function Footer({ logoVariant = 'default', columns = COLONNE, hom
   const theme = useThemeValue();
   const isRisto = logoVariant === 'ristorazione';
   const logoSrc = isRisto
-    ? theme === 'dark' ? './rush-logo-orange-dark.webp' : './rush-logo-orange.webp'
-    : theme === 'dark' ? './rush-logo-dark.png' : './rush-logo.png';
+    ? theme === 'dark' ? '/rush-logo-orange-dark.webp' : '/rush-logo-orange.webp'
+    : theme === 'dark' ? '/rush-logo-dark.png' : '/rush-logo.png';
   const logoSrcSet = isRisto
     ? theme === 'dark'
-      ? './rush-logo-orange-dark-192.webp 192w, ./rush-logo-orange-dark-320.webp 320w, ./rush-logo-orange-dark.webp 800w'
-      : './rush-logo-orange-192.webp 192w, ./rush-logo-orange-320.webp 320w, ./rush-logo-orange.webp 800w'
+      ? '/rush-logo-orange-dark-192.webp 192w, /rush-logo-orange-dark-320.webp 320w, /rush-logo-orange-dark.webp 800w'
+      : '/rush-logo-orange-192.webp 192w, /rush-logo-orange-320.webp 320w, /rush-logo-orange.webp 800w'
     : theme === 'dark'
-      ? './rush-logo-dark-192.png 192w, ./rush-logo-dark-320.png 320w, ./rush-logo-dark.png 800w'
-      : './rush-logo-192.png 192w, ./rush-logo-320.png 320w, ./rush-logo.png 800w';
+      ? '/rush-logo-dark-192.png 192w, /rush-logo-dark-320.png 320w, /rush-logo-dark.png 800w'
+      : '/rush-logo-192.png 192w, /rush-logo-320.png 320w, /rush-logo.png 800w';
 
   return (
     <footer

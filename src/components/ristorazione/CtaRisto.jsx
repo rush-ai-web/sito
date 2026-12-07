@@ -163,7 +163,7 @@ export default function CtaRisto() {
               >
                 <div className="cta-confirm__bar">
                   <img
-                    src="./rush-logo-orange-dark.webp"
+                    src="/rush-logo-orange-dark.webp"
                     alt="Rush"
                     width="800"
                     height="200"

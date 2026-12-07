@@ -50,8 +50,8 @@ async function renderPage({ data, title, description, canonical, outPath, server
   let document = await readFile(TEMPLATE_PATH, 'utf8');
   document = setMeta(document, { title, description, canonical });
   document = document.replace('<div id="root"></div>', `<div id="root" data-prerender>${html}</div>`);
-  // L'hash dei loghi va assegnato (sul placeholder "./nome.ext" ancora
-  // relativo) prima di assolutizzare i percorsi, altrimenti non trova più
+  // L'hash dei loghi va assegnato (sul placeholder "/nome.ext" assoluto)
+  // prima di assolutizzare gli altri percorsi, altrimenti non trova più
   // la stringa che cerca.
   document = versionLogoUrls(document);
   document = absolutizePaths(document);

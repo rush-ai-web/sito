@@ -44,44 +44,44 @@ export default function BlogPost({ post }) {
     <BlogChrome>
       <ReadingProgress targetRef={bodyRef} />
       <article className="blog-article">
-        <div className="wrap blog-article__header fx-spot fx-accent-glow">
-          <nav className="blog-breadcrumb blog-breadcrumb--sm" aria-label="Posizione nel sito">
-            <a href="/">Rush AI</a>
-            <span aria-hidden="true">/</span>
-            <a href="/blog/">Blog</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{post.title}</span>
-          </nav>
-          <h1 className="blog-article__title">{post.title}</h1>
-        </div>
+        <div className="wrap blog-article__grid">
+          <div className="blog-article__headrow fx-spot fx-accent-glow">
+            <nav className="blog-breadcrumb blog-breadcrumb--sm" aria-label="Posizione nel sito">
+              <a href="/">Rush AI</a>
+              <span aria-hidden="true">/</span>
+              <a href="/blog/">Blog</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{post.title}</span>
+            </nav>
+            <h1 className="blog-article__title">{post.title}</h1>
 
-        {post.image ? (
-          <div className="wrap blog-article__cover">
-            <img src={post.image} alt={post.imageAlt || post.title} loading="eager" />
+            {post.image ? (
+              <div className="blog-article__cover">
+                <img src={post.image} alt={post.imageAlt || post.title} loading="eager" />
+              </div>
+            ) : null}
+
+            <div className="blog-article__pills">
+              <span className="chip chip--surface">
+                <Sparkles size={14} strokeWidth={2} />
+                Rush AI
+              </span>
+              <a className="chip chip--surface" href={`/blog/categoria/${sector.slug}/`}>
+                {sector.label}
+              </a>
+              {post.readingMinutes ? (
+                <span className="chip chip--surface">
+                  <Clock size={14} strokeWidth={2} />
+                  {post.readingMinutes} min di lettura
+                </span>
+              ) : null}
+              <span className="chip chip--surface">
+                <Calendar size={14} strokeWidth={2} />
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+              </span>
+            </div>
           </div>
-        ) : null}
 
-        <div className="wrap blog-article__pills">
-          <span className="chip chip--surface">
-            <Sparkles size={14} strokeWidth={2} />
-            Rush AI
-          </span>
-          <a className="chip chip--surface" href={`/blog/categoria/${sector.slug}/`}>
-            {sector.label}
-          </a>
-          {post.readingMinutes ? (
-            <span className="chip chip--surface">
-              <Clock size={14} strokeWidth={2} />
-              {post.readingMinutes} min di lettura
-            </span>
-          ) : null}
-          <span className="chip chip--surface">
-            <Calendar size={14} strokeWidth={2} />
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-          </span>
-        </div>
-
-        <div className="wrap blog-article__layout">
           {hasToc ? <TableOfContents headings={post.headings} /> : null}
 
           <div className="blog-article__main">
@@ -127,30 +127,32 @@ export default function BlogPost({ post }) {
           </div>
 
           <aside className="blog-article__side">
-            <div className="blog-article__side-block">
-              <p className="blog-article__side-label">Condividi l'articolo</p>
-              <ShareLinks url={`${origin}/blog/${post.slug}`} title={post.title} />
-            </div>
-
-            {hasRecent ? (
+            <div className="blog-article__side-card">
               <div className="blog-article__side-block">
-                <p className="blog-article__side-label">Articoli recenti</p>
-                <div className="blog-article__recent-list">
-                  {post.recent.map((r) => (
-                    <RecentPostCard key={r.slug} post={r} />
+                <p className="blog-article__side-label">Condividi l'articolo</p>
+                <ShareLinks url={`${origin}/blog/${post.slug}`} title={post.title} />
+              </div>
+
+              {hasRecent ? (
+                <div className="blog-article__side-block">
+                  <p className="blog-article__side-label">Articoli recenti</p>
+                  <div className="blog-article__recent-list">
+                    {post.recent.map((r) => (
+                      <RecentPostCard key={r.slug} post={r} />
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="blog-article__side-block">
+                <p className="blog-article__side-label">Categorie</p>
+                <div className="blog-article__side-categories">
+                  {SECTORS.map((s) => (
+                    <a key={s.slug} className="chip chip--surface" href={`/blog/categoria/${s.slug}/`}>
+                      {s.label}
+                    </a>
                   ))}
                 </div>
-              </div>
-            ) : null}
-
-            <div className="blog-article__side-block">
-              <p className="blog-article__side-label">Categorie</p>
-              <div className="blog-article__side-categories">
-                {SECTORS.map((s) => (
-                  <a key={s.slug} className="chip chip--surface" href={`/blog/categoria/${s.slug}/`}>
-                    {s.label}
-                  </a>
-                ))}
               </div>
             </div>
           </aside>

@@ -195,8 +195,8 @@ export default function Cta() {
                 {/* barra col logo Rush: coerente e brandizzata in entrambi i temi */}
                 <div className="cta-confirm__bar">
                   <img
-                    src="./rush-logo-dark.png"
-                    srcSet="./rush-logo-dark-192.png 192w, ./rush-logo-dark-320.png 320w, ./rush-logo-dark.png 800w"
+                    src="/rush-logo-dark.png"
+                    srcSet="/rush-logo-dark-192.png 192w, /rush-logo-dark-320.png 320w, /rush-logo-dark.png 800w"
                     sizes="104px"
                     alt="Rush"
                     width="800"

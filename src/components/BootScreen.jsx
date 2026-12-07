@@ -5,8 +5,8 @@
 export default function BootScreen({
   label = 'Prepariamo il tuo sistema',
   ariaLabel = 'Caricamento del sito Rush',
-  logoLight = './rush-logo-192.png',
-  logoDark = './rush-logo-dark-192.png',
+  logoLight = '/rush-logo-192.png',
+  logoDark = '/rush-logo-dark-192.png',
 }) {
   const letters = Array.from(label);
 

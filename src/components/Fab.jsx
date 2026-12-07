@@ -12,8 +12,8 @@ const CONTACT_ENDPOINT =
   import.meta.env.VITE_CONTACT_ENDPOINT || 'https://rush-contact.withered-voice-c323.workers.dev';
 
 const LOGO = {
-  home: { light: './rush-logo.png', dark: './rush-logo-dark.png' },
-  ristorazione: { light: './rush-logo-orange.webp', dark: './rush-logo-orange-dark.webp' },
+  home: { light: '/rush-logo.png', dark: '/rush-logo-dark.png' },
+  ristorazione: { light: '/rush-logo-orange.webp', dark: '/rush-logo-orange-dark.webp' },
 };
 
 /* mini-markdown per le risposte AI: **grassetto**, elenchi puntati/numerati e

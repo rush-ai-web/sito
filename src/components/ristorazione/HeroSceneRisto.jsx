@@ -22,8 +22,8 @@ import {
 import { EASE_MODAL } from '../../lib/motion';
 import { fmt as fmtNum, useAnimationActivity } from '../../lib/hooks';
 
-const logoLight = `./rush-logo-orange.webp`;
-const logoDark = `./rush-logo-orange-dark.webp`;
+const logoLight = `/rush-logo-orange.webp`;
+const logoDark = `/rush-logo-orange-dark.webp`;
 
 /* stesso menu della dashboard home, ma con marketing e prenotazioni al
    posto di ordini/report: il sistema operativo del locale segue anche la

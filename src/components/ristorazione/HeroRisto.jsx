@@ -9,7 +9,7 @@ export default function HeroRisto() {
       <div className="wrap hero__wrap">
         <div className="hero__logo-eyebrow hero__logo-eyebrow--risto enter">
           <img
-            src="./rush-logo-orange.webp"
+            src="/rush-logo-orange.webp"
             alt="Logo Rush Ristorazione"
             width="800"
             height="200"
@@ -17,7 +17,7 @@ export default function HeroRisto() {
             className="hero__logo-img hero__logo-img--l"
           />
           <img
-            src="./rush-logo-orange-dark.webp"
+            src="/rush-logo-orange-dark.webp"
             alt="Rush Ristorazione"
             aria-hidden="true"
             width="800"
