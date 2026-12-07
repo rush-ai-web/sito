@@ -58,6 +58,19 @@ export default function BlogPost({ post }) {
             {post.image ? (
               <div className="blog-article__cover">
                 <img src={post.image} alt={post.imageAlt || post.title} loading="eager" />
+                {post.imageCredit ? (
+                  <p className="blog-article__cover-credit">
+                    Foto:{' '}
+                    {post.imageCreditUrl ? (
+                      <a href={post.imageCreditUrl} target="_blank" rel="noopener noreferrer">
+                        {post.imageCredit}
+                      </a>
+                    ) : (
+                      post.imageCredit
+                    )}
+                    {' '}· CC BY 2.0
+                  </p>
+                ) : null}
               </div>
             ) : null}
 

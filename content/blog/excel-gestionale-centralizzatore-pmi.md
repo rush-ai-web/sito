@@ -5,6 +5,10 @@ excerpt: "Resti su Excel, passi a un ERP o colleghi gli strumenti che hai già? 
 sector: "generale"
 cluster: "cluster-excel"
 keyword: "alternativa a excel gestione attivita"
+image: "/blog/excel-gestionale-centralizzatore-pmi-cover.jpg"
+imageAlt: "Persona al lavoro su un laptop con planner e smartphone sulla scrivania, mentre valuta gli strumenti per gestire la propria attività"
+imageCredit: "Shixart1985"
+imageCreditUrl: "https://commons.wikimedia.org/wiki/User:Shixart1985"
 ---
 
 Le alternative a Excel per gestire una PMI sono tre: restare su Excel ma usarlo meglio, passare a un ERP che sostituisce tutto, oppure un centralizzatore che collega gli strumenti che hai già senza cambiarli. Hanno costi e tempi molto diversi: scegliere quella sbagliata significa pagare per una complessità che non ti serve, o restare bloccato su un problema che potevi risolvere senza cambiare nulla.

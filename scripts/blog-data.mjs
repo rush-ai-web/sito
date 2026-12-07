@@ -103,6 +103,8 @@ export async function readAllPosts() {
         keyword: data.keyword || '',
         image: data.image || null,
         imageAlt: data.imageAlt || '',
+        imageCredit: data.imageCredit || null,
+        imageCreditUrl: data.imageCreditUrl || null,
         bodyHtml,
         headings,
         wordCount: words,

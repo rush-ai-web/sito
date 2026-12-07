@@ -1243,6 +1243,14 @@ a.chip {
   border-radius: var(--r-card);
   display: block;
 }
+.blog-article__cover-credit {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+.blog-article__cover-credit a {
+  color: inherit;
+}
 
 /* Barra di progresso lettura: sopra la navbar (z-index 60), puro feedback
    di scroll, non un controllo interattivo - niente ruolo/valore ARIA. */
