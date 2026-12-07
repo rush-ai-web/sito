@@ -1269,9 +1269,10 @@ a.chip {
    sidebar, senza sticky. */
 .blog-article__grid {
   display: grid;
-  grid-template-columns: 180px minmax(0, 620px) 220px;
+  max-width: 1360px;
+  grid-template-columns: 200px minmax(0, 720px) 280px;
   grid-template-areas: 'head head side' 'toc main side';
-  column-gap: 40px;
+  column-gap: 32px;
   row-gap: 32px;
   align-items: start;
   margin-top: var(--s-block);
@@ -1357,6 +1358,22 @@ a.chip {
 }
 .blog-article__share-btn:hover {
   opacity: 0.8;
+}
+.blog-article__share-btn--instagram {
+  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+  color: #fff;
+}
+.blog-article__share-btn--whatsapp {
+  background: #25d366;
+  color: #fff;
+}
+.blog-article__share-btn--linkedin {
+  background: #0a66c2;
+  color: #fff;
+}
+.blog-article__share-btn--facebook {
+  background: #1877f2;
+  color: #fff;
 }
 .blog-article__recent-list {
   display: flex;
@@ -1572,10 +1589,11 @@ a.chip {
 }
 
 /* Le due colonne laterali (indice + sidebar) hanno bisogno di spazio oltre
-   alla colonna di lettura: sotto quella soglia (il .wrap raggiunge il suo
-   max-width 1160px attorno a lì) tutto diventa una sola colonna, nello
-   stesso ordine del DOM (testata, indice, corpo, sidebar), senza sticky. */
-@media (max-width: 1180px) {
+   alla colonna di lettura (200 + 720 + 280 + 2*32px di gap = 1264px, +48px
+   di padding del .wrap = 1312px di viewport minimo): sotto quella soglia
+   tutto diventa una sola colonna, nello stesso ordine del DOM (testata,
+   indice, corpo, sidebar), senza sticky. */
+@media (max-width: 1320px) {
   .blog-article__grid {
     grid-template-columns: minmax(0, 680px);
     grid-template-areas: 'head' 'toc' 'main' 'side';
