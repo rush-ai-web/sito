@@ -80,7 +80,7 @@ export default function BlogPost({ post }) {
                     ) : (
                       post.imageCredit
                     )}
-                    {' '}· CC BY 2.0
+                    {' '}· {post.imageLicense}
                   </p>
                 ) : null}
               </div>

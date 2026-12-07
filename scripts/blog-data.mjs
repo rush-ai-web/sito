@@ -105,6 +105,7 @@ export async function readAllPosts() {
         imageAlt: data.imageAlt || '',
         imageCredit: data.imageCredit || null,
         imageCreditUrl: data.imageCreditUrl || null,
+        imageLicense: data.imageLicense || 'CC BY 2.0',
         bodyHtml,
         headings,
         wordCount: words,
