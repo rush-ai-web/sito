@@ -9,7 +9,7 @@ function WhatsAppIcon(props) {
   );
 }
 
-export default function ShareLinks({ url, title }) {
+export default function ShareLinks({ url, title, className = '' }) {
   const [copied, setCopied] = useState(false);
   const enc = encodeURIComponent(url);
   const encText = encodeURIComponent(`${title} ${url}`);
@@ -41,7 +41,7 @@ export default function ShareLinks({ url, title }) {
   }
 
   return (
-    <div className="blog-article__share">
+    <div className={`blog-article__share ${className}`.trim()}>
       <button
         type="button"
         className="blog-article__share-btn blog-article__share-btn--instagram"

@@ -4,7 +4,7 @@ import BlogChrome from './BlogChrome';
 import ReadingProgress from './ReadingProgress';
 import TableOfContents from './TableOfContents';
 import ShareLinks from './ShareLinks';
-import { sectorBySlug, SECTORS } from '../../lib/sectors';
+import { sectorBySlug } from '../../lib/sectors';
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -20,29 +20,21 @@ function PostLink({ post }) {
   );
 }
 
-function RecentPostCard({ post }) {
-  return (
-    <a className="blog-article__recent-link" href={`/blog/${post.slug}`}>
-      <span className="blog-article__recent-date">
-        <time dateTime={post.date}>{formatDate(post.date)}</time>
-      </span>
-      <span className="blog-article__recent-title">{post.title}</span>
-    </a>
-  );
-}
-
 export default function BlogPost({ post }) {
   const sector = sectorBySlug(post.sector);
   const bodyRef = useRef(null);
   const hasToc = post.headings && post.headings.length >= 2;
   const hasRelated = post.related && post.related.length > 0;
   const hasPager = post.prev || post.next;
-  const hasRecent = post.recent && post.recent.length > 0;
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://rush-ai.it';
+  const shareUrl = `${origin}/blog/${post.slug}`;
 
   return (
     <BlogChrome>
       <ReadingProgress targetRef={bodyRef} />
+      <div className="blog-article__share-rail" aria-label="Condividi l'articolo">
+        <ShareLinks url={shareUrl} title={post.title} className="blog-article__share--vertical" />
+      </div>
       <article className="blog-article">
         <div className="wrap blog-article__grid">
           <div className="blog-article__headrow fx-spot fx-accent-glow">
@@ -93,6 +85,8 @@ export default function BlogPost({ post }) {
                 ) : null}
               </div>
             ) : null}
+
+            <ShareLinks url={shareUrl} title={post.title} className="blog-article__share--inline" />
           </div>
 
           {hasToc ? <TableOfContents headings={post.headings} /> : null}
@@ -143,37 +137,6 @@ export default function BlogPost({ post }) {
               </nav>
             ) : null}
           </div>
-
-          <aside className="blog-article__side">
-            <div className="blog-article__side-card">
-              <div className="blog-article__side-block">
-                <p className="blog-article__side-label">Condividi l'articolo</p>
-                <ShareLinks url={`${origin}/blog/${post.slug}`} title={post.title} />
-              </div>
-
-              {hasRecent ? (
-                <div className="blog-article__side-block">
-                  <p className="blog-article__side-label">Articoli recenti</p>
-                  <div className="blog-article__recent-list">
-                    {post.recent.map((r) => (
-                      <RecentPostCard key={r.slug} post={r} />
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-
-              <div className="blog-article__side-block">
-                <p className="blog-article__side-label">Categorie</p>
-                <div className="blog-article__side-categories">
-                  {SECTORS.map((s) => (
-                    <a key={s.slug} className="chip chip--surface" href={`/blog/categoria/${s.slug}/`}>
-                      {s.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </aside>
         </div>
       </article>
     </BlogChrome>

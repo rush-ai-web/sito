@@ -1208,7 +1208,6 @@ a.chip {
 }
 
 .blog-article__headrow {
-  grid-area: head;
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -1268,31 +1267,22 @@ a.chip {
   background: var(--accent);
 }
 
-/* Griglia unica a tre colonne: il titolo (con breadcrumb/copertina/pill)
-   parte dalla stessa riga/colonna dell'indice a sinistra, non da una
-   colonna centrata a sé; la sidebar a destra (condividi / articoli
-   recenti / categorie) occupa entrambe le righe, "tirata su" fino alla
-   testata. Sotto i 1160px (soglia dove il .wrap raggiunge il suo
-   max-width) diventa una sola colonna, nell'ordine testata-indice-corpo-
-   sidebar, senza sticky. */
+/* Colonna unica e centrata, alla stessa larghezza (.wrap) del resto del
+   sito: niente più sidebar laterale, le icone di condivisione vivono in
+   un rail fisso a parte (.blog-article__share-rail), fuori da questo
+   flusso. */
 .blog-article__grid {
-  display: grid;
-  max-width: 1360px;
-  grid-template-columns: 200px minmax(0, 720px) 280px;
-  grid-template-areas: 'head head side' 'toc main side';
-  column-gap: 32px;
-  row-gap: 32px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 .blog-article__main {
-  grid-area: main;
   min-width: 0;
 }
 
 .blog-article__toc-aside {
-  grid-area: toc;
-  position: sticky;
-  top: 116px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hairline);
 }
 .blog-article__toc-label,
 .blog-article__side-label {
@@ -1330,21 +1320,34 @@ a.chip {
   border-left-color: var(--accent);
 }
 
-.blog-article__side {
-  grid-area: side;
-  position: sticky;
-  top: 116px;
+/* Rail fisso con le icone di condivisione, nel margine a sinistra del
+   .wrap centrato: resta visibile mentre si scrolla, ma solo quando c'è
+   spazio reale ai lati del contenuto (sotto soglia diventa la versione
+   inline, mostrata invece sotto la copertina). */
+.blog-article__share-rail {
+  position: fixed;
+  left: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
 }
-.blog-article__side-card {
-  display: flex;
+.blog-article__share--vertical {
   flex-direction: column;
-  gap: 28px;
-  padding: 24px;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-1);
 }
+.blog-article__share--inline {
+  margin-top: 28px;
+}
+@media (max-width: 1400px) {
+  .blog-article__share-rail {
+    display: none;
+  }
+}
+@media (min-width: 1401px) {
+  .blog-article__share.blog-article__share--inline {
+    display: none;
+  }
+}
+
 .blog-article__share {
   display: flex;
   flex-wrap: wrap;
@@ -1381,38 +1384,6 @@ a.chip {
 .blog-article__share-btn--facebook {
   background: #1877f2;
   color: #fff;
-}
-.blog-article__recent-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.blog-article__recent-link {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 0;
-  text-decoration: none;
-  color: inherit;
-  border-bottom: 1px solid var(--hairline);
-}
-.blog-article__recent-link:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-.blog-article__recent-date {
-  font-size: 12px;
-  color: var(--text-3);
-}
-.blog-article__recent-title {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.35;
-}
-.blog-article__side-categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 .blog-article__body {
@@ -1613,29 +1584,6 @@ a.chip {
 .blog-index__empty {
   color: var(--text-2);
   grid-column: 1 / -1;
-}
-
-/* Le due colonne laterali (indice + sidebar) hanno bisogno di spazio oltre
-   alla colonna di lettura (200 + 720 + 280 + 2*32px di gap = 1264px, +48px
-   di padding del .wrap = 1312px di viewport minimo): sotto quella soglia
-   tutto diventa una sola colonna, nello stesso ordine del DOM (testata,
-   indice, corpo, sidebar), senza sticky. */
-@media (max-width: 1320px) {
-  .blog-article__grid {
-    grid-template-columns: minmax(0, 680px);
-    grid-template-areas: 'head' 'toc' 'main' 'side';
-    max-width: 680px;
-    margin-inline: auto;
-  }
-  .blog-article__toc-aside {
-    position: static;
-    margin-bottom: 32px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--hairline);
-  }
-  .blog-article__side {
-    position: static;
-  }
 }
 
 @media (max-width: 760px) {
