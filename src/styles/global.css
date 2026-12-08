@@ -1207,10 +1207,25 @@ a.chip {
   font-weight: 500;
 }
 
+/* La testata (titolo, pill, copertina) è leggermente più larga della
+   colonna di lettura sottostante: supera il contenitore stretto con
+   margini negativi simmetrici e resta centrata. */
 .blog-article__headrow {
   text-align: left;
   position: relative;
   overflow: hidden;
+}
+@media (min-width: 900px) {
+  .blog-article__headrow {
+    width: calc(100% + 120px);
+    margin-inline: -60px;
+  }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+  .blog-article__headrow {
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+  }
 }
 .blog-breadcrumb--sm {
   font-size: 12px;
