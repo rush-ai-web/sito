@@ -1342,13 +1342,13 @@ a.chip {
   border-left-color: var(--accent);
 }
 
-/* Rail fisso con le icone di condivisione, nel margine a sinistra del
+/* Rail fisso con le icone di condivisione, nel margine a destra del
    .wrap centrato: resta visibile mentre si scrolla, ma solo quando c'è
    spazio reale ai lati del contenuto (sotto soglia diventa la versione
    inline, mostrata invece sotto la copertina). */
 .blog-article__share-rail {
   position: fixed;
-  left: 32px;
+  right: 32px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 40;
