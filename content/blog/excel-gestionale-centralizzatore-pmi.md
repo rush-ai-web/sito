@@ -37,11 +37,17 @@ Excel non è il problema in sé. È uno strumento flessibile, lo conosce già ch
 <stop offset="1" stop-color="currentColor" stop-opacity="0.04"></stop>
 </linearGradient>
 </defs>
+<svg class="blog-figure__blob" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path fill="currentColor" fill-opacity="0.5" d="M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z">
+<animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z;M105,25 C148,32 178,58 172,102 C166,146 135,178 92,172 C49,166 22,132 30,88 C38,44 62,18 105,25 Z;M95,32 C132,18 172,42 175,85 C178,128 148,172 103,175 C58,178 20,145 25,100 C30,55 58,46 95,32 Z;M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z"></animate>
+</path>
+</svg>
 <circle class="blog-figure__particle" cx="40" cy="235" r="2.4" fill="currentColor" style="animation-delay:-0.4s"></circle>
 <circle class="blog-figure__particle" cx="95" cy="250" r="2" fill="currentColor" style="animation-delay:-2.1s"></circle>
 <circle class="blog-figure__particle" cx="205" cy="245" r="2.6" fill="currentColor" style="animation-delay:-1.2s"></circle>
 <circle class="blog-figure__particle" cx="240" cy="210" r="2" fill="currentColor" style="animation-delay:-3.3s"></circle>
 <path class="blog-figure__link" d="M70 90 Q 110 150 115 190" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"></path>
+<circle class="blog-figure__packet" r="3" style="offset-path: path('M70 90 Q 110 150 115 190'); animation-duration: 2.4s;"></circle>
 <g transform="translate(28 26) rotate(-11)"><g class="blog-figure__doc">
 <rect width="74" height="94" rx="11" fill="url(#docGrad1)" stroke="currentColor" stroke-width="2"></rect>
 <line x1="15" y1="27" x2="59" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
@@ -87,12 +93,21 @@ Rush AI lavora così: prima si guarda cosa usi e come lavori oggi, poi si decide
 <stop offset="100%" stop-color="currentColor" stop-opacity="0.55"></stop>
 </radialGradient>
 </defs>
+<svg class="blog-figure__blob" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path fill="currentColor" fill-opacity="0.45" d="M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z">
+<animate attributeName="d" dur="13s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z;M95,32 C132,18 172,42 175,85 C178,128 148,172 103,175 C58,178 20,145 25,100 C30,55 58,46 95,32 Z;M105,25 C148,32 178,58 172,102 C166,146 135,178 92,172 C49,166 22,132 30,88 C38,44 62,18 105,25 Z;M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z"></animate>
+</path>
+</svg>
 <circle class="blog-figure__ring blog-figure__ring--a" cx="140" cy="140" r="20" stroke="currentColor" stroke-width="1.5"></circle>
 <circle class="blog-figure__ring blog-figure__ring--b" cx="140" cy="140" r="20" stroke="currentColor" stroke-width="1.5"></circle>
 <path class="blog-figure__link" d="M140 140 L207 73" stroke-linecap="round"></path>
 <path class="blog-figure__link" d="M140 140 L73 73" stroke-linecap="round"></path>
 <path class="blog-figure__link" d="M140 140 L73 207" stroke-linecap="round"></path>
 <path class="blog-figure__link" d="M140 140 L207 207" stroke-linecap="round"></path>
+<circle class="blog-figure__packet" r="3.4" style="offset-path: path('M140 140 L207 73'); animation-duration: 1.7s; animation-delay: 0s;"></circle>
+<circle class="blog-figure__packet" r="3.4" style="offset-path: path('M140 140 L73 73'); animation-duration: 1.7s; animation-delay: -0.42s;"></circle>
+<circle class="blog-figure__packet" r="3.4" style="offset-path: path('M140 140 L73 207'); animation-duration: 1.7s; animation-delay: -0.85s;"></circle>
+<circle class="blog-figure__packet" r="3.4" style="offset-path: path('M140 140 L207 207'); animation-duration: 1.7s; animation-delay: -1.27s;"></circle>
 <circle class="blog-figure__node blog-figure__node--a" cx="207" cy="73" r="14" style="fill:var(--surface)"></circle>
 <circle class="blog-figure__node blog-figure__node--b" cx="73" cy="73" r="14" style="fill:var(--surface)"></circle>
 <circle class="blog-figure__node blog-figure__node--c" cx="73" cy="207" r="14" style="fill:var(--surface)"></circle>

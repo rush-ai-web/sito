@@ -1555,6 +1555,39 @@ a.chip {
   overflow: visible;
   color: var(--accent);
 }
+/* Forma organica che si "scioglie" in sottofondo: morphing del contorno via
+   SMIL (<animate attributeName="d">), più affidabile del CSS per animare un
+   path, con una lenta rotazione in CSS sopra per dare ancora più vita. */
+.blog-split__media svg.blog-figure__blob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 155%;
+  height: 155%;
+  max-width: none;
+  z-index: 0;
+  opacity: 0.4;
+  color: var(--accent);
+  transform: translate(-50%, -50%);
+  animation: blogfig-blob-spin 26s linear infinite;
+}
+@keyframes blogfig-blob-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+/* Particella che percorre un tracciato esatto (offset-path), invece di un
+   semplice stroke-dashoffset: è la tecnica dietro i "pacchetti dati" che si
+   vedono viaggiare lungo le linee nei diagrammi di rete moderni. Ogni
+   istanza imposta il proprio offset-path/durata/ritardo inline. */
+.blog-figure__packet {
+  fill: currentColor;
+  offset-distance: 0%;
+  filter: drop-shadow(0 0 4px currentColor);
+  animation: blogfig-travel 2s linear infinite;
+}
+@keyframes blogfig-travel {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
 @media (max-width: 700px) {
   .blog-split,
   .blog-split--reverse {
@@ -1564,10 +1597,17 @@ a.chip {
     max-width: 220px;
     margin-inline: auto;
   }
+  .blog-split__media svg.blog-figure__blob {
+    width: 135%;
+    height: 135%;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .blog-split__media * {
     animation: none !important;
+  }
+  .blog-split__media svg.blog-figure__blob {
+    display: none;
   }
 }
 
@@ -1666,17 +1706,12 @@ a.chip {
 }
 
 /* Orologio con pista circolare tratteggiata: la lancetta percorre il
-   quadrante in modo continuo e lineare (il tempo che passa), una
-   piccola cometa a tre segmenti sfumati percorre la pista esterna un
-   po' più lenta, a suggerire un ciclo che si ripete sopra il tempo che
-   scorre. */
+   quadrante in modo continuo e lineare (il tempo che passa); una
+   piccola cometa a tre puntini sfumati (classe .blog-figure__packet)
+   percorre davvero la pista esterna via offset-path, con una coda che
+   si forma dal ritardo tra i tre punti sullo stesso tracciato. */
 .blog-figure--loop-clock .blog-figure__hand {
   animation: blogfig-spin 6s linear infinite;
-  transform-box: view-box;
-  transform-origin: 140px 140px;
-}
-.blog-figure--loop-clock .blog-figure__comet {
-  animation: blogfig-spin 9s linear infinite;
   transform-box: view-box;
   transform-origin: 140px 140px;
 }

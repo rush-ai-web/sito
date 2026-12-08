@@ -38,6 +38,11 @@ Non esiste una soglia di fatturato o di dipendenti che decide per te. Esistono i
 <stop offset="1" stop-color="currentColor" stop-opacity="0.35"></stop>
 </linearGradient>
 </defs>
+<svg class="blog-figure__blob" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path fill="currentColor" fill-opacity="0.45" d="M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z">
+<animate attributeName="d" dur="12s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z;M105,25 C148,32 178,58 172,102 C166,146 135,178 92,172 C49,166 22,132 30,88 C38,44 62,18 105,25 Z;M95,32 C132,18 172,42 175,85 C178,128 148,172 103,175 C58,178 20,145 25,100 C30,55 58,46 95,32 Z;M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z"></animate>
+</path>
+</svg>
 <circle cx="140" cy="140" r="95" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1 13" opacity="0.5"></circle>
 <circle cx="140" cy="140" r="68" stroke="url(#clockGrad1)" stroke-width="2.5"></circle>
 <line x1="140" y1="86" x2="140" y2="94" stroke="currentColor" stroke-width="2"></line>
@@ -49,11 +54,9 @@ Non esiste una soglia di fatturato o di dipendenti che decide per te. Esistono i
 <line x1="140" y1="140" x2="140" y2="82" stroke="currentColor" stroke-width="2.5"></line>
 </g>
 <circle class="blog-figure__center" cx="140" cy="140" r="5" fill="currentColor" stroke="none"></circle>
-<g class="blog-figure__comet">
-<circle cx="140" cy="45" r="2.6" fill="currentColor" stroke="none" opacity="0.9"></circle>
-<circle cx="151" cy="46" r="2.1" fill="currentColor" stroke="none" opacity="0.5"></circle>
-<circle cx="161" cy="50" r="1.6" fill="currentColor" stroke="none" opacity="0.25"></circle>
-</g>
+<circle class="blog-figure__packet" r="2.8" opacity="0.9" style="offset-path: circle(95px at 140px 140px); animation-duration: 9s; animation-delay: 0s;"></circle>
+<circle class="blog-figure__packet" r="2.2" opacity="0.5" style="offset-path: circle(95px at 140px 140px); animation-duration: 9s; animation-delay: -0.3s;"></circle>
+<circle class="blog-figure__packet" r="1.6" opacity="0.25" style="offset-path: circle(95px at 140px 140px); animation-duration: 9s; animation-delay: -0.6s;"></circle>
 </svg>
 </div>
 </div>
@@ -91,10 +94,16 @@ Il modo per evitarlo è scrivere, prima di guardare qualsiasi demo, le tre cose 
 <stop offset="1" stop-color="currentColor" stop-opacity="0.08"></stop>
 </linearGradient>
 </defs>
+<svg class="blog-figure__blob" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path fill="currentColor" fill-opacity="0.4" d="M95,32 C132,18 172,42 175,85 C178,128 148,172 103,175 C58,178 20,145 25,100 C30,55 58,46 95,32 Z">
+<animate attributeName="d" dur="14s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M95,32 C132,18 172,42 175,85 C178,128 148,172 103,175 C58,178 20,145 25,100 C30,55 58,46 95,32 Z;M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z;M105,25 C148,32 178,58 172,102 C166,146 135,178 92,172 C49,166 22,132 30,88 C38,44 62,18 105,25 Z;M95,32 C132,18 172,42 175,85 C178,128 148,172 103,175 C58,178 20,145 25,100 C30,55 58,46 95,32 Z"></animate>
+</path>
+</svg>
 <ellipse cx="140" cy="232" rx="54" ry="8" fill="currentColor" opacity="0.08" stroke="none"></ellipse>
 <path d="M140 70 L116 222 L164 222 Z" fill="currentColor" stroke="none" opacity="0.14"></path>
 <line x1="140" y1="52" x2="140" y2="70"></line>
 <circle cx="140" cy="48" r="5" fill="currentColor" stroke="none"></circle>
+<circle class="blog-figure__packet" r="2.4" opacity="0.8" style="offset-path: circle(24px at 140px 48px); animation-duration: 4.5s;"></circle>
 <g class="blog-figure__beam">
 <line x1="92" y1="70" x2="188" y2="70" stroke-width="2.5"></line>
 <line x1="92" y1="70" x2="92" y2="112"></line>
