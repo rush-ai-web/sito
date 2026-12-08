@@ -1267,23 +1267,27 @@ a.chip {
   background: var(--accent);
 }
 
-/* Colonna unica e centrata, alla stessa larghezza (.wrap) del resto del
-   sito: niente più sidebar laterale, le icone di condivisione vivono in
-   un rail fisso a parte (.blog-article__share-rail), fuori da questo
-   flusso. */
+/* Colonna unica e centrata, più stretta della larghezza piena del sito
+   per una lettura più comoda. Niente sidebar laterale: le icone di
+   condivisione vivono in un rail fisso a parte (.blog-article__share-rail),
+   fuori da questo flusso. */
 .blog-article__grid {
   display: flex;
   flex-direction: column;
   gap: 32px;
+  max-width: 760px;
+  width: 100%;
+  margin-inline: auto;
 }
 /* Sotto la testata (titolo/pill/copertina, a tutta larghezza), il corpo
-   dell'articolo si divide in due colonne: indice piccolo e sticky a
-   sinistra, contenuto più largo a destra. Sotto una certa soglia
-   (nessuno spazio per reggere due colonne leggibili) torna a una sola
-   colonna, con l'indice come blocco statico sopra il testo. */
+   dell'articolo si divide in due colonne: l'indice non occupa spazio reale
+   (traccia a larghezza zero) ma sporge nel margine a sinistra della colonna
+   di lettura grazie a un margine negativo, restando sticky mentre si
+   scrolla. Sotto una certa soglia (non c'è margine sufficiente per farlo
+   sporgere in modo leggibile) torna a un blocco statico sopra il testo. */
 .blog-article__body-row {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: 0 minmax(0, 1fr);
   column-gap: 40px;
   align-items: start;
 }
@@ -1294,13 +1298,17 @@ a.chip {
 .blog-article__toc-aside {
   position: sticky;
   top: 116px;
+  width: 220px;
+  margin-left: -260px;
 }
-@media (max-width: 860px) {
+@media (max-width: 1280px) {
   .blog-article__body-row {
     display: block;
   }
   .blog-article__toc-aside {
     position: static;
+    width: auto;
+    margin-left: 0;
     margin-bottom: 32px;
     padding-bottom: 20px;
     border-bottom: 1px solid var(--hairline);
