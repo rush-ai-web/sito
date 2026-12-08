@@ -4,27 +4,17 @@ import BlogChrome from './BlogChrome';
 import ReadingProgress from './ReadingProgress';
 import TableOfContents from './TableOfContents';
 import ShareLinks from './ShareLinks';
+import RelatedMarquee from './RelatedMarquee';
 import { sectorBySlug } from '../../lib/sectors';
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-function PostLink({ post }) {
-  const sector = sectorBySlug(post.sector);
-  return (
-    <a className="blog-article__related-link" href={`/blog/${post.slug}`}>
-      <span className="chip chip--surface blog-article__related-sector">{sector.label}</span>
-      <span className="blog-article__related-title">{post.title}</span>
-    </a>
-  );
-}
-
 export default function BlogPost({ post }) {
   const sector = sectorBySlug(post.sector);
   const bodyRef = useRef(null);
   const hasToc = post.headings && post.headings.length >= 2;
-  const hasRelated = post.related && post.related.length > 0;
   const hasPager = post.prev || post.next;
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://rush-ai.it';
   const shareUrl = `${origin}/blog/${post.slug}`;
@@ -106,17 +96,6 @@ export default function BlogPost({ post }) {
                 </a>
               </div>
 
-              {hasRelated ? (
-                <div className="blog-article__related">
-                  <p className="blog-article__side-label">Continua a leggere</p>
-                  <div className="blog-article__related-list">
-                    {post.related.map((r) => (
-                      <PostLink key={r.slug} post={r} />
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-
               {hasPager ? (
                 <nav className="blog-article__pager" aria-label="Articoli della stessa serie">
                   {post.prev ? (
@@ -140,6 +119,7 @@ export default function BlogPost({ post }) {
             </div>
           </div>
         </div>
+        <RelatedMarquee posts={post.others} />
       </article>
     </BlogChrome>
   );

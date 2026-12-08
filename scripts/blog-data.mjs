@@ -117,6 +117,14 @@ export async function readAllPosts() {
   posts.sort((a, b) => (a.date < b.date ? 1 : -1));
 
   const toLink = (p) => ({ slug: p.slug, title: p.title, sector: p.sector });
+  const toCard = (p) => ({
+    slug: p.slug,
+    title: p.title,
+    image: p.image,
+    imageAlt: p.imageAlt || p.title,
+    date: p.date,
+    readingMinutes: p.readingMinutes,
+  });
   for (const post of posts) {
     const sameCluster = post.cluster
       ? posts.filter((p) => p.slug !== post.slug && p.cluster === post.cluster)
@@ -127,6 +135,9 @@ export async function readAllPosts() {
     // post stesso sono semplicemente i più recenti, indipendentemente da
     // cluster/settore (usato dalla sidebar "Articoli recenti").
     post.recent = posts.filter((p) => p.slug !== post.slug).slice(0, 3).map(toLink);
+    // Tutti gli altri post (più recenti prima), con i dati per le card
+    // dell'anteprima a scorrimento in fondo all'articolo.
+    post.others = posts.filter((p) => p.slug !== post.slug).map(toCard);
 
     if (sameCluster.length > 0) {
       const ordered = [...sameCluster, post].sort((a, b) => (a.date < b.date ? -1 : 1));

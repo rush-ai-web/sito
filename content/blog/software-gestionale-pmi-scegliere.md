@@ -26,6 +26,19 @@ Non esiste una soglia di fatturato o di dipendenti che decide per te. Esistono i
 
 Se riconosci anche solo due di questi tre punti, il costo di non cambiare è già superiore al costo di valutare un cambiamento. Il problema è che il costo di restare fermi è silenzioso: non compare come una voce di spesa, ma come tempo perso, errori ricorrenti e occasioni mancate che nessuno mette mai in conto per quello che sono davvero.
 
+<figure class="blog-figure blog-figure--loop-clock" aria-hidden="true">
+<svg viewBox="0 0 380 160" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+<circle cx="90" cy="80" r="50"></circle>
+<circle cx="90" cy="80" r="4" fill="currentColor" stroke="none"></circle>
+<line class="blog-figure__hand" x1="90" y1="80" x2="90" y2="46"></line>
+<line x1="90" y1="80" x2="112" y2="92"></line>
+<g class="blog-figure__loop">
+<path d="M280 44 A 36 36 0 1 1 244 80" stroke-linecap="round"></path>
+<polygon points="232,68 256,74 238,92" fill="currentColor" stroke="none"></polygon>
+</g>
+</svg>
+</figure>
+
 ## Cosa guardare prima di scegliere
 
 Una volta deciso che ti serve, la scelta del software è dove si gioca davvero il risultato. Tre criteri contano più di tutto il resto, e nell'ordine in cui ha senso valutarli:
@@ -49,6 +62,20 @@ Il modo per evitarlo è scrivere, prima di guardare qualsiasi demo, le tre cose 
 | **Quando conviene** | Processi semplici e standard | Eccezioni specifiche, vuoi tenere gli strumenti attuali |
 | **Dati storici** | Migrazione completa nel nuovo sistema | Restano dove nascono, diventano consultabili insieme |
 | **Rischio principale** | Il software non si adatta a un'eccezione importante | Non serve se i tuoi processi sono già standard |
+
+<figure class="blog-figure blog-figure--balance-scale" aria-hidden="true">
+<svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+<path d="M190 46 L170 118 L210 118 Z" fill="currentColor" stroke="none" opacity="0.15"></path>
+<line x1="190" y1="30" x2="190" y2="46"></line>
+<g class="blog-figure__beam">
+<line x1="150" y1="46" x2="230" y2="46"></line>
+<line x1="150" y1="46" x2="150" y2="86"></line>
+<line x1="230" y1="46" x2="230" y2="86"></line>
+<ellipse cx="150" cy="90" rx="24" ry="9"></ellipse>
+<ellipse cx="230" cy="90" rx="24" ry="9"></ellipse>
+</g>
+</svg>
+</figure>
 
 Non è un confronto tra "buono" e "cattivo": è un confronto tra due risposte diverse alla stessa domanda, ed entrambe sono giuste per aziende diverse. Un gestionale generico paga quando i tuoi processi sono già abbastanza standard da entrarci senza fatica. Una soluzione su misura, come il centralizzatore che costruiamo con Rush AI, paga quando vuoi collegare gli strumenti che già usi (cassa, fatturazione, magazzino) senza doverli sostituire tutti insieme.
 

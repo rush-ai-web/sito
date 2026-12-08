@@ -1501,6 +1501,113 @@ a.chip {
 .blog-article__body td {
   border-top: 1px solid var(--hairline);
 }
+
+/* Illustrazioni SVG animate inline nel corpo dell'articolo: puramente
+   decorative (aria-hidden nel markup), legate al paragrafo specifico in
+   cui compaiono. Colore derivato dal tema (currentColor sugli stroke/fill
+   interni), animazioni disattivate per chi preferisce meno movimento. */
+.blog-figure {
+  margin: 40px 0;
+  padding: clamp(20px, 4vw, 36px);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-card);
+  display: flex;
+  justify-content: center;
+  color: var(--accent);
+}
+.blog-figure svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-figure * {
+    animation: none !important;
+  }
+}
+
+/* Documenti sparsi che fluttuano senza un ordine comune. */
+.blog-figure--scatter-docs .blog-figure__doc {
+  animation: blogfig-float 4.5s ease-in-out infinite;
+  transform-origin: center;
+}
+.blog-figure--scatter-docs .blog-figure__doc:nth-child(2) {
+  animation-delay: -1.1s;
+}
+.blog-figure--scatter-docs .blog-figure__doc:nth-child(3) {
+  animation-delay: -2.4s;
+}
+.blog-figure--scatter-docs .blog-figure__doc:nth-child(4) {
+  animation-delay: -3.3s;
+}
+@keyframes blogfig-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Rete che si collega: le linee si disegnano verso l'hub centrale, che
+   pulsa piano una volta connesso. */
+.blog-figure--network-connect .blog-figure__link {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: blogfig-draw 2.6s ease-out infinite;
+}
+.blog-figure--network-connect .blog-figure__link:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.blog-figure--network-connect .blog-figure__link:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.blog-figure--network-connect .blog-figure__link:nth-child(4) {
+  animation-delay: 0.45s;
+}
+@keyframes blogfig-draw {
+  0% { stroke-dashoffset: 200; }
+  35%, 100% { stroke-dashoffset: 0; }
+}
+.blog-figure--network-connect .blog-figure__hub {
+  animation: blogfig-pulse 2.6s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 190px 80px;
+}
+@keyframes blogfig-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.75; }
+}
+
+/* Orologio con freccia di loop: rappresenta il tempo che gira a vuoto
+   rifacendo lo stesso lavoro. */
+.blog-figure--loop-clock .blog-figure__loop {
+  animation: blogfig-spin 5s linear infinite;
+  transform-box: view-box;
+  transform-origin: 280px 80px;
+}
+@keyframes blogfig-spin {
+  to { transform: rotate(360deg); }
+}
+.blog-figure--loop-clock .blog-figure__hand {
+  animation: blogfig-tick 4s steps(4) infinite;
+  transform-box: view-box;
+  transform-origin: 90px 80px;
+}
+@keyframes blogfig-tick {
+  to { transform: rotate(360deg); }
+}
+
+/* Bilancia che oscilla piano tra due opzioni a confronto. */
+.blog-figure--balance-scale .blog-figure__beam {
+  animation: blogfig-seesaw 4.5s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 190px 46px;
+}
+@keyframes blogfig-seesaw {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
 .blog-article__cta {
   margin-top: var(--s-block);
   text-align: center;
@@ -1524,32 +1631,6 @@ a.chip {
 }
 .blog-article__cta .btn--hero {
   margin-top: 24px;
-}
-
-.blog-article__related {
-  margin-top: var(--s-block);
-}
-.blog-article__related-list {
-  display: grid;
-  gap: 12px;
-}
-.blog-article__related-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: var(--r-card);
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  text-decoration: none;
-  color: inherit;
-}
-.blog-article__related-sector {
-  flex: 0 0 auto;
-}
-.blog-article__related-title {
-  font-size: 15px;
-  font-weight: 500;
 }
 
 .blog-article__pager {
@@ -1579,6 +1660,135 @@ a.chip {
 .blog-article__pager-title {
   font-size: 14px;
   font-weight: 500;
+}
+
+/* Anteprima degli altri articoli: blocco a tutta larghezza (esce dalla
+   colonna di lettura con lo stesso trucco della testata, ma fino ai bordi
+   del viewport) con un marquee che scorre da solo e si sfuma ai lati.
+   Da desktop si ferma passandoci sopra col mouse; da touch/mobile diventa
+   uno scroll orizzontale normale, senza animazione né duplicati. */
+.blog-marquee {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: var(--s-block);
+  padding-block: 40px;
+  border-top: 1px solid var(--hairline);
+}
+.blog-marquee__head {
+  margin-bottom: 28px;
+}
+.blog-marquee__title-main {
+  text-align: center;
+}
+.blog-marquee__viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 64px,
+    black calc(100% - 64px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 64px,
+    black calc(100% - 64px),
+    transparent
+  );
+}
+.blog-marquee__track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  padding-inline: 24px;
+  animation: blog-marquee-scroll 42s linear infinite;
+}
+@keyframes blog-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .blog-marquee__viewport:hover .blog-marquee__track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-marquee__track {
+    animation: none;
+  }
+}
+.blog-marquee__card {
+  flex: 0 0 272px;
+  display: block;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+.blog-marquee__cover {
+  aspect-ratio: 16 / 9;
+  background: var(--surface-top);
+}
+.blog-marquee__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.blog-marquee__body {
+  padding: 16px 18px 20px;
+}
+.blog-marquee__title {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.blog-marquee__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--text-3);
+  margin-bottom: 12px;
+}
+.blog-marquee__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.blog-marquee__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+/* Sotto gli ~860px (stessa soglia del passaggio a una colonna del corpo
+   articolo) niente più animazione: il track torna scrollabile a mano,
+   senza il secondo mazzo di card duplicate che servirebbe solo al loop. */
+@media (max-width: 860px), (hover: none) {
+  .blog-marquee__viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .blog-marquee__track {
+    animation: none;
+    padding-inline: 24px;
+  }
+  .blog-marquee__card[data-marquee-dup] {
+    display: none;
+  }
 }
 
 .blog-index__title {
