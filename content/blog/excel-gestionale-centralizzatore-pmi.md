@@ -28,7 +28,7 @@ Excel non è il problema in sé. È uno strumento flessibile, lo conosce già ch
 
 </div>
 <div class="blog-split__media">
-<img src="/blog/illustrations/excel-scatter-docs.png" alt="Illustrazione di documenti e fogli di calcolo sparsi e disorganizzati, a simboleggiare dati frammentati su più file Excel" loading="lazy" width="800" height="800">
+<img src="/blog/illustrations/excel-scatter-docs.jpg" alt="Illustrazione di documenti e fogli di calcolo sparsi e disorganizzati, a simboleggiare dati frammentati su più file Excel" loading="lazy" width="800" height="800">
 </div>
 </div>
 
@@ -48,7 +48,7 @@ Rush AI lavora così: prima si guarda cosa usi e come lavori oggi, poi si decide
 
 <div class="blog-split blog-split--reverse">
 <div class="blog-split__media">
-<img src="/blog/illustrations/excel-network-connect.png" alt="Illustrazione di un hub centrale collegato a quattro nodi satellite, a simboleggiare un centralizzatore che collega gli strumenti già in uso" loading="lazy" width="800" height="800">
+<img src="/blog/illustrations/excel-network-connect.jpg" alt="Illustrazione di un hub centrale collegato a quattro nodi satellite, a simboleggiare un centralizzatore che collega gli strumenti già in uso" loading="lazy" width="800" height="800">
 </div>
 <div class="blog-split__text">
 
