@@ -23,36 +23,46 @@ Excel non è il problema in sé. È uno strumento flessibile, lo conosce già ch
 - **I numeri che contano sono sparsi.** Margini, scorte, scadenze fornitori vivono su file diversi, ognuno aggiornato a mano da una persona diversa, con la propria logica e i propri errori di battitura.
 - **Per avere un quadro aggiornato serve un giro.** Devi aspettare che qualcuno "faccia il giro" dei dati (un file, un collega, un messaggio) prima di sapere davvero a che punto sei.
 
-Se nessuno di questi tre punti ti riguarda, cambiare strumento oggi aggiungerebbe complessità senza risolvere nulla. Un'attività con pochi movimenti al mese, un solo responsabile che aggiorna i fogli e processi semplici non ha bisogno di altro: il problema, in quel caso, non è tecnologico. È il processo che genera i dati, non il foglio che li contiene. Nessun software, per quanto buono, sistema da solo un processo confuso. Prima di cambiare strumento vale la pena chiedersi se il problema sparirebbe anche solo mettendo per iscritto chi aggiorna cosa e quando.
+<div class="blog-split">
+<div class="blog-split__text">
 
-<figure class="blog-figure blog-figure--scatter-docs" aria-hidden="true">
-<svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<g transform="translate(40 26) rotate(-8)"><g class="blog-figure__doc">
-<rect width="56" height="72" rx="7"></rect>
-<line x1="12" y1="20" x2="44" y2="20"></line>
-<line x1="12" y1="32" x2="44" y2="32"></line>
-<line x1="12" y1="44" x2="34" y2="44"></line>
+<p>Se nessuno di questi tre punti ti riguarda, cambiare strumento oggi aggiungerebbe complessità senza risolvere nulla. Un'attività con pochi movimenti al mese, un solo responsabile che aggiorna i fogli e processi semplici non ha bisogno di altro: il problema, in quel caso, non è tecnologico. È il processo che genera i dati, non il foglio che li contiene. Nessun software, per quanto buono, sistema da solo un processo confuso. Prima di cambiare strumento vale la pena chiedersi se il problema sparirebbe anche solo mettendo per iscritto chi aggiorna cosa e quando.</p>
+
+</div>
+<div class="blog-split__media" aria-hidden="true">
+<svg class="blog-figure blog-figure--scatter-docs" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="docGrad1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="currentColor" stop-opacity="0.22"></stop>
+<stop offset="1" stop-color="currentColor" stop-opacity="0.04"></stop>
+</linearGradient>
+</defs>
+<circle class="blog-figure__particle" cx="40" cy="235" r="2.4" fill="currentColor" style="animation-delay:-0.4s"></circle>
+<circle class="blog-figure__particle" cx="95" cy="250" r="2" fill="currentColor" style="animation-delay:-2.1s"></circle>
+<circle class="blog-figure__particle" cx="205" cy="245" r="2.6" fill="currentColor" style="animation-delay:-1.2s"></circle>
+<circle class="blog-figure__particle" cx="240" cy="210" r="2" fill="currentColor" style="animation-delay:-3.3s"></circle>
+<path class="blog-figure__link" d="M70 90 Q 110 150 115 190" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"></path>
+<g transform="translate(28 26) rotate(-11)"><g class="blog-figure__doc">
+<rect width="74" height="94" rx="11" fill="url(#docGrad1)" stroke="currentColor" stroke-width="2"></rect>
+<line x1="15" y1="27" x2="59" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+<line x1="15" y1="42" x2="59" y2="42" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+<line x1="15" y1="57" x2="42" y2="57" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
 </g></g>
-<g transform="translate(150 50) rotate(6)"><g class="blog-figure__doc">
-<rect width="56" height="72" rx="7"></rect>
-<line x1="12" y1="20" x2="44" y2="20"></line>
-<line x1="12" y1="32" x2="44" y2="32"></line>
-<line x1="12" y1="44" x2="34" y2="44"></line>
+<g transform="translate(150 18) rotate(8)"><g class="blog-figure__doc blog-figure__doc--b">
+<rect width="74" height="94" rx="11" fill="url(#docGrad1)" stroke="currentColor" stroke-width="2"></rect>
+<line x1="15" y1="27" x2="59" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+<line x1="15" y1="42" x2="59" y2="42" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+<line x1="15" y1="57" x2="42" y2="57" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
 </g></g>
-<g transform="translate(255 16) rotate(-5)"><g class="blog-figure__doc">
-<rect width="56" height="72" rx="7"></rect>
-<line x1="12" y1="20" x2="44" y2="20"></line>
-<line x1="12" y1="32" x2="44" y2="32"></line>
-<line x1="12" y1="44" x2="34" y2="44"></line>
-</g></g>
-<g transform="translate(320 54) rotate(9)"><g class="blog-figure__doc">
-<rect width="56" height="72" rx="7"></rect>
-<line x1="12" y1="20" x2="44" y2="20"></line>
-<line x1="12" y1="32" x2="44" y2="32"></line>
-<line x1="12" y1="44" x2="34" y2="44"></line>
+<g transform="translate(95 150) rotate(-6)"><g class="blog-figure__doc blog-figure__doc--c">
+<rect width="74" height="94" rx="11" fill="url(#docGrad1)" stroke="currentColor" stroke-width="2"></rect>
+<line x1="15" y1="27" x2="59" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+<line x1="15" y1="42" x2="59" y2="42" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+<line x1="15" y1="57" x2="42" y2="57" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
 </g></g>
 </svg>
-</figure>
+</div>
+</div>
 
 ## L'ERP: tutto in un sistema, ma tutto da adattare
 
@@ -68,21 +78,34 @@ Un centralizzatore parte dal presupposto opposto a quello di un ERP: non sostitu
 
 Rush AI lavora così: prima si guarda cosa usi e come lavori oggi, poi si decide insieme cosa collegare e cosa automatizzare. Il vantaggio è che non stai scegliendo tra "tenere Excel" e "ricominciare da zero": stai aggiungendo un livello sopra a quello che hai già, con un canone a cifra fissa e un primo modulo operativo entro un tempo definito in anticipo, fino a un massimo di 8 settimane. Non serve smettere di usare la cassa o il software di fatturazione a cui sei abituato: restano al loro posto, e quello che cambia è che i loro dati si parlano.
 
-Va detto con altrettanta chiarezza qual è il limite di questo approccio: per processi molto standard, dove un ERP pronto all'uso copre già tutto senza bisogno di personalizzazioni, un centralizzatore su misura può essere più di quello che serve. Non è la scelta giusta per ogni azienda: è la scelta giusta quando i tuoi processi non entrano bene in uno schema predefinito, e non vuoi smettere di usare strumenti che già funzionano solo per inseguire "il gestionale giusto" che in realtà non esiste in versione pronta all'uso per il tuo caso.
-
-<figure class="blog-figure blog-figure--network-connect" aria-hidden="true">
-<svg viewBox="0 0 380 160" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
-<path class="blog-figure__link" d="M190 80 L60 40" stroke-linecap="round"></path>
-<path class="blog-figure__link" d="M190 80 L320 40" stroke-linecap="round"></path>
-<path class="blog-figure__link" d="M190 80 L60 120" stroke-linecap="round"></path>
-<path class="blog-figure__link" d="M190 80 L320 120" stroke-linecap="round"></path>
-<circle cx="60" cy="40" r="11" style="fill:var(--surface)"></circle>
-<circle cx="320" cy="40" r="11" style="fill:var(--surface)"></circle>
-<circle cx="60" cy="120" r="11" style="fill:var(--surface)"></circle>
-<circle cx="320" cy="120" r="11" style="fill:var(--surface)"></circle>
-<circle class="blog-figure__hub" cx="190" cy="80" r="16" fill="currentColor" stroke="none"></circle>
+<div class="blog-split blog-split--reverse">
+<div class="blog-split__media" aria-hidden="true">
+<svg class="blog-figure blog-figure--network-connect" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
+<defs>
+<radialGradient id="hubGrad1" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="currentColor" stop-opacity="1"></stop>
+<stop offset="100%" stop-color="currentColor" stop-opacity="0.55"></stop>
+</radialGradient>
+</defs>
+<circle class="blog-figure__ring blog-figure__ring--a" cx="140" cy="140" r="20" stroke="currentColor" stroke-width="1.5"></circle>
+<circle class="blog-figure__ring blog-figure__ring--b" cx="140" cy="140" r="20" stroke="currentColor" stroke-width="1.5"></circle>
+<path class="blog-figure__link" d="M140 140 L207 73" stroke-linecap="round"></path>
+<path class="blog-figure__link" d="M140 140 L73 73" stroke-linecap="round"></path>
+<path class="blog-figure__link" d="M140 140 L73 207" stroke-linecap="round"></path>
+<path class="blog-figure__link" d="M140 140 L207 207" stroke-linecap="round"></path>
+<circle class="blog-figure__node blog-figure__node--a" cx="207" cy="73" r="14" style="fill:var(--surface)"></circle>
+<circle class="blog-figure__node blog-figure__node--b" cx="73" cy="73" r="14" style="fill:var(--surface)"></circle>
+<circle class="blog-figure__node blog-figure__node--c" cx="73" cy="207" r="14" style="fill:var(--surface)"></circle>
+<circle class="blog-figure__node blog-figure__node--d" cx="207" cy="207" r="14" style="fill:var(--surface)"></circle>
+<circle class="blog-figure__hub" cx="140" cy="140" r="19" fill="url(#hubGrad1)" stroke="none"></circle>
 </svg>
-</figure>
+</div>
+<div class="blog-split__text">
+
+<p>Va detto con altrettanta chiarezza qual è il limite di questo approccio: per processi molto standard, dove un ERP pronto all'uso copre già tutto senza bisogno di personalizzazioni, un centralizzatore su misura può essere più di quello che serve. Non è la scelta giusta per ogni azienda: è la scelta giusta quando i tuoi processi non entrano bene in uno schema predefinito, e non vuoi smettere di usare strumenti che già funzionano solo per inseguire "il gestionale giusto" che in realtà non esiste in versione pronta all'uso per il tuo caso.</p>
+
+</div>
+</div>
 
 ## Le tre strade a confronto
 
