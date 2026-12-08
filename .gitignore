@@ -6,3 +6,4 @@ __pycache__/
 
 # docs/ NON è ignorata: è l'output di build che GitHub Pages serve
 .video-export/
+.playwright-mcp/

@@ -1510,10 +1510,10 @@ a.chip {
   border-top: 1px solid var(--hairline);
 }
 
-/* Riga testo + animazione: in alcuni paragrafi il testo sta da un lato e
-   l'illustrazione SVG dall'altro (alternati con --reverse), invece del
-   solito blocco a piena larghezza sotto il paragrafo. Sotto i 700px
-   torna in colonna, sempre con l'illustrazione sopra al testo. */
+/* Riga testo + illustrazione: in alcuni paragrafi il testo sta da un lato e
+   l'immagine dall'altro (alternati con --reverse), invece del solito blocco
+   a piena larghezza sotto il paragrafo. Sotto i 700px torna in colonna,
+   sempre con l'illustrazione sopra al testo. */
 .blog-split {
   display: flex;
   align-items: center;
@@ -1541,52 +1541,24 @@ a.chip {
 .blog-split__media::before {
   content: '';
   position: absolute;
-  inset: 6%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent), transparent 72%);
-  filter: blur(8px);
+  inset: 10%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 72%);
+  filter: blur(10px);
   z-index: 0;
 }
-.blog-split__media svg {
+.blog-split__media img {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 260px;
+  max-width: 280px;
   height: auto;
-  overflow: visible;
-  color: var(--accent);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px -12px color-mix(in srgb, var(--accent) 28%, transparent);
+  animation: blogfig-float 5s ease-in-out infinite;
 }
-/* Forma organica che si "scioglie" in sottofondo: morphing del contorno via
-   SMIL (<animate attributeName="d">), più affidabile del CSS per animare un
-   path, con una lenta rotazione in CSS sopra per dare ancora più vita. */
-.blog-split__media svg.blog-figure__blob {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 155%;
-  height: 155%;
-  max-width: none;
-  z-index: 0;
-  opacity: 0.4;
-  color: var(--accent);
-  transform: translate(-50%, -50%);
-  animation: blogfig-blob-spin 26s linear infinite;
-}
-@keyframes blogfig-blob-spin {
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-/* Particella che percorre un tracciato esatto (offset-path), invece di un
-   semplice stroke-dashoffset: è la tecnica dietro i "pacchetti dati" che si
-   vedono viaggiare lungo le linee nei diagrammi di rete moderni. Ogni
-   istanza imposta il proprio offset-path/durata/ritardo inline. */
-.blog-figure__packet {
-  fill: currentColor;
-  offset-distance: 0%;
-  filter: drop-shadow(0 0 4px currentColor);
-  animation: blogfig-travel 2s linear infinite;
-}
-@keyframes blogfig-travel {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
+@keyframes blogfig-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 @media (max-width: 700px) {
   .blog-split,
@@ -1597,143 +1569,11 @@ a.chip {
     max-width: 220px;
     margin-inline: auto;
   }
-  .blog-split__media svg.blog-figure__blob {
-    width: 135%;
-    height: 135%;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .blog-split__media * {
+  .blog-split__media img {
     animation: none !important;
   }
-  .blog-split__media svg.blog-figure__blob {
-    display: none;
-  }
-}
-
-/* Particelle che fluttuano in sottofondo: nascono trasparenti, salgono
-   piano e svaniscono, a cicli indipendenti (il ritardo è negativo e
-   diverso per ciascuna, impostato inline nel markup). */
-.blog-figure__particle {
-  animation: blogfig-rise 4.5s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes blogfig-rise {
-  0% { transform: translateY(16px); opacity: 0; }
-  18% { opacity: 0.6; }
-  82% { opacity: 0.55; }
-  100% { transform: translateY(-16px); opacity: 0; }
-}
-
-/* Documenti che fluttuano senza un ordine comune: deriva organica
-   (traslazione + rotazione + leggero respiro) su una curva morbida,
-   ombra portata e riempimento sfumato per dare profondità, più una
-   linea tratteggiata che accenna un collegamento ancora instabile. */
-.blog-figure--scatter-docs .blog-figure__doc {
-  animation: blogfig-drift 6.5s cubic-bezier(.45, 0, .55, 1) infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.18));
-}
-.blog-figure--scatter-docs .blog-figure__doc--b {
-  animation-delay: -2.1s;
-}
-.blog-figure--scatter-docs .blog-figure__doc--c {
-  animation-delay: -4.3s;
-}
-@keyframes blogfig-drift {
-  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-  33% { transform: translateY(-9px) rotate(2.5deg) scale(1.015); }
-  66% { transform: translateY(5px) rotate(-2deg) scale(0.99); }
-}
-.blog-figure--scatter-docs .blog-figure__link {
-  animation: blogfig-breathe 3.6s ease-in-out infinite;
-}
-@keyframes blogfig-breathe {
-  0%, 100% { opacity: 0.15; }
-  50% { opacity: 0.5; }
-}
-
-/* Rete che si collega: anelli radar che si espandono dall'hub, linee con
-   un flusso tratteggiato continuo verso i nodi, nodi che respirano con
-   un piccolo rimbalzo elastico per sentirsi "vivi". */
-.blog-figure--network-connect .blog-figure__hub {
-  animation: blogfig-hub-pulse 3.2s ease-in-out infinite;
-  transform-box: view-box;
-  transform-origin: 140px 140px;
-}
-@keyframes blogfig-hub-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
-.blog-figure--network-connect .blog-figure__ring {
-  animation: blogfig-radar 2.8s cubic-bezier(.2, .6, .35, 1) infinite;
-  transform-box: view-box;
-  transform-origin: 140px 140px;
-}
-.blog-figure--network-connect .blog-figure__ring--b {
-  animation-delay: -1.4s;
-}
-@keyframes blogfig-radar {
-  0% { transform: scale(0.4); opacity: 0.6; }
-  100% { transform: scale(2); opacity: 0; }
-}
-.blog-figure--network-connect .blog-figure__link {
-  stroke-dasharray: 3 11;
-  animation: blogfig-flow 1.1s linear infinite;
-}
-@keyframes blogfig-flow {
-  to { stroke-dashoffset: -14; }
-}
-.blog-figure--network-connect .blog-figure__node {
-  animation: blogfig-node-breathe 3s cubic-bezier(.34, 1.2, .64, 1) infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.blog-figure--network-connect .blog-figure__node--b {
-  animation-delay: -0.7s;
-}
-.blog-figure--network-connect .blog-figure__node--c {
-  animation-delay: -1.5s;
-}
-.blog-figure--network-connect .blog-figure__node--d {
-  animation-delay: -2.2s;
-}
-@keyframes blogfig-node-breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.14); }
-}
-
-/* Orologio con pista circolare tratteggiata: la lancetta percorre il
-   quadrante in modo continuo e lineare (il tempo che passa); una
-   piccola cometa a tre puntini sfumati (classe .blog-figure__packet)
-   percorre davvero la pista esterna via offset-path, con una coda che
-   si forma dal ritardo tra i tre punti sullo stesso tracciato. */
-.blog-figure--loop-clock .blog-figure__hand {
-  animation: blogfig-spin 6s linear infinite;
-  transform-box: view-box;
-  transform-origin: 140px 140px;
-}
-@keyframes blogfig-spin {
-  to { transform: rotate(360deg); }
-}
-.blog-figure--loop-clock .blog-figure__center {
-  animation: blogfig-hub-pulse 3s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-/* Bilancia che oscilla con un'inerzia morbida (easing asimmetrico, non
-   un semplice ease-in-out) tra due risposte diverse alla stessa domanda. */
-.blog-figure--balance-scale .blog-figure__beam {
-  animation: blogfig-seesaw 5.2s cubic-bezier(.45, 0, .55, 1) infinite;
-  transform-box: view-box;
-  transform-origin: 140px 70px;
-}
-@keyframes blogfig-seesaw {
-  0%, 100% { transform: rotate(-6deg); }
-  50% { transform: rotate(6deg); }
 }
 
 .blog-article__cta {

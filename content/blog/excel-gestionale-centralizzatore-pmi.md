@@ -11,9 +11,7 @@ imageCredit: "Shixart1985"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/User:Shixart1985"
 ---
 
-Le alternative a Excel per gestire una PMI sono tre: restare su Excel ma usarlo meglio, passare a un ERP che sostituisce tutto, oppure un centralizzatore che collega gli strumenti che hai già senza cambiarli. Hanno costi e tempi molto diversi: scegliere quella sbagliata significa pagare per una complessità che non ti serve, o restare bloccato su un problema che potevi risolvere senza cambiare nulla.
-
-Probabilmente qualcuno ti ha già detto "devi passare a un gestionale". È un consiglio vago: un gestionale per fare cosa, esattamente? E soprattutto, è davvero Excel il problema, o è un altro? Vediamo le tre strade una per una, con i criteri concreti per capire a quale appartieni.
+Le alternative a Excel sono tre: restare ma usarlo meglio, passare a un ERP, o collegare gli strumenti che hai già con un centralizzatore. Vediamole con i criteri concreti per capire a quale appartieni.
 
 ## Quando Excel basta ancora
 
@@ -29,44 +27,8 @@ Excel non è il problema in sé. È uno strumento flessibile, lo conosce già ch
 <p>Se nessuno di questi tre punti ti riguarda, cambiare strumento oggi aggiungerebbe complessità senza risolvere nulla. Un'attività con pochi movimenti al mese, un solo responsabile che aggiorna i fogli e processi semplici non ha bisogno di altro: il problema, in quel caso, non è tecnologico. È il processo che genera i dati, non il foglio che li contiene. Nessun software, per quanto buono, sistema da solo un processo confuso. Prima di cambiare strumento vale la pena chiedersi se il problema sparirebbe anche solo mettendo per iscritto chi aggiorna cosa e quando.</p>
 
 </div>
-<div class="blog-split__media" aria-hidden="true">
-<svg class="blog-figure blog-figure--scatter-docs" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="docGrad1" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="currentColor" stop-opacity="0.22"></stop>
-<stop offset="1" stop-color="currentColor" stop-opacity="0.04"></stop>
-</linearGradient>
-</defs>
-<svg class="blog-figure__blob" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-<path fill="currentColor" fill-opacity="0.5" d="M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z">
-<animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z;M105,25 C148,32 178,58 172,102 C166,146 135,178 92,172 C49,166 22,132 30,88 C38,44 62,18 105,25 Z;M95,32 C132,18 172,42 175,85 C178,128 148,172 103,175 C58,178 20,145 25,100 C30,55 58,46 95,32 Z;M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z"></animate>
-</path>
-</svg>
-<circle class="blog-figure__particle" cx="40" cy="235" r="2.4" fill="currentColor" style="animation-delay:-0.4s"></circle>
-<circle class="blog-figure__particle" cx="95" cy="250" r="2" fill="currentColor" style="animation-delay:-2.1s"></circle>
-<circle class="blog-figure__particle" cx="205" cy="245" r="2.6" fill="currentColor" style="animation-delay:-1.2s"></circle>
-<circle class="blog-figure__particle" cx="240" cy="210" r="2" fill="currentColor" style="animation-delay:-3.3s"></circle>
-<path class="blog-figure__link" d="M70 90 Q 110 150 115 190" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"></path>
-<circle class="blog-figure__packet" r="3" style="offset-path: path('M70 90 Q 110 150 115 190'); animation-duration: 2.4s;"></circle>
-<g transform="translate(28 26) rotate(-11)"><g class="blog-figure__doc">
-<rect width="74" height="94" rx="11" fill="url(#docGrad1)" stroke="currentColor" stroke-width="2"></rect>
-<line x1="15" y1="27" x2="59" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
-<line x1="15" y1="42" x2="59" y2="42" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
-<line x1="15" y1="57" x2="42" y2="57" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
-</g></g>
-<g transform="translate(150 18) rotate(8)"><g class="blog-figure__doc blog-figure__doc--b">
-<rect width="74" height="94" rx="11" fill="url(#docGrad1)" stroke="currentColor" stroke-width="2"></rect>
-<line x1="15" y1="27" x2="59" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
-<line x1="15" y1="42" x2="59" y2="42" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
-<line x1="15" y1="57" x2="42" y2="57" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
-</g></g>
-<g transform="translate(95 150) rotate(-6)"><g class="blog-figure__doc blog-figure__doc--c">
-<rect width="74" height="94" rx="11" fill="url(#docGrad1)" stroke="currentColor" stroke-width="2"></rect>
-<line x1="15" y1="27" x2="59" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
-<line x1="15" y1="42" x2="59" y2="42" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
-<line x1="15" y1="57" x2="42" y2="57" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
-</g></g>
-</svg>
+<div class="blog-split__media">
+<img src="/blog/illustrations/excel-scatter-docs.png" alt="Illustrazione di documenti e fogli di calcolo sparsi e disorganizzati, a simboleggiare dati frammentati su più file Excel" loading="lazy" width="800" height="800">
 </div>
 </div>
 
@@ -85,35 +47,8 @@ Un centralizzatore parte dal presupposto opposto a quello di un ERP: non sostitu
 Rush AI lavora così: prima si guarda cosa usi e come lavori oggi, poi si decide insieme cosa collegare e cosa automatizzare. Il vantaggio è che non stai scegliendo tra "tenere Excel" e "ricominciare da zero": stai aggiungendo un livello sopra a quello che hai già, con un canone a cifra fissa e un primo modulo operativo entro un tempo definito in anticipo, fino a un massimo di 8 settimane. Non serve smettere di usare la cassa o il software di fatturazione a cui sei abituato: restano al loro posto, e quello che cambia è che i loro dati si parlano.
 
 <div class="blog-split blog-split--reverse">
-<div class="blog-split__media" aria-hidden="true">
-<svg class="blog-figure blog-figure--network-connect" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
-<defs>
-<radialGradient id="hubGrad1" cx="50%" cy="50%" r="50%">
-<stop offset="0" stop-color="currentColor" stop-opacity="1"></stop>
-<stop offset="100%" stop-color="currentColor" stop-opacity="0.55"></stop>
-</radialGradient>
-</defs>
-<svg class="blog-figure__blob" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-<path fill="currentColor" fill-opacity="0.45" d="M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z">
-<animate attributeName="d" dur="13s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z;M95,32 C132,18 172,42 175,85 C178,128 148,172 103,175 C58,178 20,145 25,100 C30,55 58,46 95,32 Z;M105,25 C148,32 178,58 172,102 C166,146 135,178 92,172 C49,166 22,132 30,88 C38,44 62,18 105,25 Z;M100,30 C140,30 170,60 170,100 C170,140 140,170 100,170 C60,170 30,140 30,100 C30,60 60,30 100,30 Z"></animate>
-</path>
-</svg>
-<circle class="blog-figure__ring blog-figure__ring--a" cx="140" cy="140" r="20" stroke="currentColor" stroke-width="1.5"></circle>
-<circle class="blog-figure__ring blog-figure__ring--b" cx="140" cy="140" r="20" stroke="currentColor" stroke-width="1.5"></circle>
-<path class="blog-figure__link" d="M140 140 L207 73" stroke-linecap="round"></path>
-<path class="blog-figure__link" d="M140 140 L73 73" stroke-linecap="round"></path>
-<path class="blog-figure__link" d="M140 140 L73 207" stroke-linecap="round"></path>
-<path class="blog-figure__link" d="M140 140 L207 207" stroke-linecap="round"></path>
-<circle class="blog-figure__packet" r="3.4" style="offset-path: path('M140 140 L207 73'); animation-duration: 1.7s; animation-delay: 0s;"></circle>
-<circle class="blog-figure__packet" r="3.4" style="offset-path: path('M140 140 L73 73'); animation-duration: 1.7s; animation-delay: -0.42s;"></circle>
-<circle class="blog-figure__packet" r="3.4" style="offset-path: path('M140 140 L73 207'); animation-duration: 1.7s; animation-delay: -0.85s;"></circle>
-<circle class="blog-figure__packet" r="3.4" style="offset-path: path('M140 140 L207 207'); animation-duration: 1.7s; animation-delay: -1.27s;"></circle>
-<circle class="blog-figure__node blog-figure__node--a" cx="207" cy="73" r="14" style="fill:var(--surface)"></circle>
-<circle class="blog-figure__node blog-figure__node--b" cx="73" cy="73" r="14" style="fill:var(--surface)"></circle>
-<circle class="blog-figure__node blog-figure__node--c" cx="73" cy="207" r="14" style="fill:var(--surface)"></circle>
-<circle class="blog-figure__node blog-figure__node--d" cx="207" cy="207" r="14" style="fill:var(--surface)"></circle>
-<circle class="blog-figure__hub" cx="140" cy="140" r="19" fill="url(#hubGrad1)" stroke="none"></circle>
-</svg>
+<div class="blog-split__media">
+<img src="/blog/illustrations/excel-network-connect.png" alt="Illustrazione di un hub centrale collegato a quattro nodi satellite, a simboleggiare un centralizzatore che collega gli strumenti già in uso" loading="lazy" width="800" height="800">
 </div>
 <div class="blog-split__text">
 
