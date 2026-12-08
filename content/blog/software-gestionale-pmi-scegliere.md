@@ -29,7 +29,7 @@ Non esiste una soglia di fatturato o di dipendenti che decide per te. Esistono i
 
 </div>
 <div class="blog-split__media">
-<img src="/blog/illustrations/gestionale-loop-clock.png" alt="Illustrazione di un orologio con un'orbita circolare tratteggiata, a simboleggiare i segnali che indicano il momento giusto per cambiare strumento" loading="lazy" width="800" height="800">
+<img src="/blog/illustrations/gestionale-loop-clock.svg" alt="Illustrazione di un orologio con un'orbita circolare tratteggiata, a simboleggiare i segnali che indicano il momento giusto per cambiare strumento" loading="lazy" width="800" height="800">
 </div>
 </div>
 
@@ -59,7 +59,7 @@ Il modo per evitarlo è scrivere, prima di guardare qualsiasi demo, le tre cose 
 
 <div class="blog-split blog-split--reverse">
 <div class="blog-split__media">
-<img src="/blog/illustrations/gestionale-balance-scale.png" alt="Illustrazione di una bilancia che confronta un piatto con un grafico dati e un piatto con una recensione software, a simboleggiare il confronto tra gestionale generico e su misura" loading="lazy" width="800" height="800">
+<img src="/blog/illustrations/gestionale-balance-scale.svg" alt="Illustrazione di una bilancia che confronta un piatto con un grafico dati e un piatto con una recensione software, a simboleggiare il confronto tra gestionale generico e su misura" loading="lazy" width="800" height="800">
 </div>
 <div class="blog-split__text">
 

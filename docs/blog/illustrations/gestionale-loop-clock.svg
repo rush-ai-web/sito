@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="800" height="800">
+<defs>
+<clipPath id="cardClip1"><rect x="0" y="0" width="280" height="280" rx="32"></rect></clipPath>
+</defs>
+<rect x="0" y="0" width="280" height="280" rx="32" fill="#f6f7fc"></rect>
+<g clip-path="url(#cardClip1)">
+<circle cx="214" cy="66" r="130" fill="#5b7fe0" opacity="0.08"></circle>
+</g>
+<circle cx="140" cy="140" r="100" fill="none" stroke="#5b7fe0" stroke-width="2" stroke-dasharray="1 14" stroke-linecap="round" opacity="0.45"></circle>
+<circle cx="140" cy="38" r="5" fill="#5b7fe0" opacity="0.9"></circle>
+<circle cx="229" cy="92" r="4" fill="#5b7fe0" opacity="0.55"></circle>
+<circle cx="68" cy="207" r="3.5" fill="#5b7fe0" opacity="0.35"></circle>
+<rect x="90" y="90" width="100" height="100" rx="26" fill="#5b7fe0"></rect>
+<g transform="translate(140 140) scale(2.6) translate(-12 -12)">
+<circle cx="12" cy="12" r="10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></circle>
+<polyline points="12 6 12 12 16 14" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+</g>
+</svg>
