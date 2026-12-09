@@ -18,21 +18,23 @@ imageCredit: "Shixart1985"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/User:Shixart1985"
 ---
 
-Se Excel comincia a richiedere troppi aggiornamenti manuali, puoi migliorare il modo in cui usi i fogli, passare a un gestionale ERP oppure collegare i programmi che già utilizzi con un centro operativo come Rush.
+Se Excel comincia a richiedere troppi aggiornamenti manuali, puoi organizzare meglio i fogli, passare a un gestionale ERP oppure collegare i programmi che già usi con un centro operativo come Rush.
 
-La scelta dipende dal lavoro che vuoi semplificare e dagli strumenti che funzionano già nella tua azienda. Le tre strade sono queste:
+La scelta dipende soprattutto da cosa ti crea difficoltà: condividere un file, aggiornare le informazioni o farle arrivare da un programma all'altro. Qui confrontiamo tre strade:
 
 1. **Restare su Excel**, assegnando a qualcuno l'aggiornamento dei file.
 2. **Passare a un ERP**, configurando ordini, magazzino e contabilità nel nuovo programma.
 3. **Collegare gli strumenti attuali**, verificando quali dati possono scambiarsi.
 
-Per confrontarle, prendiamo un esempio semplice: controllare quanta merce è rimasta in magazzino prima di fare un ordine. È un'attività che può coinvolgere il foglio delle giacenze, la cassa e chi prepara gli acquisti. Se le informazioni sono divise fra strumenti diversi, qualcuno deve raccoglierle e controllare che siano aggiornate.
+Per capire cosa cambia, pensa a quando controlli la merce in magazzino prima di fare un ordine. Potresti dover aprire il foglio delle giacenze, verificare le vendite in cassa e chiedere a un collega se è arrivata una consegna. A volte bastano pochi minuti. Altre volte serve ricostruire cosa è successo dall'ultimo aggiornamento.
 
 ## 1. Restare su Excel: chi registra i movimenti?
 
 Un foglio Excel può bastare quando i movimenti sono pochi e una persona riesce ad aggiornarlo con regolarità. È uno strumento familiare, flessibile e permette di partire senza introdurre un nuovo programma.
 
 Perché sia utile a tutti, però, bisogna decidere dove si trova il file aggiornato, chi può modificarlo e quando registrare carichi, vendite e resi. Anche i codici dei prodotti devono essere coerenti tra il foglio e gli altri programmi usati in azienda.
+
+Se la difficoltà principale è lavorare insieme sullo stesso file, puoi valutare anche un altro foglio di calcolo, come Google Fogli. Oppure puoi continuare con Excel e [condividere la cartella di lavoro tramite OneDrive](https://support.microsoft.com/it-it/excel/co-author-a-workbook), se la tua versione lo consente. La condivisione aiuta il gruppo a lavorare sullo stesso documento; resta comunque da stabilire chi inserisce i movimenti che arrivano da cassa o magazzino.
 
 Prendiamo un esempio di magazzino. Al mattino hai 12 confezioni di caffè. Ne vendi 3, quindi a scaffale ne rimangono 9. Se la vendita è registrata soltanto in cassa, il foglio continua a mostrarne 12.
 
@@ -88,7 +90,7 @@ Per preparare la dimostrazione puoi usare la [guida alla valutazione di un softw
 
 Se la cassa, il programma di fatturazione e gli altri strumenti coprono già le tue attività, puoi valutare come collegarli. Questa strada ti permette di conservare i programmi che funzionano e intervenire sui passaggi in cui oggi devi cercare o ricopiare informazioni.
 
-Rush nasce per questo: è un centro operativo che riunisce i dati degli strumenti in uso e li organizza attorno al lavoro dei diversi reparti. Durante l'analisi, il team verifica quali collegamenti sono disponibili e definisce con te quali dati portare in Rush.
+Rush è un centro operativo che riunisce i dati degli strumenti in uso e li organizza attorno al lavoro dei diversi reparti. Durante l'analisi, il team verifica quali collegamenti sono disponibili e definisce con te quali dati portare in Rush.
 
 Riprendiamo l'esempio del caffè. Se i programmi consentono lo scambio dei dati necessari, un collegamento concordato può trasferire le vendite dalla cassa al centro operativo. Chi prepara il riordino può così consultare le informazioni senza doverle prima ricopiare da uno strumento all'altro.
 
@@ -120,7 +122,7 @@ Se invece vuoi trasferire tutte le attività in un nuovo gestionale, valuta prim
 | **Eccezioni da provare** | Resi, rettifiche, versioni del file | Unità di misura, depositi, procedure particolari | Duplicati, movimenti mancanti, interruzioni del collegamento |
 | **Verifica da chiedere** | Le quantità tornano dopo un turno? | Il fornitore completa il tuo riordino? | La vendita arriva al magazzino con codice e quantità corretti? |
 
-La differenza si vede anche nel lavoro di partenza. Con Excel occorre soprattutto organizzare gli aggiornamenti. Con un ERP bisogna preparare il passaggio al nuovo gestionale. Con Rush si parte dagli strumenti esistenti e si verifica quali informazioni possono arrivare al centro operativo.
+Il lavoro per partire cambia da una soluzione all'altra. Se tieni Excel, puoi cominciare chiarendo chi aggiorna il file e quando. Un ERP richiede di preparare il passaggio al nuovo gestionale. Con Rush si parte dagli strumenti esistenti e si verifica quali informazioni possono arrivare al centro operativo.
 
 Per confrontare le offerte, annota cosa comprende ciascuna soluzione e quali attività restano manuali. Una rettifica da inserire a mano o un'importazione da preparare possono andare bene, purché tu sappia chi se ne occuperà.
 
@@ -134,7 +136,7 @@ Una dimostrazione sul riordino chiarisce più di una lista di moduli. Al termine
 
 Puoi mantenere Excel se il file resta affidabile e il tempo necessario ad aggiornarlo è sostenibile per chi lo usa. Se invece vuoi cambiare i programmi con cui gestisci acquisti, vendite e magazzino, un ERP merita una valutazione.
 
-Rush è una possibilità da considerare se vuoi continuare a usare gli strumenti che conosci e avere un centro operativo organizzato sulle tue attività. Il vantaggio è poter partire dai processi esistenti e scegliere quali collegamenti e automazioni affrontare nel progetto, dopo averne verificato la fattibilità.
+Rush può essere utile se i programmi che usi ti soddisfano, ma passi troppo tempo a spostare informazioni da uno all'altro. Parti dalle attività che vuoi semplificare: il team verificherà con te quali collegamenti sono fattibili e quali automazioni inserire nel progetto.
 
 Prima di richiedere un'offerta, prepara queste tre informazioni:
 
