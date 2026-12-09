@@ -2102,22 +2102,12 @@ a.chip {
   color: var(--text-2);
 }
 .blog-index__item-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-self: flex-start;
   margin-top: 26px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-  transition: gap 220ms var(--e-out), color 220ms var(--e-out);
 }
 @media (hover: hover) and (pointer: fine) {
   .blog-index__link:hover .blog-index__cover img {
     transform: scale(1.025);
-  }
-  .blog-index__link:hover .blog-index__item-cta {
-    gap: 12px;
-    color: var(--accent);
   }
 }
 .blog-index__empty {

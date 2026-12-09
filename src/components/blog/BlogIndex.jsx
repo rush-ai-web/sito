@@ -1,6 +1,6 @@
 import BlogChrome from './BlogChrome';
 import { SECTORS, sectorBySlug } from '../../lib/sectors';
-import { Calendar } from 'lucide-react';
+import { ArrowRight, Calendar } from 'lucide-react';
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -71,8 +71,11 @@ export default function BlogIndex({ posts, activeSector, sectorSlugs = [] }) {
                   <div className="blog-index__body">
                     <h2 className="blog-index__item-title">{post.title}</h2>
                     <p className="blog-index__item-excerpt">{post.excerpt}</p>
-                    <span className="blog-index__item-cta">
-                      Leggi l'articolo <span aria-hidden="true">→</span>
+                    <span className="btn btn--primary btn--hero blog-index__item-cta">
+                      Leggi l'articolo
+                      <span className="btn__badge">
+                        <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+                      </span>
                     </span>
                   </div>
                 </a>
