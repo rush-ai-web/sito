@@ -1,5 +1,6 @@
 import BlogChrome from './BlogChrome';
 import { SECTORS, sectorBySlug } from '../../lib/sectors';
+import { Calendar } from 'lucide-react';
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -63,6 +64,7 @@ export default function BlogIndex({ posts, activeSector, sectorSlugs = [] }) {
                       </div>
                     ) : null}
                     <time className="blog-index__item-date" dateTime={post.date}>
+                      <Calendar size={13} strokeWidth={1.8} aria-hidden="true" />
                       {formatDate(post.date)}
                     </time>
                   </div>
