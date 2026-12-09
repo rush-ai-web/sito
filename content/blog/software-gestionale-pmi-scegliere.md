@@ -77,15 +77,15 @@ Chiedi al fornitore di cercare il pagamento, abbinarlo alla fattura e mostrare i
 Nell'esempio qui sotto la fattura di prova FT-018 è ancora aperta, mentre il bonifico con quel riferimento è già disponibile. La dimostrazione deve chiarire come il programma registra l'incasso.
 
 <figure class="article-concept reconcile-graphic" aria-label="Esempio di abbinamento: fattura FT-018 aperta e bonifico con lo stesso riferimento">
-<figcaption>Abbinare il bonifico alla fattura FT-018</figcaption>
-<p class="graphic-context">Prova da chiedere durante la demo</p>
+<figcaption>Il pagamento ricevuto va registrato sulla fattura</figcaption>
+<p class="graphic-context">Esempio: il cliente ha pagato la FT-018. Il riferimento sul bonifico serve a trovare la fattura, che nel programma risulta ancora aperta.</p>
 <div class="reconcile-graphic__pair">
 <div class="reconcile-document"><span class="reconcile-document__type">Fattura di prova</span><strong>FT-018</strong><dl><div><dt>Stato</dt><dd>Aperta</dd></div><div class="reconcile-document__reference"><dt>Documento</dt><dd>FT-018</dd></div></dl></div>
 <span class="reconcile-graphic__join" aria-hidden="true"></span>
 <div class="reconcile-document"><span class="reconcile-document__type">Movimento in banca</span><strong>Bonifico ricevuto</strong><dl><div><dt>Operazione</dt><dd>Incasso cliente</dd></div><div class="reconcile-document__reference"><dt>Riferimento</dt><dd>FT-018</dd></div></dl></div>
 </div>
-<ol class="reconcile-graphic__checks"><li>Cerca il bonifico e controlla il riferimento.</li><li>Registra l'incasso e riapri la fattura.</li></ol>
-<p class="article-concept__note">Controlla dove compare il pagamento nella scheda della fattura.</p>
+<ol class="reconcile-graphic__checks"><li>Cerca il bonifico e verifica che il riferimento sia FT-018.</li><li>Abbina l'incasso alla fattura e controllane lo stato.</li></ol>
+<p class="article-concept__note">Dopo l'abbinamento, apri la scheda FT-018: deve riportare il pagamento registrato.</p>
 </figure>
 
 ## 4. Gestionale completo o collegamento fra programmi?

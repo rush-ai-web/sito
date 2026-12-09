@@ -1225,12 +1225,8 @@ a.chip {
   color: var(--text);
 }
 
-.blog-main :is(.blog-breadcrumb a, .blog-article__cover-credit a, .blog-article__toc-aside a, .blog-article__body a:not(.btn), .blog-marquee__cta) {
-  color: var(--accent);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+.blog-main .blog-marquee__cta {
+  color: var(--text);
 }
 
 .blog-breadcrumb {
@@ -1543,7 +1539,7 @@ a.chip {
 .blog-article__body li {
   margin-bottom: 0.4em;
 }
-.blog-article__body a {
+.blog-article__body a:not(.btn) {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -1573,13 +1569,12 @@ a.chip {
   font-size: 15px;
 }
 .blog-article__body thead th {
-  background: #fff;
-  color: #1c1c1c;
-  font-weight: 700;
-  border-bottom: 2px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
 }
 .blog-article__body tbody tr:nth-child(even) {
-  background: #fff;
+  background: var(--accent-soft);
 }
 .blog-article__body th,
 .blog-article__body td {

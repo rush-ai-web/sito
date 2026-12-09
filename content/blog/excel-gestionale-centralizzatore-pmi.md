@@ -35,14 +35,14 @@ Prendiamo un esempio di magazzino. Al mattino hai 12 confezioni di caffè. Ne ve
 Prima del riordino qualcuno dovrà correggere quella quantità. Se aspetti la conta fisica, potresti accorgerti dello scarto quando hai già confermato una disponibilità al cliente.
 
 <figure class="article-concept stock-graphic" aria-label="Esempio di magazzino: 12 confezioni iniziali, 3 vendute, 9 rimaste">
-<figcaption>Registrare lo scarico di tre confezioni</figcaption>
-<p class="graphic-context">Esempio: confezioni di caffè</p>
+<figcaption>Il foglio segna 12, a scaffale ne rimangono 9</figcaption>
+<p class="graphic-context">Esempio: parti da 12 confezioni di caffè e ne vendi 3. La cassa registra la vendita, il foglio non è ancora aggiornato.</p>
 <div class="stock-graphic__stage">
 <div class="stock-graphic__packages" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-sold"></i><i class="is-sold"></i><i class="is-sold"></i></div>
 <div class="stock-graphic__movement"><span>Uscita registrata in cassa</span><strong>3</strong><span>confezioni vendute</span></div>
 </div>
 <dl class="stock-graphic__counts"><div><dt>Foglio non aggiornato</dt><dd>12 <span>confezioni</span></dd></div><div><dt>Rimaste a scaffale</dt><dd>9 <span>confezioni</span></dd></div></dl>
-<p class="article-concept__note">Le tre confezioni tratteggiate sono quelle vendute. Il file deve registrare la stessa uscita.</p>
+<p class="article-concept__note">Le tre sagome tratteggiate indicano le confezioni vendute. Registra lo scarico nel foglio per aggiornare la giacenza da 12 a 9.</p>
 </figure>
 
 Puoi tenere il foglio e stabilire che il responsabile riporti i movimenti a fine turno. Prova questa procedura per un periodo e controlla se le quantità tornano.

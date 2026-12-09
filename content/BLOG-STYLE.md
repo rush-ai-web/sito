@@ -66,12 +66,16 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Link e tabelle
 
-- I link testuali sono del colore d'accento Rush, in grassetto e sottolineati.
-  Vale anche per indice, breadcrumb e crediti. Pulsanti, icone di condivisione,
-  chip e card cliccabili mantengono il proprio stile di controllo.
-- Le tabelle hanno fondo bianco `#ffffff` in entrambi i temi e testo scuro
-  `#1c1c1c`. Anche intestazioni e righe alternate restano bianche; usare bordi
-  sottili e una linea d'accento per distinguere l'intestazione.
+- Solo i link nel testo dell'articolo usano il colore d'accento Rush, il
+  grassetto e la sottolineatura. Escludere pulsanti e altri controlli.
+  Indice e breadcrumb conservano lo stile precedente: colore del testo del
+  tema, peso normale salvo la voce attiva, nessuna sottolineatura aggiunta.
+  Crediti, chip e card cliccabili conservano il proprio stile.
+- Le tabelle hanno una base bianca opaca `#ffffff` in entrambi i temi, anche
+  sotto le righe colorate, per staccarsi dalla grana dello sfondo. Riprendere
+  l'intestazione blu d'accento con testo bianco e le righe alternate azzurro
+  tenue (`--accent-soft`). Il testo delle celle del corpo resta `#1c1c1c`.
+  Non trasformare tutta la tabella in una superficie bianca priva di accenti.
 - Su mobile la tabella scorre nel proprio contenitore e non allarga la pagina.
 
 ## CTA contestuali
@@ -127,6 +131,10 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - Preferire visuali costruite sul caso: confezioni a scaffale, movimenti,
   riferimenti di documenti. Evitare emoji decorative, frecce senza significato,
   griglie di card identiche e quote motivazionali.
+- Il significato deve essere chiaro già dal titolo e dalla breve spiegazione
+  iniziale: cosa è successo, cosa mostra il disegno e quale aggiornamento manca.
+  Spiegare tratteggi, riferimenti evidenziati e valori prima che il lettore debba
+  dedurli. La nota finale indica l'azione o il controllo da eseguire.
 - Usare un `figure.article-concept` con `figcaption` descrittivo, markup semantico
   e una disposizione verificata nei due temi e su mobile.
 
