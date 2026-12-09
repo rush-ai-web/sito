@@ -2,6 +2,12 @@
 title: "Alternativa a Excel per gestire la tua PMI: come scegliere"
 date: "2026-12-05"
 excerpt: "Resti su Excel, passi a un ERP o colleghi gli strumenti che hai già? Confronto pratico con i criteri per scegliere senza sbagliare."
+intro: "Excel, ERP o strumenti collegati? La scelta parte da come lavori e da dove si fermano i tuoi dati."
+ctas:
+  - question: "Il foglio è sbagliato o manca un processo?"
+    text: "Partiamo da chi aggiorna i dati, quando lo fa e dove nascono gli errori. Insieme capiamo cosa serve alla tua attività."
+  - question: "Vuoi collegare gli strumenti che usi già?"
+    text: "Raccontaci come gestisci cassa, fatture e magazzino: valutiamo quali collegamenti possono semplificare il tuo lavoro."
 sector: "generale"
 cluster: "cluster-excel"
 keyword: "alternativa a excel gestione attivita"
@@ -47,6 +53,8 @@ Prima di cambiare strumento, chiediti se il problema sparirebbe anche solo mette
 </div>
 </div>
 
+<!-- rush:cta:0 -->
+
 ## L'ERP: tutto in un sistema, ma tutto da adattare
 
 Un ERP centralizza davvero i processi dentro un'unica piattaforma con una logica propria: magazzino, contabilità, risorse umane, a volte anche produzione o vendite, tutti nello stesso sistema.
@@ -78,6 +86,17 @@ Rush AI lavora così:
 - il primo modulo operativo parte entro un tempo definito in anticipo, **fino a un massimo di 8 settimane**;
 - il canone è **a cifra fissa**, senza sorprese in corsa.
 
+<figure class="article-concept" aria-label="Come funziona un centralizzatore">
+<figcaption>I dati si incontrano. Gli strumenti restano.</figcaption>
+<div class="article-concept__flow">
+<div><span aria-hidden="true">🧾</span><strong>Cassa e fatture</strong><small>Qui nascono i dati</small></div>
+<span class="article-concept__arrow" aria-hidden="true">→</span>
+<div><span aria-hidden="true">🔗</span><strong>Collegamento</strong><small>I movimenti si incrociano</small></div>
+<span class="article-concept__arrow" aria-hidden="true">→</span>
+<div><span aria-hidden="true">📦</span><strong>Giacenze consultabili</strong><small>Una vista da verificare insieme</small></div>
+</div>
+</figure>
+
 Non serve smettere di usare la cassa o il software di fatturazione a cui sei abituato: restano al loro posto. Quello che cambia è che **i loro dati si parlano**.
 
 <div class="blog-split blog-split--reverse">
@@ -95,28 +114,6 @@ Va detto con altrettanta chiarezza qual è il limite di questo approccio: per pr
 
 <div class="blog-widemedia">
 <img src="/blog/illustrations/excel-warehouse-wide.jpg" alt="Illustrazione di un magazzino con scatole impilate su scaffali e un addetto che conta manualmente le giacenze con un blocco appunti, visibilmente confuso" loading="lazy" width="1400" height="600">
-</div>
-
-<div class="blog-stats">
-<div class="blog-stats__eyebrow"><span class="blog-stats__dot"></span> Rush AI in numeri</div>
-<div class="blog-stats__grid">
-<div class="blog-stats__item">
-<span class="blog-stats__number">8 sett.</span>
-<span class="blog-stats__label">tempo massimo per il primo modulo operativo</span>
-</div>
-<div class="blog-stats__item">
-<span class="blog-stats__number">0</span>
-<span class="blog-stats__label">migrazioni forzate dei dati esistenti</span>
-</div>
-<div class="blog-stats__item">
-<span class="blog-stats__number">1</span>
-<span class="blog-stats__label">canone fisso, nessuna sorpresa in corsa</span>
-</div>
-<div class="blog-stats__item">
-<span class="blog-stats__number">4+</span>
-<span class="blog-stats__label">strumenti collegabili: cassa, fatturazione, banca, magazzino</span>
-</div>
-</div>
 </div>
 
 ## Le 3 strade a confronto
@@ -142,3 +139,5 @@ Non c'è una risposta valida per tutti. Un'officina con 3 persone e un solo resp
 La domanda giusta non è "qual è il gestionale migliore", ma **"qual è lo strumento giusto per come lavoro davvero io"**.
 
 Se vuoi confrontare la tua situazione specifica, [parliamo della tua attività](/#contatti): 30 minuti per capire se ha senso approfondire, <u>zero impegno</u>.
+
+<!-- rush:cta:1 -->

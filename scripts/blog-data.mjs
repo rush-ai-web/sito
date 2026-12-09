@@ -89,6 +89,13 @@ export async function readAllPosts() {
       if (!data.title || !data.date) {
         throw new Error(`content/blog/${file}: servono "title" e "date" nel frontmatter`);
       }
+      const placements = [...content.matchAll(/<!-- rush:cta:(\d+) -->/g)];
+      if (!data.intro || !Array.isArray(data.ctas) || data.ctas.length < 2
+        || data.ctas.some((cta, index) => !cta.question || !cta.text
+          || placements.filter((match) => Number(match[1]) === index).length !== 1)
+        || placements.some((match) => !data.ctas[Number(match[1])])) {
+        throw new Error(`content/blog/${file}: servono intro, almeno due CTA con question/text e un marker rush:cta per ciascuna`);
+      }
       const { bodyHtml, headings } = parseMarkdown(content);
       const words = wordCount(content);
       return {
@@ -96,6 +103,8 @@ export async function readAllPosts() {
         sourcePath: `${CONTENT_DIR}/${file}`,
         title: data.title,
         excerpt: data.excerpt || '',
+        intro: data.intro || data.excerpt || '',
+        ctas: data.ctas || [],
         date: data.date,
         dateModified: data.dateModified || data.date,
         sector: data.sector || 'generale',

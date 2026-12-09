@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { Sparkles, Clock, Calendar, ArrowDown } from 'lucide-react';
+import { Sparkles, Clock, Calendar } from 'lucide-react';
+import ArticleCta from './ArticleCta';
 import BlogChrome from './BlogChrome';
 import ReadingProgress from './ReadingProgress';
 import TableOfContents from './TableOfContents';
@@ -57,6 +58,8 @@ export default function BlogPost({ post }) {
               </span>
             </div>
 
+            <p className="blog-article__intro">{post.intro || post.excerpt}</p>
+
             {post.image ? (
               <div className="blog-article__cover">
                 <img src={post.image} alt={post.imageAlt || post.title} loading="eager" />
@@ -83,17 +86,12 @@ export default function BlogPost({ post }) {
             {hasToc ? <TableOfContents headings={post.headings} /> : null}
 
             <div className="blog-article__main">
-              <div className="blog-article__body" ref={bodyRef} dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
-
-              <div className="blog-article__cta">
-                <p className="blog-article__cta-title">Vuoi smettere di rincorrere i dati sparsi tra Excel e gestionali?</p>
-                <p className="blog-article__cta-text">Rush AI collega gli strumenti che usi già e ti dà le risposte in un posto solo.</p>
-                <a className="btn btn--primary btn--hero" href="/#contatti">
-                  Parliamo della tua attività
-                  <span className="btn__badge">
-                    <ArrowDown size={16} strokeWidth={2.2} />
-                  </span>
-                </a>
+              <div className="blog-article__body" ref={bodyRef}>
+                {post.bodyHtml.split(/<!-- rush:cta:(\d+) -->/).map((part, index) => {
+                  if (index % 2 === 0) return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
+                  const cta = post.ctas?.[Number(part)];
+                  return cta ? <ArticleCta key={index} {...cta} /> : null;
+                })}
               </div>
 
               {hasPager ? (
