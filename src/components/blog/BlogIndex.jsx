@@ -43,16 +43,26 @@ export default function BlogIndex({ posts, activeSector }) {
 
         <ul className="blog-index__list">
           {posts.map((post) => {
-            const sector = sectorBySlug(post.sector);
             return (
               <li key={post.slug} className="blog-index__item">
                 <a href={`/blog/${post.slug}`} className="blog-index__link">
-                  <span className="chip chip--surface blog-index__item-sector">{sector.label}</span>
-                  <h2 className="blog-index__item-title">{post.title}</h2>
-                  <p className="blog-index__item-excerpt">{post.excerpt}</p>
-                  <time className="blog-index__item-date" dateTime={post.date}>
-                    {formatDate(post.date)}
-                  </time>
+                  <div className="blog-index__visual">
+                    {post.image ? (
+                      <div className="blog-index__cover">
+                        <img src={post.image} alt={post.imageAlt || post.title} loading="lazy" />
+                      </div>
+                    ) : null}
+                    <time className="blog-index__item-date" dateTime={post.date}>
+                      {formatDate(post.date)}
+                    </time>
+                  </div>
+                  <div className="blog-index__body">
+                    <h2 className="blog-index__item-title">{post.title}</h2>
+                    <p className="blog-index__item-excerpt">{post.excerpt}</p>
+                    <span className="blog-index__item-cta">
+                      Leggi l'articolo <span aria-hidden="true">→</span>
+                    </span>
+                  </div>
                 </a>
               </li>
             );

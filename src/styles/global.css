@@ -1823,6 +1823,42 @@ a.chip {
   .article-cta__mark img { width: 36px; height: 36px; }
 }
 
+/* Su telefoni stretti la colonna accanto al marchio diventa troppo breve:
+   il titolo si spezza in troppe righe e il testo perde ritmo. Stack verticale
+   per mantenere una gerarchia leggibile e dare al bottone una superficie di
+   tap ampia. */
+@media (max-width: 480px) {
+  .article-cta {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-block: 40px;
+    padding: 22px;
+  }
+  .article-cta__mark {
+    width: 52px;
+    height: 52px;
+  }
+  .article-cta__mark img {
+    width: 34px;
+    height: 34px;
+  }
+  .blog-article__body .article-cta h3 {
+    max-width: 24ch;
+    font-size: clamp(20px, 5.6vw, 22px);
+  }
+  .blog-article__body .article-cta p {
+    max-width: 36ch;
+    margin-top: 8px;
+  }
+  .article-cta > .btn {
+    grid-column: auto;
+    justify-self: stretch;
+    justify-content: space-between;
+    width: 100%;
+    height: 48px;
+  }
+}
+
 .blog-article__pager {
   margin-top: 24px;
   display: grid;
@@ -1993,42 +2029,107 @@ a.chip {
 }
 .blog-index__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  gap: 0;
   list-style: none;
   padding: 0;
 }
+.blog-index__item {
+  border-top: 1px solid var(--hairline);
+}
+.blog-index__item:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
 .blog-index__link {
-  display: block;
-  padding: 20px;
-  border-radius: var(--r-card);
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  box-shadow: var(--sh-1);
-  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 64px);
+  padding-block: 32px;
   text-decoration: none;
   color: inherit;
 }
-.blog-index__item-sector {
-  margin-bottom: 10px;
+.blog-index__visual {
+  min-width: 0;
 }
-.blog-index__item-title {
-  font-size: 18px;
-  line-height: 1.3;
-  margin-bottom: 8px;
+.blog-index__cover {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface-top);
 }
-.blog-index__item-excerpt {
-  font-size: 14px;
-  color: var(--text-2);
-  margin-bottom: 10px;
+.blog-index__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--e-lift), opacity 300ms var(--e-out);
 }
 .blog-index__item-date {
-  font-size: 12.5px;
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.blog-index__body {
+  min-width: 0;
+  padding-top: 4px;
+}
+.blog-index__item-title {
+  max-width: 22ch;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.blog-index__item-excerpt {
+  max-width: 52ch;
+  margin: 18px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--text-2);
+}
+.blog-index__item-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  transition: gap 220ms var(--e-out), color 220ms var(--e-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .blog-index__link:hover .blog-index__cover img {
+    transform: scale(1.025);
+  }
+  .blog-index__link:hover .blog-index__item-cta {
+    gap: 12px;
+    color: var(--accent);
+  }
 }
 .blog-index__empty {
   color: var(--text-2);
-  grid-column: 1 / -1;
+  padding-block: 32px;
+}
+@media (max-width: 640px) {
+  .blog-index__link {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-block: 24px;
+  }
+  .blog-index__body {
+    padding-top: 0;
+  }
+  .blog-index__item-title {
+    max-width: 24ch;
+    font-size: clamp(24px, 7vw, 30px);
+  }
+  .blog-index__item-excerpt {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  .blog-index__item-cta {
+    margin-top: 20px;
+  }
 }
 
 @media (max-width: 760px) {

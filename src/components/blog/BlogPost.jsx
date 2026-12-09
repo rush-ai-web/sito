@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Sparkles, Clock, Calendar } from 'lucide-react';
+import { Clock, Calendar } from 'lucide-react';
 import ArticleCta from './ArticleCta';
 import BlogChrome from './BlogChrome';
 import ReadingProgress from './ReadingProgress';
@@ -57,10 +57,6 @@ export default function BlogPost({ post }) {
             <h1 className="blog-article__title">{post.title}</h1>
 
             <div className="blog-article__pills">
-              <span className="chip chip--surface">
-                <Sparkles size={14} strokeWidth={2} />
-                Rush AI
-              </span>
               <a className="chip chip--surface" href={`/blog/categoria/${sector.slug}/`}>
                 {sector.label}
               </a>
