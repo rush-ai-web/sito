@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { releasePrerender } from '../../lib/boot';
 import Nav from '../Nav';
 import Footer from '../Footer';
 import Fab from '../Fab';
@@ -38,6 +40,7 @@ const BLOG_FOOTER_COLUMNS = [
    stessa Nav/Footer del sito principale, con i link riscritti come
    percorsi assoluti perché qui siamo su un documento diverso da index.html. */
 export default function BlogChrome({ children }) {
+  useEffect(releasePrerender, []);
   return (
     <div className="site-shell is-visible">
       <Nav links={BLOG_NAV_LINKS} homeHref="/" contactHref="/#contatti" contactLabel="Parliamone" />

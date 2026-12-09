@@ -1301,12 +1301,8 @@ a.chip {
   width: 100%;
   margin-inline: auto;
 }
-/* Sotto la testata (titolo/pill/copertina, a tutta larghezza), il corpo
-   dell'articolo si divide in due colonne: l'indice non occupa spazio reale
-   (traccia a larghezza zero) ma sporge nel margine a sinistra della colonna
-   di lettura grazie a un margine negativo, restando sticky mentre si
-   scrolla. Sotto una certa soglia (non c'è margine sufficiente per farlo
-   sporgere in modo leggibile) torna a un blocco statico sopra il testo. */
+/* Corpo centrato. Su desktop l'indice vive nel margine sinistro e
+   condivide il centro verticale con il rail social; su tablet torna inline. */
 .blog-article__body-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1320,8 +1316,8 @@ a.chip {
   position: fixed;
   top: 50%;
   transform: translateY(-50%);
-  left: max(24px, calc(50% - 690px));
-  width: 190px;
+  left: clamp(24px, calc((100vw - 1440px) / 6), 96px);
+  width: clamp(190px, 13vw, 220px);
   max-height: calc(100dvh - 220px);
   overflow-y: auto;
   z-index: 40;
@@ -1376,6 +1372,27 @@ a.chip {
   font-weight: 600;
   border-left-color: var(--accent);
 }
+
+.blog-article__toc-entry { position: relative; }
+.blog-article__toc-entry:has(details) > a { padding-right: 30px; }
+.blog-article__toc-entry summary {
+  position: absolute;
+  right: 0;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  list-style: none;
+}
+.blog-article__toc-entry summary::-webkit-details-marker { display: none; }
+.blog-article__toc-entry summary:hover { background: var(--accent-soft); }
+.blog-article__toc-entry details[open] summary svg { transform: rotate(180deg); }
+.blog-article__toc-aside details ul { margin: 12px 0 4px 12px; gap: 10px; }
+.blog-article__toc-aside details a { font-size: 12.5px; }
+.blog-article__toc-entry summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Rail fisso con le icone di condivisione, nel margine a destra del
    .wrap centrato: resta visibile mentre si scrolla, ma solo quando c'è
@@ -1459,6 +1476,7 @@ a.chip {
   margin: 2em 0 0.6em;
   letter-spacing: -0.005em;
 }
+.blog-article__body :is(h2, h3) { scroll-margin-top: 110px; }
 .blog-article__body h3 {
   font-size: 19px;
   margin: 1.6em 0 0.5em;
@@ -1603,35 +1621,44 @@ a.chip {
   }
 }
 
-/* Schemi editoriali: concetti del paragrafo, senza KPI promozionali. */
+/* Visuali editoriali costruite sul concetto, non su una griglia di KPI. */
 .article-concept {
-  margin: 48px 0;
-  padding: 32px;
+  margin: 56px 0;
+  padding: 32px 0 24px;
   border-block: 1px solid var(--hairline-strong);
-  background: var(--accent-soft);
-  border-radius: var(--r-card);
 }
 .article-concept figcaption {
-  font-size: clamp(20px, 2.4vw, 26px);
+  font-size: clamp(24px, 3vw, 32px);
   font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
   text-wrap: balance;
 }
-.article-concept__flow {
+.concept-choice { margin-top: 32px; }
+.concept-choice__row {
   display: grid;
-  grid-template-columns: 1fr auto 1fr auto 1fr;
+  grid-template-columns: 1.1fr 1fr;
   align-items: center;
-  gap: 16px;
-  margin-top: 28px;
+  gap: 48px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--hairline);
 }
-.article-concept__flow div { display: grid; gap: 6px; }
-.article-concept__flow div > span { font-size: 30px; }
-.article-concept__flow strong { font-size: 16px; line-height: 1.4; }
-.article-concept__flow small { font-size: 14px; line-height: 1.5; color: var(--text-2); }
-.article-concept__arrow { color: var(--text-3); font-size: 24px; }
+.blog-article__body .concept-choice__row p { margin: 0; font-size: 19px; line-height: 1.5; letter-spacing: -0.015em; }
+.concept-choice__row > div { position: relative; padding-left: 32px; }
+.concept-choice__line { position: absolute; left: -28px; top: 15px; width: 40px; height: 1px; background: var(--accent); }
+.concept-choice__line::after { content: ''; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); transform: rotate(45deg); }
+.concept-choice strong { display: block; font-size: 24px; letter-spacing: -0.025em; }
+.concept-choice small { display: block; margin-top: 4px; font-size: 14px; color: var(--text-2); }
+.blog-article__body .article-concept__note { margin: 24px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-2); max-width: 62ch; }
+.article-concept--demo { padding: 32px; background: var(--surface); border-radius: var(--r-card); border: 1px solid var(--hairline-strong); box-shadow: var(--sh-1); }
+.blog-article__body .article-concept--demo blockquote { margin: 28px 0 32px; padding: 0 0 0 24px; border-left: 3px solid var(--accent); font-size: clamp(23px, 3vw, 30px); line-height: 1.4; letter-spacing: -0.025em; color: var(--text); max-width: 32ch; }
+.concept-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 24px; border-top: 1px solid var(--hairline-strong); }
+.concept-demo dt { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.concept-demo dd { margin: 8px 0 0; font-size: 16px; line-height: 1.6; }
 
 .article-cta {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -1639,12 +1666,22 @@ a.chip {
   margin: 56px 0;
   padding: 32px;
   border-radius: var(--r-lg);
-  border: 1px solid var(--hairline-strong);
-  background: var(--card-vig-tl);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--hairline-strong));
+  background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--accent) 32%, var(--surface)), color-mix(in srgb, var(--accent) 18%, var(--surface)));
   box-shadow: var(--sh-1);
 }
+.article-cta::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  border: 1px solid var(--accent);
+  box-shadow: inset 0 0 18px -8px var(--accent), 0 0 20px -8px var(--accent);
+  animation: article-cta-edge 5s var(--e-lift) infinite;
+}
 .article-cta__mark {
-  position: relative;
   display: grid;
   place-items: center;
   width: 72px;
@@ -1652,16 +1689,10 @@ a.chip {
   border-radius: var(--r-pill);
   background: var(--btn-fill);
 }
-.article-cta__mark::before {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  border: 1px solid var(--text);
-  border-radius: inherit;
-  animation: article-cta-breathe 5s ease-in-out infinite;
-}
-.article-cta__mark img { width: 44px; height: 44px; object-fit: contain; filter: brightness(0) invert(1); }
-:root[data-theme='dark'] .article-cta__mark img { filter: brightness(0); }
+.article-cta__mark img { width: 44px; height: 44px; object-fit: contain; }
+.article-cta__mark .article-cta__logo-dark { display: none; }
+:root[data-theme='dark'] .article-cta__mark .article-cta__logo-light { display: none; }
+:root[data-theme='dark'] .article-cta__mark .article-cta__logo-dark { display: block; }
 .blog-article__body .article-cta h3 {
   margin: 0;
   font-size: 21px;
@@ -1670,23 +1701,24 @@ a.chip {
   text-wrap: balance;
 }
 .blog-article__body .article-cta p { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
-.blog-article__body .article-cta .btn { color: var(--btn-ink); text-decoration: none; white-space: nowrap; padding-right: 8px; }
-.article-cta .btn__badge { width: 30px; height: 30px; }
-@keyframes article-cta-breathe {
-  0%, 100% { transform: scale(0.94); opacity: 0.1; }
-  50% { transform: scale(1.09); opacity: 0.3; }
+.blog-article__body .article-cta .btn { color: var(--btn-ink); text-decoration: none; }
+@keyframes article-cta-edge {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.65; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .article-cta__mark::before { animation: none; opacity: 0.15; }
+  .article-cta::before { animation: none; opacity: 0.2; }
 }
 @media (max-width: 700px) {
   .article-cta { grid-template-columns: auto minmax(0, 1fr); gap: 20px; padding: 24px; }
   .article-cta > .btn { grid-column: 1 / -1; justify-self: start; }
   .article-cta__mark { width: 56px; height: 56px; }
   .article-cta__mark img { width: 36px; height: 36px; }
-  .article-concept { padding: 24px; }
-  .article-concept__flow { grid-template-columns: 1fr; gap: 14px; }
-  .article-concept__arrow { transform: rotate(90deg); justify-self: start; }
+  .concept-choice__row { grid-template-columns: 1fr; gap: 16px; }
+  .concept-choice__row > div { margin-left: 28px; }
+  .concept-choice__row p br { display: none; }
+  .article-concept--demo { padding: 24px; }
+  .concept-demo { grid-template-columns: 1fr; gap: 24px; }
 }
 
 .blog-article__pager {

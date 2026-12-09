@@ -1,0 +1,47 @@
+// Inspect complete top-level blocks, so nested paragraphs inside a split
+// cannot accidentally count as editorial separation between two visuals.
+export function articleBlocks(html) {
+  const blocks = [];
+  const voidTags = new Set(['img', 'br', 'hr', 'input', 'source', 'wbr', 'area', 'base', 'col', 'embed', 'link', 'meta', 'param', 'track']);
+  let depth = 0;
+  let start = 0;
+  for (const match of html.matchAll(/<!--[\s\S]*?-->|<\/?([a-z][\w-]*)\b[^>]*>/gi)) {
+    if (!match[1]) continue;
+    const tag = match[1].toLowerCase();
+    const close = match[0].startsWith('</');
+    if (!close && depth === 0) start = match.index;
+    if (!voidTags.has(tag) && !match[0].endsWith('/>')) depth += close ? -1 : 1;
+    if (depth === 0) {
+      const source = html.slice(start, match.index + match[0].length);
+      const opening = source.match(/^<[^>]+>/)?.[0] || '';
+      const kind = /class="[^"]*\bblog-split\b/.test(opening) ? 'split'
+        : /class="[^"]*\bblog-widemedia\b/.test(opening) ? 'wide'
+        : /class="[^"]*\barticle-concept\b/.test(opening) ? 'concept' : tag;
+      blocks.push({ kind, source });
+    }
+  }
+  return blocks;
+}
+
+export function validateArticleLayout(html, headings, label = 'articolo') {
+  const fail = (message) => { throw new Error(`${label}: ${message} (vedi content/BLOG-STYLE.md)`); };
+  headings.forEach((heading, index) => {
+    if (!heading.text.startsWith(`${index + 1}. `)) fail('numerare gli H2 in ordine, a partire da 1');
+  });
+  let splitIndex = 0;
+  let previousVisual = null;
+  let paragraphs = 0;
+  for (const block of articleBlocks(html)) {
+    if (block.kind === 'p' && block.source.replace(/<[^>]*>/g, '').trim().length >= 40) paragraphs += 1;
+    if (!['split', 'wide', 'concept'].includes(block.kind)) continue;
+    if (block.kind === 'split') {
+      const reverse = /class="[^"]*\bblog-split--reverse\b/.test(block.source.match(/^<[^>]+>/)[0]);
+      if (reverse !== (splitIndex % 2 === 1)) fail('alternare testo/foto e foto/testo, iniziando con testo a sinistra');
+      if (block.source.indexOf('blog-split__text') > block.source.indexOf('blog-split__media')) fail('nel markup split, scrivere sempre testo prima di media; il reverse è gestito dal CSS');
+      splitIndex += 1;
+    }
+    if (previousVisual && paragraphs < 2) fail(`separare ${previousVisual} e ${block.kind} con almeno due paragrafi editoriali pertinenti`);
+    previousVisual = block.kind;
+    paragraphs = 0;
+  }
+}

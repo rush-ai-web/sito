@@ -1,19 +1,83 @@
-# Articoli Rush
+# Regole editoriali e visive degli articoli Rush
 
-Ogni articolo richiede `intro` nel frontmatter: una breve introduzione specifica,
-con il font del corpo e al massimo due righe su desktop. Controllare il risultato
-nel browser; non troncare il testo per farlo entrare.
+Queste regole valgono per **tutti** gli articoli, esistenti e futuri. Prima di
+creare, aggiornare o generare un articolo, leggere questo file. Una nuova
+indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
-Definire almeno due elementi in `ctas`, ciascuno con `question` e `text` pertinenti
-al contenuto. Inserire `<!-- rush:cta:0 -->`, `<!-- rush:cta:1 -->`, ecc. tra blocchi
-completi del Markdown, nei punti coerenti con la domanda. Il componente condiviso
-gestisce marchio monocromatico, pulsante contatti, temi e movimento ridotto.
+## Introduzione, elenchi e titoli
 
-Le infografiche spiegano un concetto del paragrafo immediatamente precedente:
-usare `figure.article-concept`, un `figcaption` breve e un flusso semplice con
-icone o emoji. Evitare statistiche senza fonte e numeri commerciali decorativi.
-Separare sempre gli schemi dalle immagini con testo editoriale pertinente.
+- Inserire `intro` nel frontmatter: testo specifico dell'articolo, tra titolo e
+  copertina, con font, peso, stile e dimensione del corpo (17px / 1.7).
+  Massimo due righe su desktop, senza troncamento; verificare nel browser.
+- Se si annunciano un numero preciso di alternative, passi o criteri, mostrarli
+  in un elenco numerato. Non comprimerli in una frase separata da virgole.
+- Numerare gli H2 in ordine (`1.`, `2.`, ecc.). Quando l'articolo confronta tre
+  alternative, i primi tre H2 devono corrispondere alle tre voci dell'elenco.
+  Confronto finale e conclusioni proseguono la numerazione.
+- Usare H3 per i veri approfondimenti di un H2, senza saltare livelli. Il parser
+  li raccoglie come figli; l'indice li mostra in un gruppo apribile, utilizzabile
+  anche da tastiera, che si apre quando una sottosezione diventa attiva.
+- Indice a sinistra e condivisione a destra condividono il centro verticale
+  della finestra su desktop. Con più spazio, l'indice si sposta verso il bordo
+  sinistro; su tablet/mobile torna nel flusso della pagina.
 
-Dopo le modifiche: `npm test` e `npm run build`, includendo `docs/` nel commit.
-Verificare entrambi i temi e mobile; su desktop indice e condivisione hanno
-il centro alla stessa altezza della finestra.
+## CTA contestuali
+
+- Almeno due CTA in ogni articolo, ciascuna con una domanda pertinente e un
+  breve paragrafo relativo al punto in cui viene inserita.
+- Nel frontmatter definire `ctas`, con `question` e `text`. Nel Markdown inserire
+  `<!-- rush:cta:0 -->`, `<!-- rush:cta:1 -->`, ecc. una volta ciascuno, fuori
+  da blocchi HTML aperti. Il componente condiviso è `ArticleCta.jsx`.
+- Usare uno sfondo con l'accento Rush e un'illuminazione leggera del bordo in
+  loop. Animare soltanto l'opacità della luce, sospendendola fuori vista e a
+  pagina nascosta; rispettare `prefers-reduced-motion`.
+- Il cerchio del marchio è nero in light e bianco in dark. Usare le immagini
+  originali `rush-mark-on-dark.png` e `rush-mark.png`: **la riga blu deve restare
+  blu**. Non applicare filtri di inversione, desaturazione o monocromia al logo.
+- Il pulsante porta a `/#contatti` e usa le stesse classi, badge, freccia,
+  proporzioni e comportamento hover dei pulsanti della home (`btn--hero`).
+  Non ricostruire una variante visivamente simile con un hover diverso.
+
+## Sequenza di foto e testo
+
+- Il primo blocco affiancato ha testo a sinistra e foto a destra. Il successivo
+  ha foto a sinistra e testo a destra. Continuare alternando: mai iniziare con
+  foto a sinistra né ripetere la stessa disposizione nei blocchi successivi.
+- Nel markup scrivere sempre `.blog-split__text` prima di `.blog-split__media`.
+  Per la foto a sinistra aggiungere `.blog-split--reverse`; non invertire anche
+  il markup, altrimenti si annulla il risultato.
+- Una foto a tutta larghezza (`.blog-widemedia`) non deve mai precedere o seguire
+  da vicino un blocco affiancato. Spostarla nel punto in cui aiuta il racconto.
+- Fra due blocchi visivi (affiancato, foto larga, infografica) servono almeno due
+  paragrafi autonomi e pertinenti. Titoli, CTA, righe vuote o una frase aggiunta
+  come riempitivo non bastano. Il testo interno a un blocco non conta come pausa.
+- Su mobile controllare la lettura in colonna, le dimensioni e l'assenza di overflow.
+
+## Infografiche
+
+- Devono spiegare un concetto concreto dell'articolo, nel punto esatto in cui
+  viene discusso. Mai statistiche inventate, numeri decorativi o KPI commerciali
+  scollegati dal paragrafo. Gli eventuali dati quantitativi richiedono una fonte.
+- Non affiancarle o accostarle a blocchi foto/testo o a foto larghe: vale la pausa
+  editoriale descritta sopra. Non incorporarle dentro una foto.
+- Progettare la forma a partire dal contenuto: una biforcazione per una scelta,
+  un confronto per un compromesso, una scheda di prova per un criterio operativo.
+  Evitare il modello automatico «tre card uguali + emoji + frecce», icone generiche
+  e slogan che ripetono il titolo senza aggiungere comprensione.
+- Usare poco testo, una gerarchia forte e dettagli specifici dell'attività; emoji
+  e icone sono facoltative e devono chiarire il significato. Niente decorazioni
+  inserite soltanto per riempire. Mantenere tipografia e accento Rush.
+- Usare un `figure.article-concept` con `figcaption` descrittivo, markup semantico
+  e una disposizione verificata nei due temi e su mobile.
+
+## Controlli e pubblicazione
+
+- `scripts/article-rules.mjs`, eseguito dalla build, controlla numerazione degli H2,
+  alternanza dei blocchi, ordine del markup e distanza tra visuali. Il parser
+  richiede anche introduzione e almeno due CTA con marker validi.
+- Questi controlli strutturali non sostituiscono il giudizio editoriale: verificare
+  pertinenza, qualità degli schemi e corrispondenza tra promesse ed elenchi.
+- Eseguire `npm test` e `npm run build`, controllare il browser in light/dark,
+  desktop/mobile, hover, indice espandibile e movimento ridotto. Includere `docs/`.
+- Per istruzione dell'utente, pubblicare le modifiche completate e verificate su
+  `main` di `rush-ai-web/sito` e verificare sia il deploy Pages sia le pagine online.

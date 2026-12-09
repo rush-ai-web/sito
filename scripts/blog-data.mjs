@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
+import { validateArticleLayout } from './article-rules.mjs';
 
 const CONTENT_DIR = 'content/blog';
 
@@ -34,7 +35,7 @@ function slugify(text) {
    con stato (slug già usati, indice) condiviso tra post diversi darebbe
    id duplicati o persi per via della concorrenza. Aggiunge l'id agli H2
    (serve all'indice cliccabile) e raccoglie {id, text} per ciascuno. */
-function parseMarkdown(content) {
+export function parseMarkdown(content) {
   const headings = [];
   const seen = new Map();
   const marked = new Marked({
@@ -42,11 +43,13 @@ function parseMarkdown(content) {
       heading(token) {
         const html = this.parser.parseInline(token.tokens);
         const text = decodeEntities(html.replace(/<[^>]+>/g, ''));
-        let id = slugify(text) || 'sezione';
+        // Keep existing deep links when editorial numbering is added.
+        let id = slugify(text.replace(/^\d+\.\s+/, '')) || 'sezione';
         const count = seen.get(id) || 0;
         seen.set(id, count + 1);
         if (count > 0) id = `${id}-${count + 1}`;
-        if (token.depth === 2) headings.push({ id, text });
+        if (token.depth === 2) headings.push({ id, text, children: [] });
+        if (token.depth === 3 && headings.length) headings.at(-1).children.push({ id, text });
         return `<h${token.depth} id="${id}">${html}</h${token.depth}>\n`;
       },
     },
@@ -97,6 +100,7 @@ export async function readAllPosts() {
         throw new Error(`content/blog/${file}: servono intro, almeno due CTA con question/text e un marker rush:cta per ciascuna`);
       }
       const { bodyHtml, headings } = parseMarkdown(content);
+      validateArticleLayout(bodyHtml, headings, file);
       const words = wordCount(content);
       return {
         slug,
