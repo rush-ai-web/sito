@@ -6,6 +6,12 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Introduzione, elenchi e titoli
 
+- Scrivere le quantità numeriche in cifre, anche nei titoli e nelle didascalie
+  (per esempio `3 opzioni`); lasciare invariati gli articoli grammaticali come
+  `un`, `una` e le espressioni non numeriche come `uno strumento`.
+- Usare paragrafi brevi, con interruzioni dove cambia il concetto. Evidenziare
+  in grassetto soltanto le idee importanti e usare sottolineature con misura;
+  inserire elenchi puntati o numerati quando aiutano davvero la lettura.
 - Nel tema chiaro, tutto il testo editoriale su fondo bianco o chiaro deve
   essere `#1c1c1c` o più scuro: titoli, corpo, introduzione, indice, metadati,
   didascalie e testi secondari. I link testuali seguono la regola dedicata.
@@ -69,8 +75,9 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Link e tabelle
 
-- Solo i link nel testo dell'articolo usano il colore d'accento Rush, il
-  grassetto e la sottolineatura. Escludere pulsanti e altri controlli.
+- I link nel testo dell'articolo usano un azzurro più chiaro, peso normale e
+  sottolineatura. Adattare l'azzurro al tema chiaro o scuro per la leggibilità.
+  Escludere pulsanti e altri controlli.
   Indice e breadcrumb conservano lo stile precedente: colore del testo del
   tema, peso normale salvo la voce attiva, nessuna sottolineatura aggiunta.
   Crediti, chip e card cliccabili conservano il proprio stile.

@@ -1540,11 +1540,12 @@ a.chip {
   margin-bottom: 0.4em;
 }
 .blog-article__body a:not(.btn) {
-  color: var(--accent);
+  color: #6386df;
   text-decoration: underline;
   text-underline-offset: 2px;
-  font-weight: 700;
+  font-weight: 400;
 }
+:root[data-theme='dark'] .blog-article__body a:not(.btn) { color: #a4bdff; }
 .blog-article__body blockquote {
   border-left: 3px solid var(--accent);
   padding-left: 1em;

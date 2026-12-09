@@ -44,7 +44,7 @@ Il fornitore dovrà sapere quali informazioni mancano e chi può fornirle. Conse
 
 ## 2. Cosa verificare prima di scegliere
 
-Prepara tre verifiche prima della dimostrazione:
+Prepara 3 verifiche prima della dimostrazione:
 
 1. **Copertura delle attività:** chiedi di completare un caso che gestisci ogni settimana.
 2. **Lavoro di avvio:** fatti indicare configurazione, importazioni e formazione.
@@ -110,7 +110,7 @@ Puoi confrontare queste attività con quelle richieste per migrare a un gestiona
 
 </div>
 <div class="blog-split__media">
-<img src="/blog/illustrations/gestionale-balance-scale.svg" alt="Illustrazione di una bilancia usata per confrontare due soluzioni gestionali" loading="lazy" width="800" height="800">
+<img src="/blog/illustrations/gestionale-balance-scale.svg" alt="Illustrazione di una bilancia usata per confrontare 2 soluzioni gestionali" loading="lazy" width="800" height="800">
 </div>
 </div>
 
@@ -118,7 +118,7 @@ Puoi confrontare queste attività con quelle richieste per migrare a un gestiona
 
 Richiedi un riepilogo scritto della prova, con i passaggi completati, quelli manuali e le funzioni ancora da configurare. Allegalo all'offerta, così potrai richiamarlo durante le verifiche di consegna.
 
-Raccogli anche tre elementi:
+Raccogli anche 3 elementi:
 
 1. **Le attività incluse nel prezzo**, comprese importazioni e formazione.
 2. **I controlli prima dell'avvio**, con chi dovrà confermare i dati trasferiti.

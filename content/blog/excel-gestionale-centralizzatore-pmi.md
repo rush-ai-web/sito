@@ -1,9 +1,9 @@
 ---
-title: "Alternative a Excel per la tua PMI: tre opzioni a confronto"
+title: "Alternative a Excel per la tua PMI: 3 opzioni a confronto"
 date: "2026-12-05"
 dateModified: "2026-12-09"
 excerpt: "Excel, ERP o Rush: confronta come gestiscono le attività quotidiane, cosa richiedono per partire e quando sceglierli."
-intro: "Excel funziona ancora per la tua attività? Vediamo tre modi per gestire dati e operazioni quando i fogli iniziano a stare stretti."
+intro: "Excel funziona ancora per la tua attività? Vediamo 3 modi per gestire dati e operazioni quando i fogli iniziano a stare stretti."
 ctas:
   - question: "Chi aggiorna le giacenze nella tua attività?"
     text: "Raccontaci come registri vendite, resi e carichi. Possiamo verificare quali passaggi richiedono ancora un aggiornamento a mano."
@@ -20,21 +20,25 @@ imageCreditUrl: "https://commons.wikimedia.org/wiki/User:Shixart1985"
 
 Se Excel comincia a richiedere troppi aggiornamenti manuali, puoi organizzare meglio i fogli, passare a un gestionale ERP oppure collegare i programmi che già usi con un centro operativo come Rush.
 
-La scelta dipende soprattutto da cosa ti crea difficoltà: condividere un file, aggiornare le informazioni o farle arrivare da un programma all'altro. Qui confrontiamo tre strade:
+La scelta dipende soprattutto da cosa ti crea difficoltà: condividere un file, aggiornare le informazioni o farle arrivare da un programma all'altro. Qui confrontiamo 3 strade:
 
 1. **Restare su Excel**, assegnando a qualcuno l'aggiornamento dei file.
 2. **Passare a un ERP**, configurando ordini, magazzino e contabilità nel nuovo programma.
 3. **Collegare gli strumenti attuali**, verificando quali dati possono scambiarsi.
 
-Per capire cosa cambia, pensa a quando controlli la merce in magazzino prima di fare un ordine. Potresti dover aprire il foglio delle giacenze, verificare le vendite in cassa e chiedere a un collega se è arrivata una consegna. A volte bastano pochi minuti. Altre volte serve ricostruire cosa è successo dall'ultimo aggiornamento.
+Per capire cosa cambia, pensa a quando controlli la merce in magazzino prima di fare un ordine. Potresti dover aprire il foglio delle giacenze, verificare le vendite in cassa e chiedere a un collega se è arrivata una consegna.
+
+A volte bastano pochi minuti. Altre volte serve ricostruire cosa è successo dall'ultimo aggiornamento.
 
 ## 1. Restare su Excel: chi registra i movimenti?
 
-Un foglio Excel può bastare quando i movimenti sono pochi e una persona riesce ad aggiornarlo con regolarità. È uno strumento familiare, flessibile e permette di partire senza introdurre un nuovo programma.
+**Excel può bastare quando i movimenti sono pochi** e una persona riesce ad aggiornare il foglio con regolarità. È uno strumento familiare, flessibile e permette di partire senza introdurre un nuovo programma.
 
 Perché sia utile a tutti, però, bisogna decidere dove si trova il file aggiornato, chi può modificarlo e quando registrare carichi, vendite e resi. Anche i codici dei prodotti devono essere coerenti tra il foglio e gli altri programmi usati in azienda.
 
-Se la difficoltà principale è lavorare insieme sullo stesso file, puoi valutare anche un altro foglio di calcolo, come Google Fogli. Oppure puoi continuare con Excel e [condividere la cartella di lavoro tramite OneDrive](https://support.microsoft.com/it-it/excel/co-author-a-workbook), se la tua versione lo consente. La condivisione aiuta il gruppo a lavorare sullo stesso documento; resta comunque da stabilire chi inserisce i movimenti che arrivano da cassa o magazzino.
+Se la difficoltà principale è lavorare insieme sullo stesso file, puoi valutare anche un altro foglio di calcolo, come Google Fogli. Oppure puoi continuare con Excel e [condividere la cartella di lavoro tramite OneDrive](https://support.microsoft.com/it-it/excel/co-author-a-workbook), se la tua versione lo consente.
+
+La condivisione aiuta il gruppo a lavorare sullo stesso documento. Resta comunque da stabilire <u>chi inserisce i movimenti</u> che arrivano da cassa o magazzino.
 
 Prendiamo un esempio di magazzino. Al mattino hai 12 confezioni di caffè. Ne vendi 3, quindi a scaffale ne rimangono 9. Se la vendita è registrata soltanto in cassa, il foglio continua a mostrarne 12.
 
@@ -48,7 +52,7 @@ Prima del riordino qualcuno dovrà riportare la vendita nel foglio. Finché ques
 <div class="stock-graphic__movement"><span>Uscita registrata in cassa</span><strong>3</strong><span>confezioni vendute</span></div>
 </div>
 <dl class="stock-graphic__counts"><div><dt>Foglio non aggiornato</dt><dd>12 <span>confezioni</span></dd></div><div><dt>Rimaste a scaffale</dt><dd>9 <span>confezioni</span></dd></div></dl>
-<p class="article-concept__note">Le tre sagome tratteggiate indicano le confezioni vendute. Registra lo scarico nel foglio per aggiornare la giacenza da 12 a 9.</p>
+<p class="article-concept__note">Le 3 sagome tratteggiate indicano le confezioni vendute. Registra lo scarico nel foglio per aggiornare la giacenza da 12 a 9.</p>
 </figure>
 
 Puoi continuare a usare il foglio e stabilire che il responsabile riporti i movimenti a fine turno. Per capire se la procedura regge, confronta le quantità del file con la merce presente e verifica quanto lavoro serve per correggere le differenze.
@@ -80,7 +84,13 @@ Se acquisti a cartoni e vendi a pezzi, verifica come il programma gestisce la co
 
 Il passaggio richiede anche un lavoro di preparazione. Dovrai verificare le anagrafiche dei prodotti, scegliere quali dati importare e formare le persone che useranno il gestionale. Chiedi al fornitore quali controlli sono compresi nella migrazione e chi corregge eventuali errori.
 
-Nel preventivo cerca le voci relative a licenze, configurazione, trasferimento dei dati e formazione. Chiedi anche come verrà gestito il periodo di passaggio: per quanto tempo userai i vecchi file e chi controllerà che le quantità iniziali siano corrette nel nuovo gestionale.
+Nel preventivo controlla cosa è compreso, in particolare:
+
+- licenze e configurazione del gestionale;
+- trasferimento e verifica dei dati;
+- formazione delle persone che useranno il programma.
+
+Chiedi anche come verrà gestito il periodo di passaggio: per quanto tempo userai i vecchi file e chi controllerà le quantità iniziali nel nuovo gestionale.
 
 Un ERP può avere senso quando il cambiamento coinvolge più attività. Se invece i programmi attuali coprono già buona parte del lavoro, prima di sostituirli conviene capire se il problema riguarda soprattutto i passaggi tra uno strumento e l'altro.
 
@@ -90,7 +100,7 @@ Per preparare la dimostrazione puoi usare la [guida alla valutazione di un softw
 
 Se la cassa, il programma di fatturazione e gli altri strumenti coprono già le tue attività, puoi valutare come collegarli. Questa strada ti permette di conservare i programmi che funzionano e intervenire sui passaggi in cui oggi devi cercare o ricopiare informazioni.
 
-Rush è un centro operativo che riunisce i dati degli strumenti in uso e li organizza attorno al lavoro dei diversi reparti. Durante l'analisi, il team verifica quali collegamenti sono disponibili e definisce con te quali dati portare in Rush.
+**Rush riunisce i dati degli strumenti che usi** e li organizza attorno al lavoro dei diversi reparti. Durante l'analisi, il team verifica quali collegamenti sono disponibili e definisce con te quali dati portare in Rush.
 
 Riprendiamo l'esempio del caffè. Se i programmi consentono lo scambio dei dati necessari, un collegamento concordato può trasferire le vendite dalla cassa al centro operativo. Chi prepara il riordino può così consultare le informazioni senza doverle prima ricopiare da uno strumento all'altro.
 
@@ -98,7 +108,9 @@ Per realizzare questo passaggio servono almeno il codice del prodotto e la quant
 
 Una quantità calcolata sui movimenti può comunque differire dalla conta fisica, per esempio dopo una rottura o un prelievo non registrato. Occorre prevedere anche la rettifica e conservarne il motivo.
 
-Rush può anche automatizzare alcuni passaggi concordati e mettere le informazioni a disposizione dei reparti coinvolti. Include un'AI di base nei flussi di lavoro. Le automazioni complesse, le integrazioni personalizzate e l'AI avanzata vengono invece valutate nella proposta. La [pagina sui prezzi di Rush](/#prezzi) spiega cosa comprende il canone.
+Rush può anche automatizzare alcuni passaggi concordati e mettere le informazioni a disposizione dei reparti coinvolti. Include un'AI di base nei flussi di lavoro.
+
+Le automazioni complesse, le integrazioni personalizzate e l'AI avanzata vengono valutate nella proposta. La [pagina sui prezzi di Rush](/#prezzi) spiega cosa comprende il canone.
 
 <div class="blog-split blog-split--reverse">
 <div class="blog-split__text">
@@ -113,7 +125,7 @@ Se invece vuoi trasferire tutte le attività in un nuovo gestionale, valuta prim
 </div>
 </div>
 
-## 4. Le tre opzioni a confronto
+## 4. Le 3 opzioni a confronto
 
 | | Excel | ERP | Collegamenti su misura |
 |---|---|---|---|
@@ -122,7 +134,9 @@ Se invece vuoi trasferire tutte le attività in un nuovo gestionale, valuta prim
 | **Eccezioni da provare** | Resi, rettifiche, versioni del file | Unità di misura, depositi, procedure particolari | Duplicati, movimenti mancanti, interruzioni del collegamento |
 | **Verifica da chiedere** | Le quantità tornano dopo un turno? | Il fornitore completa il tuo riordino? | La vendita arriva al magazzino con codice e quantità corretti? |
 
-Il lavoro per partire cambia da una soluzione all'altra. Se tieni Excel, puoi cominciare chiarendo chi aggiorna il file e quando. Un ERP richiede di preparare il passaggio al nuovo gestionale. Con Rush si parte dagli strumenti esistenti e si verifica quali informazioni possono arrivare al centro operativo.
+Il lavoro per partire cambia da una soluzione all'altra. Se tieni Excel, puoi cominciare chiarendo chi aggiorna il file e quando. Un ERP richiede di preparare il passaggio al nuovo gestionale.
+
+Con Rush si parte dagli strumenti esistenti e si verifica quali informazioni possono arrivare al centro operativo.
 
 Per confrontare le offerte, annota cosa comprende ciascuna soluzione e quali attività restano manuali. Una rettifica da inserire a mano o un'importazione da preparare possono andare bene, purché tu sappia chi se ne occuperà.
 
@@ -138,7 +152,7 @@ Puoi mantenere Excel se il file resta affidabile e il tempo necessario ad aggior
 
 Rush può essere utile se i programmi che usi ti soddisfano, ma passi troppo tempo a spostare informazioni da uno all'altro. Parti dalle attività che vuoi semplificare: il team verificherà con te quali collegamenti sono fattibili e quali automazioni inserire nel progetto.
 
-Prima di richiedere un'offerta, prepara queste tre informazioni:
+Prima di richiedere un'offerta, prepara queste 3 informazioni:
 
 1. **Un'attività da completare**, come verificare una disponibilità o preparare un ordine al fornitore.
 2. **I programmi coinvolti**, con i formati di esportazione e gli accessi disponibili.
