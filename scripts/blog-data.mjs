@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
-import { validateArticleLayout } from './article-rules.mjs';
+import { validateArticleCopy, validateArticleLayout } from './article-rules.mjs';
 
 const CONTENT_DIR = 'content/blog';
 
@@ -88,6 +88,7 @@ export async function readAllPosts() {
     files.map(async (file) => {
       const slug = file.replace(/\.md$/, '');
       const raw = await readFile(`${CONTENT_DIR}/${file}`, 'utf8');
+      validateArticleCopy(raw, file);
       const { data, content } = matter(raw);
       if (!data.title || !data.date) {
         throw new Error(`content/blog/${file}: servono "title" e "date" nel frontmatter`);

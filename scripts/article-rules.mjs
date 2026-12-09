@@ -1,3 +1,9 @@
+export function validateArticleCopy(source, label = 'articolo') {
+  if (/[\u2013\u2014]/u.test(source)) {
+    throw new Error(`${label}: vietato il trattino lungo (U+2013/U+2014); usare punto, virgola o due punti`);
+  }
+}
+
 // Inspect complete top-level blocks, so nested paragraphs inside a split
 // cannot accidentally count as editorial separation between two visuals.
 export function articleBlocks(html) {

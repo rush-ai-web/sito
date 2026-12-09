@@ -8,13 +8,14 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 - Nel tema chiaro, tutto il testo editoriale su fondo bianco o chiaro deve
   essere `#1c1c1c` o più scuro: titoli, corpo, introduzione, indice, metadati,
-  didascalie, link e testi secondari. Non schiarire questi elementi con grigi
-  o opacità. Distinguere le gerarchie con dimensione, peso e spaziatura.
+  didascalie e testi secondari. I link testuali seguono la regola dedicata.
+  Non schiarire questi elementi con grigi o opacità. Distinguere le gerarchie con dimensione, peso e spaziatura.
   Conservare il contrasto inverso dei pulsanti e delle superfici colorate;
   questa regola non scurisce i testi del tema scuro.
 - Nel tema scuro, i testi editoriali bianchi devono essere bianco puro
-  `#ffffff`, inclusi titoli, introduzione, indice, didascalie, link e testi
-  secondari. Non usare bianco sporco, grigi o opacità per schiarirli meno.
+  `#ffffff`, inclusi titoli, introduzione, indice, didascalie e testi
+  secondari. I link testuali seguono la regola dedicata. Non usare bianco sporco,
+  grigi o opacità per schiarirli meno.
   I testi scuri sui pulsanti o sulle superfici chiare mantengono il proprio
   contrasto inverso.
 - Lo sfondo di tutti gli articoli include la stessa grana statica della home:
@@ -35,6 +36,43 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - Indice a sinistra e condivisione a destra condividono il centro verticale
   della finestra su desktop. Con più spazio, l'indice si sposta verso il bordo
   sinistro; su tablet/mobile torna nel flusso della pagina.
+- Indice fisso e icone di condivisione scompaiono insieme quando si raggiunge
+  la fine dell'articolo, prima di "Altri articoli". Restano nascosti anche nel
+  footer e ricompaiono tornando al testo. Verificare anche salti diretti a fondo
+  pagina, ridimensionamento e tastiera. L'indice inline mobile non deve cambiare
+  altezza quando si nascondono i rail desktop.
+
+## Scrittura e revisione SEO
+
+- Non usare mai trattini lunghi, né U+2014 né U+2013. Separare le frasi con
+  punti, virgole o due punti quando introducono un esempio o un elenco.
+- Riscrivere il ragionamento, non soltanto sostituire sinonimi. Evitare le
+  contrapposizioni automatiche "non è X, ma Y", le conclusioni "la domanda
+  giusta non è...", i dati che "si parlano" e le promesse astratte di avere
+  tutto "in un unico posto". Descrivere chi esegue un'operazione e cosa controlla.
+- Usare esempi di lavoro specifici: un reso, una rettifica, una fattura da
+  abbinare a un bonifico. Dichiarare quando si tratta di un esempio. Non
+  inventare esperienze personali, casi cliente, risultati o tempi risparmiati.
+- Variare la lunghezza delle frasi. Tagliare slogan, riassunti ripetuti,
+  transizioni di riempimento e aggettivi che non aiutano a scegliere.
+- Per il controllo editoriale usare `.claude/skills/unslop-seo/SKILL.md`.
+  Consultare le skill SEO per struttura e intento di ricerca, evitando di
+  gonfiare il testo per raggiungere conteggi di parole o parole chiave.
+- Verificare le affermazioni su Rush nei componenti del sito e nelle fonti
+  aziendali disponibili. Citare i limiti delle integrazioni e le attività da
+  preventivare; non promettere che un collegamento renda corretta ogni giacenza.
+- Il controllo lessicale automatico non certifica la qualità: rileggere il testo
+  per riconoscere strutture ripetitive, finti consigli e conclusioni prefabbricate.
+
+## Link e tabelle
+
+- I link testuali sono del colore d'accento Rush, in grassetto e sottolineati.
+  Vale anche per indice, breadcrumb e crediti. Pulsanti, icone di condivisione,
+  chip e card cliccabili mantengono il proprio stile di controllo.
+- Le tabelle hanno fondo bianco `#ffffff` in entrambi i temi e testo scuro
+  `#1c1c1c`. Anche intestazioni e righe alternate restano bianche; usare bordi
+  sottili e una linea d'accento per distinguere l'intestazione.
+- Su mobile la tabella scorre nel proprio contenitore e non allarga la pagina.
 
 ## CTA contestuali
 
@@ -72,22 +110,29 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 - Devono spiegare un concetto concreto dell'articolo, nel punto esatto in cui
   viene discusso. Mai statistiche inventate, numeri decorativi o KPI commerciali
-  scollegati dal paragrafo. Gli eventuali dati quantitativi richiedono una fonte.
+  scollegati dal paragrafo. I dati quantitativi su risultati o ricerche richiedono una fonte.
 - Non affiancarle o accostarle a blocchi foto/testo o a foto larghe: vale la pausa
   editoriale descritta sopra. Non incorporarle dentro una foto.
 - Progettare la forma a partire dal contenuto: una biforcazione per una scelta,
-  un confronto per un compromesso, una scheda di prova per un criterio operativo.
+  un confronto per un compromesso, documenti abbinati per una registrazione.
+  Uno slogan dentro una card o una domanda ingrandita non sono un'infografica.
   Evitare il modello automatico «tre card uguali + emoji + frecce», icone generiche
   e slogan che ripetono il titolo senza aggiungere comprensione.
 - Usare poco testo, una gerarchia forte e dettagli specifici dell'attività; emoji
   e icone sono facoltative e devono chiarire il significato. Niente decorazioni
   inserite soltanto per riempire. Mantenere tipografia e accento Rush.
+- Quando un esempio richiede quantità, scrivere nel paragrafo cosa rappresentano
+  e usare gli stessi valori nel grafico. Le quantità devono tornare: ad esempio
+  12 confezioni iniziali, 3 vendute e 9 rimaste. Non trasformarle in risultati di Rush.
+- Preferire visuali costruite sul caso: confezioni a scaffale, movimenti,
+  riferimenti di documenti. Evitare emoji decorative, frecce senza significato,
+  griglie di card identiche e quote motivazionali.
 - Usare un `figure.article-concept` con `figcaption` descrittivo, markup semantico
   e una disposizione verificata nei due temi e su mobile.
 
 ## Controlli e pubblicazione
 
-- `scripts/article-rules.mjs`, eseguito dalla build, controlla numerazione degli H2,
+- `scripts/article-rules.mjs`, eseguito dalla build, vieta i trattini lunghi e controlla numerazione degli H2,
   alternanza dei blocchi, ordine del markup e distanza tra visuali. Il parser
   richiede anche introduzione e almeno due CTA con marker validi.
 - Questi controlli strutturali non sostituiscono il giudizio editoriale: verificare

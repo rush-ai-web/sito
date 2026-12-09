@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readAllPosts, parseMarkdown } from '../scripts/blog-data.mjs';
-import { validateArticleLayout } from '../scripts/article-rules.mjs';
+import { validateArticleCopy, validateArticleLayout } from '../scripts/article-rules.mjs';
 
 test('published articles include contextual CTA placements and concept diagrams', async () => {
   const posts = await readAllPosts();
@@ -18,6 +18,12 @@ test('published articles include contextual CTA placements and concept diagrams'
     assert.doesNotMatch(post.bodyHtml, /blog-stats/);
     assert.equal(new Set(post.headings.map((h) => h.id)).size, post.headings.length);
   }
+});
+
+test('editorial punctuation excludes long dashes in copy and frontmatter', () => {
+  assert.throws(() => validateArticleCopy('Testo \u2014 inciso.'), /trattino lungo/);
+  assert.throws(() => validateArticleCopy('intro: "Testo \u2013 inciso"'), /trattino lungo/);
+  assert.doesNotThrow(() => validateArticleCopy('Testo. Una frase successiva.'));
 });
 
 test('TOC preserves H2/H3 hierarchy, duplicate anchors and existing numbered deep links', () => {
