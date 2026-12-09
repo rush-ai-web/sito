@@ -19,22 +19,22 @@ imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Etsy_Work_Space.jpg"
 imageLicense: "CC BY-SA 2.0"
 ---
 
-Un software gestionale può essere utile quando devi registrare lo stesso ordine in più file o ricostruire a mano lo stato degli incassi. Per valutarlo, chiedi una dimostrazione con un tuo documento e segui il lavoro fino alla conclusione.
+Se registri lo stesso ordine in più file o devi cercare ogni volta quali fatture sono state pagate, un gestionale può aiutarti a organizzare meglio il lavoro. Prima di sceglierlo, chiedi una dimostrazione con un documento simile a quelli che usi ogni giorno.
 
 ## 1. Quali attività richiedono ancora controlli a mano?
 
-Comincia da un caso recente. Un cliente ha pagato, il bonifico compare in banca e la fattura risulta ancora aperta. Per verificarla devi cercare il movimento e comunicare l'incasso a chi aggiorna il file.
+Pensa a una fattura recente. Il cliente ha pagato, il bonifico compare in banca, ma nel tuo file la fattura risulta ancora aperta. Per aggiornarla devi cercare il pagamento e avvisare chi tiene il registro.
 
-Annota i passaggi che hai eseguito e le persone coinvolte. Se controlli le stesse informazioni ogni settimana, puoi usare quell'attività come prova per il fornitore del gestionale.
+**Annota i passaggi e le persone coinvolte.** Se è un controllo che ripeti spesso, chiedi al fornitore di mostrarti come lo faresti con il gestionale.
 
-Altri esempi da raccogliere riguardano il magazzino e gli ordini. Un prodotto può avere codici diversi nei programmi, oppure un reso può richiedere una correzione separata della disponibilità.
+Puoi fare lo stesso con il magazzino o con gli ordini. Per esempio, un prodotto potrebbe avere codici diversi nei programmi che usi, oppure un reso potrebbe richiedere una correzione manuale della disponibilità.
 
 <div class="blog-split">
 <div class="blog-split__text">
 
-Durante la ricostruzione, indica dove hai dovuto aspettare una risposta. Chiedere una conferma al collega che segue gli incassi ha conseguenze diverse dal cercare un documento già disponibile.
+Segna anche i punti in cui devi chiedere informazioni a un collega. Questo aiuta il fornitore a capire chi partecipa al lavoro e quali dati servono a ciascuno.
 
-Il fornitore dovrà sapere quali informazioni mancano e chi può fornirle. Conserva un esempio del documento, eliminando i dati personali non necessari alla dimostrazione.
+Porta alla demo un esempio del documento, eliminando prima i dati personali che non servono alla prova.
 
 </div>
 <div class="blog-split__media">
@@ -54,27 +54,27 @@ Prepara 3 verifiche prima della dimostrazione:
 
 Se lavori con acconti, fai registrare un pagamento parziale. Se il cliente paga più fatture con un bonifico, chiedi di ripartire l'importo sui documenti corretti.
 
-Segui anche la correzione di un errore. Verifica chi può modificare la registrazione e dove compare la modifica. Queste operazioni fanno parte del lavoro quotidiano.
+Prova anche a correggere un errore. Chiedi chi può modificare la registrazione e se è possibile vedere la modifica in seguito: sono situazioni che possono capitare nel lavoro di tutti i giorni.
 
 ### Quanto costa partire?
 
-Fatti consegnare un elenco delle attività di avvio, con il responsabile di ciascuna. Qualcuno dovrà ripulire le anagrafiche, preparare i dati da importare e controllare il risultato.
+Partire richiede anche un po' di preparazione. Qualcuno dovrà controllare l'elenco dei clienti e dei prodotti, preparare i dati da importare e verificare che siano arrivati correttamente nel gestionale.
 
-Chiedi se il prezzo comprende le prove sui dati trasferiti e la formazione di chi userà il programma. Stabilisci una data per il passaggio, evitando di aggiornare a tempo indefinito sia il gestionale sia i vecchi fogli.
+Fatti spiegare **chi si occupa di ogni attività e cosa è incluso nel prezzo**, comprese le prove e la formazione. Concorda anche quando smettere di aggiornare i vecchi fogli, per non dover mantenere entrambi più del necessario.
 
 ### Puoi portare via i tuoi dati?
 
-Richiedi l'esportazione di un gruppo di fatture di prova, con clienti, scadenze e registrazioni dei pagamenti. Controlla cosa contiene il file e quali informazioni dovresti ricostruire se cambiassi programma.
+Chiedi di esportare alcune fatture di prova, insieme ai clienti, alle scadenze e ai pagamenti registrati. Apri il file e controlla se contiene le informazioni che ti servirebbero per lavorare con un altro programma.
 
-Una copia dei PDF può servirti come archivio. Per elaborare gli incassi in un altro programma ti serviranno anche campi da importare, come numero del documento, importo e stato del pagamento.
+I PDF sono utili per conservare i documenti. Per trasferire gli incassi, però, potresti aver bisogno anche di dati da importare, come il numero della fattura, l'importo e lo stato del pagamento.
 
 <!-- rush:cta:0 -->
 
 ## 3. Come provare l'abbinamento fra fattura e incasso?
 
-Chiedi al fornitore di cercare il pagamento, abbinarlo alla fattura e mostrare il documento aggiornato. Segui tutti i passaggi, comprese le conferme manuali richieste all'operatore.
+Durante la demo, chiedi al fornitore di cercare un pagamento e abbinarlo alla fattura. Poi fatti mostrare il documento aggiornato. Presta attenzione anche ai passaggi che una persona deve confermare a mano.
 
-Nell'esempio qui sotto la fattura di prova FT-018 è ancora aperta, mentre il bonifico con quel riferimento è già disponibile. La dimostrazione deve chiarire come il programma registra l'incasso.
+Nell'esempio qui sotto, la fattura FT-018 risulta ancora aperta, anche se il bonifico con lo stesso riferimento è già arrivato. La prova serve a vedere come registrare l'incasso e controllare il risultato.
 
 <figure class="article-concept reconcile-graphic" aria-label="Esempio di abbinamento: fattura FT-018 aperta e bonifico con lo stesso riferimento">
 <figcaption>Il pagamento ricevuto va registrato sulla fattura</figcaption>
@@ -90,9 +90,9 @@ Nell'esempio qui sotto la fattura di prova FT-018 è ancora aperta, mentre il bo
 
 ## 4. Gestionale completo o collegamento fra programmi?
 
-Un gestionale con i moduli necessari può coprire fatturazione e registrazione degli incassi. Controlla quali dati legge dalla banca e quali abbinamenti richiedono una conferma.
+Un gestionale con i moduli necessari può aiutarti a seguire fatture e incassi. Prima di sceglierlo, verifica quali movimenti bancari può leggere e quando serve una conferma manuale.
 
-Se intendi conservare il programma di fatturazione, valuta un collegamento con le altre fonti. Occorre verificare gli accessi disponibili e i campi che i programmi possono scambiarsi.
+Se invece il programma di fatturazione che usi va già bene, puoi valutare un collegamento con gli altri strumenti. In questo caso bisogna controllare quali accessi sono disponibili e quali dati possono essere scambiati.
 
 | Da verificare | Nuovo gestionale | Collegamento su misura |
 |---|---|---|
@@ -104,9 +104,9 @@ Se intendi conservare il programma di fatturazione, valuta un collegamento con l
 <div class="blog-split blog-split--reverse">
 <div class="blog-split__text">
 
-Per Rush, l'analisi iniziale serve a verificare gli strumenti che usi e a definire i dati da collegare. Le integrazioni personalizzate e le automazioni complesse vengono valutate nel preventivo.
+Un centro operativo come Rush può riunire i dati dei programmi che già usi. Prima si verificano gli accessi e le informazioni disponibili; integrazioni personalizzate e automazioni complesse vengono poi valutate nel preventivo.
 
-Puoi confrontare queste attività con quelle richieste per migrare a un gestionale nuovo. La guida sulle [alternative a Excel per una PMI](/blog/excel-gestionale-centralizzatore-pmi) approfondisce anche il caso delle giacenze di magazzino.
+La guida sulle [alternative a Excel per una PMI](/blog/excel-gestionale-centralizzatore-pmi) confronta questo approccio con il passaggio a un nuovo gestionale, usando l'esempio del magazzino.
 
 </div>
 <div class="blog-split__media">
@@ -116,7 +116,7 @@ Puoi confrontare queste attività con quelle richieste per migrare a un gestiona
 
 ## 5. Cosa farsi consegnare prima di firmare
 
-Richiedi un riepilogo scritto della prova, con i passaggi completati, quelli manuali e le funzioni ancora da configurare. Allegalo all'offerta, così potrai richiamarlo durante le verifiche di consegna.
+Alla fine della demo, chiedi un riepilogo scritto: cosa avete provato, quali passaggi restano manuali e cosa deve ancora essere configurato. Conservalo insieme all'offerta, così potrai riprenderlo prima dell'avvio.
 
 Raccogli anche 3 elementi:
 
@@ -124,8 +124,8 @@ Raccogli anche 3 elementi:
 2. **I controlli prima dell'avvio**, con chi dovrà confermare i dati trasferiti.
 3. **Un'esportazione di prova**, da aprire prima di scegliere il programma.
 
-Se una funzione verrà sviluppata dopo l'acquisto, chiedi di indicarla separatamente con tempi e costo. Per i progetti Rush, la [pagina sul canone e sulle attività incluse](/#prezzi) riporta questa distinzione.
+Se una funzione verrà sviluppata dopo l'acquisto, chiedi che tempi e costo siano indicati separatamente nell'offerta.
 
-Conserva i documenti usati durante la demo. Potrai ripetere la verifica quando il gestionale sarà configurato con i tuoi dati.
+Conserva anche i documenti usati durante la demo. Quando il gestionale sarà pronto, potrai ripetere la prova e vedere se riesci a completarla con i tuoi dati.
 
 <!-- rush:cta:1 -->

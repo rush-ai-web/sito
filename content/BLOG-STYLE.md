@@ -53,6 +53,11 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Scrittura e revisione SEO
 
+- Usare parole comuni e frasi semplici, collegando i paragrafi con un filo
+  logico facile da seguire. Spiegare i termini tecnici quando servono.
+- Citare Rush con moderazione, solo dove è pertinente al problema discusso.
+  Integrare vantaggi e limiti nel ragionamento, senza ripetere il marchio o
+  trasformare l'articolo in una presentazione commerciale.
 - Non usare mai trattini lunghi, né U+2014 né U+2013. Separare le frasi con
   punti, virgole o due punti quando introducono un esempio o un elenco.
 - Riscrivere il ragionamento, non soltanto sostituire sinonimi. Evitare le
