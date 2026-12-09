@@ -52,7 +52,7 @@ Prepara 3 verifiche prima della dimostrazione:
 
 ### Copre i tuoi processi?
 
-Se lavori con acconti, fai registrare un pagamento parziale. Se il cliente paga più fatture con un bonifico, chiedi di ripartire l'importo sui documenti corretti.
+Se lavori con acconti, fai registrare **un pagamento parziale**. Se il cliente paga più fatture con un bonifico, chiedi di ripartire l'importo sui documenti corretti.
 
 Prova anche a correggere un errore. Chiedi chi può modificare la registrazione e se è possibile vedere la modifica in seguito: sono situazioni che possono capitare nel lavoro di tutti i giorni.
 
@@ -64,7 +64,7 @@ Fatti spiegare **chi si occupa di ogni attività e cosa è incluso nel prezzo**,
 
 ### Puoi portare via i tuoi dati?
 
-Chiedi di esportare alcune fatture di prova, insieme ai clienti, alle scadenze e ai pagamenti registrati. Apri il file e controlla se contiene le informazioni che ti servirebbero per lavorare con un altro programma.
+Chiedi di esportare alcune fatture di prova, insieme ai clienti, alle scadenze e ai pagamenti registrati. **Apri il file e controlla cosa contiene**: quelle informazioni potrebbero servirti per lavorare con un altro programma.
 
 I PDF sono utili per conservare i documenti. Per trasferire gli incassi, però, potresti aver bisogno anche di dati da importare, come il numero della fattura, l'importo e lo stato del pagamento.
 
@@ -72,7 +72,7 @@ I PDF sono utili per conservare i documenti. Per trasferire gli incassi, però, 
 
 ## 3. Come provare l'abbinamento fra fattura e incasso?
 
-Durante la demo, chiedi al fornitore di cercare un pagamento e abbinarlo alla fattura. Poi fatti mostrare il documento aggiornato. Presta attenzione anche ai passaggi che una persona deve confermare a mano.
+Durante la demo, chiedi al fornitore di cercare un pagamento e abbinarlo alla fattura. Poi fatti mostrare il documento aggiornato. Presta attenzione anche **ai passaggi che una persona deve confermare a mano**.
 
 Nell'esempio qui sotto, la fattura FT-018 risulta ancora aperta, anche se il bonifico con lo stesso riferimento è già arrivato. La prova serve a vedere come registrare l'incasso e controllare il risultato.
 
@@ -92,7 +92,7 @@ Nell'esempio qui sotto, la fattura FT-018 risulta ancora aperta, anche se il bon
 
 Un gestionale con i moduli necessari può aiutarti a seguire fatture e incassi. Prima di sceglierlo, verifica quali movimenti bancari può leggere e quando serve una conferma manuale.
 
-Se invece il programma di fatturazione che usi va già bene, puoi valutare un collegamento con gli altri strumenti. In questo caso bisogna controllare quali accessi sono disponibili e quali dati possono essere scambiati.
+Se invece il programma di fatturazione che usi va già bene, puoi valutare un collegamento con gli altri strumenti. In questo caso bisogna controllare **quali accessi sono disponibili e quali dati possono essere scambiati**.
 
 | Da verificare | Nuovo gestionale | Collegamento su misura |
 |---|---|---|
@@ -116,7 +116,7 @@ La guida sulle [alternative a Excel per una PMI](/blog/excel-gestionale-centrali
 
 ## 5. Cosa farsi consegnare prima di firmare
 
-Alla fine della demo, chiedi un riepilogo scritto: cosa avete provato, quali passaggi restano manuali e cosa deve ancora essere configurato. Conservalo insieme all'offerta, così potrai riprenderlo prima dell'avvio.
+Alla fine della demo, chiedi **un riepilogo scritto**: cosa avete provato, quali passaggi restano manuali e cosa deve ancora essere configurato. Conservalo insieme all'offerta, così potrai riprenderlo prima dell'avvio.
 
 Raccogli anche 3 elementi:
 

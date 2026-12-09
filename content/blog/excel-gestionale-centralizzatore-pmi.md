@@ -42,7 +42,7 @@ La condivisione aiuta il gruppo a lavorare sullo stesso documento. Resta comunqu
 
 Prendiamo un esempio di magazzino. Al mattino hai 12 confezioni di caffè. Ne vendi 3, quindi a scaffale ne rimangono 9. Se la vendita è registrata soltanto in cassa, il foglio continua a mostrarne 12.
 
-Prima del riordino qualcuno dovrà riportare la vendita nel foglio. Finché questo passaggio non viene fatto, chi consulta Excel vede una quantità diversa da quella disponibile. Lo stesso può succedere con un reso o con una consegna appena ricevuta.
+Prima del riordino qualcuno dovrà riportare la vendita nel foglio. Finché questo passaggio non viene fatto, **chi consulta Excel vede una quantità diversa da quella disponibile**. Lo stesso può succedere con un reso o con una consegna appena ricevuta.
 
 <figure class="article-concept stock-graphic" aria-label="Esempio di magazzino: 12 confezioni iniziali, 3 vendute, 9 rimaste">
 <figcaption>Il foglio segna 12, a scaffale ne rimangono 9</figcaption>
@@ -64,7 +64,7 @@ Il limite emerge quando gli aggiornamenti dipendono da messaggi, scontrini e app
 
 Una colonna con la data dell'ultimo aggiornamento aiuta a capire quanto è recente una giacenza. È utile indicare anche chi ha eseguito il controllo, soprattutto quando più persone intervengono sul file.
 
-Mantieni separati vendite, resi e rettifiche. Cancellare una quantità e sostituirla con quella contata sullo scaffale rende difficile ricostruire l'errore.
+**Mantieni separati vendite, resi e rettifiche.** Cancellare una quantità e sostituirla con quella contata sullo scaffale rende difficile ricostruire l'errore.
 
 </div>
 <div class="blog-split__media">
@@ -82,7 +82,7 @@ Nel nostro esempio, la vendita e il magazzino potrebbero essere gestiti in modul
 
 Se acquisti a cartoni e vendi a pezzi, verifica come il programma gestisce la conversione. Se lavori su più depositi, fai mostrare anche un trasferimento e un reso.
 
-Il passaggio richiede anche un lavoro di preparazione. Dovrai verificare le anagrafiche dei prodotti, scegliere quali dati importare e formare le persone che useranno il gestionale. Chiedi al fornitore quali controlli sono compresi nella migrazione e chi corregge eventuali errori.
+Il passaggio richiede anche un lavoro di preparazione. Dovrai verificare le anagrafiche dei prodotti, scegliere quali dati importare e formare le persone che useranno il gestionale. Chiedi al fornitore **quali controlli sono compresi nella migrazione** e chi corregge eventuali errori.
 
 Nel preventivo controlla cosa è compreso, in particolare:
 
@@ -106,7 +106,7 @@ Riprendiamo l'esempio del caffè. Se i programmi consentono lo scambio dei dati 
 
 Per realizzare questo passaggio servono almeno il codice del prodotto e la quantità venduta. Bisogna inoltre concordare come trattare i resi, eventuali duplicati e le confezioni gestite con unità di misura diverse. Sono dettagli da verificare sui programmi effettivamente in uso.
 
-Una quantità calcolata sui movimenti può comunque differire dalla conta fisica, per esempio dopo una rottura o un prelievo non registrato. Occorre prevedere anche la rettifica e conservarne il motivo.
+Una quantità calcolata sui movimenti può comunque differire dalla conta fisica, per esempio dopo una rottura o un prelievo non registrato. Occorre prevedere anche **come correggere la giacenza** e conservarne il motivo.
 
 Il centro operativo può anche automatizzare alcuni passaggi concordati e rendere le informazioni disponibili ai reparti coinvolti. L'AI di base è inclusa nei flussi di lavoro.
 
@@ -138,7 +138,7 @@ Il lavoro per partire cambia da una soluzione all'altra. Se tieni Excel, puoi co
 
 Per collegare gli strumenti che già usi, occorre invece verificare quali informazioni possono scambiarsi.
 
-Per confrontare le offerte, annota cosa comprende ciascuna soluzione e quali attività restano manuali. Una rettifica da inserire a mano o un'importazione da preparare possono andare bene, purché tu sappia chi se ne occuperà.
+Per confrontare le offerte, annota **cosa comprende ciascuna soluzione e quali attività restano manuali**. Una rettifica da inserire a mano o un'importazione da preparare possono andare bene, purché tu sappia chi se ne occuperà.
 
 Una dimostrazione sul riordino chiarisce più di una lista di moduli. Al termine dovresti sapere chi registra la vendita, quando cambia la giacenza e come controllare un errore.
 
