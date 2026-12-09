@@ -7,7 +7,9 @@ function formatDate(iso) {
 
 /* Usato sia per /blog/ (activeSector assente, tutti i post) sia per
    /blog/categoria/<settore>/ (activeSector impostato, posts già filtrati). */
-export default function BlogIndex({ posts, activeSector }) {
+export default function BlogIndex({ posts, activeSector, sectorSlugs = [] }) {
+  const usedSectorSlugs = new Set(sectorSlugs.length ? sectorSlugs : posts.map((post) => post.sector));
+  const availableSectors = SECTORS.filter((sector) => usedSectorSlugs.has(sector.slug));
   const title = activeSector ? `Blog — ${sectorBySlug(activeSector).label}` : 'Blog';
   return (
     <BlogChrome>
@@ -30,7 +32,7 @@ export default function BlogIndex({ posts, activeSector }) {
           <a className={`chip chip--surface${!activeSector ? ' is-active' : ''}`} href="/blog/">
             Tutti
           </a>
-          {SECTORS.map((s) => (
+          {availableSectors.map((s) => (
             <a
               key={s.slug}
               className={`chip chip--surface${activeSector === s.slug ? ' is-active' : ''}`}

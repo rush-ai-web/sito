@@ -96,7 +96,7 @@ try {
     }
 
     await renderPage({
-      data: { type: 'index', posts },
+      data: { type: 'index', posts, sectorSlugs: sectorsUsed.map((sector) => sector.slug) },
       title: 'Blog Rush AI | Centralizzazione dati e AI per le PMI',
       description: 'Guide pratiche su centralizzazione dati, automazione e AI per le PMI italiane, con un verticale dedicato alla ristorazione.',
       canonical: `${BASE}/blog/`,
@@ -107,7 +107,7 @@ try {
     for (const sector of sectorsUsed) {
       const filtered = posts.filter((p) => p.sector === sector.slug);
       await renderPage({
-        data: { type: 'category', posts: filtered, sector: sector.slug },
+        data: { type: 'category', posts: filtered, sector: sector.slug, sectorSlugs: sectorsUsed.map((item) => item.slug) },
         title: `${sector.label} | Blog Rush AI`,
         description: `Articoli del blog Rush AI sul settore ${sector.label.toLowerCase()}.`,
         canonical: `${BASE}/blog/categoria/${sector.slug}/`,
