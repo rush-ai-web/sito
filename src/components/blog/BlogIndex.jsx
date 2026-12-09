@@ -14,7 +14,7 @@ export default function BlogIndex({ posts, activeSector, sectorSlugs = [] }) {
   return (
     <BlogChrome>
       <div className="wrap blog-index">
-        <nav className="blog-breadcrumb" aria-label="Posizione nel sito">
+        <nav className="blog-breadcrumb enter" aria-label="Posizione nel sito" style={{ '--enter-y': '14px', '--enter-dur': '0.62s', '--enter-delay': '0.04s' }}>
           <a href="/">Rush AI</a>
           <span aria-hidden="true">/</span>
           {activeSector ? <a href="/blog/">Blog</a> : <span aria-current="page">Blog</span>}
@@ -26,9 +26,13 @@ export default function BlogIndex({ posts, activeSector, sectorSlugs = [] }) {
           ) : null}
         </nav>
 
-        <h1 className="blog-index__title">{title}</h1>
+        <h1 className="blog-index__title enter" style={{ '--enter-y': '18px', '--enter-dur': '0.68s', '--enter-delay': '0.1s' }}>{title}</h1>
 
-        <div className="blog-index__filters" role="navigation" aria-label="Filtra per categoria">
+        <p className="blog-index__intro enter" style={{ '--enter-y': '18px', '--enter-dur': '0.68s', '--enter-delay': '0.16s' }}>
+          Guide pratiche per collegare dati, strumenti e attività. Idee concrete per scegliere meglio e lavorare con più controllo.
+        </p>
+
+        <div className="blog-index__filters enter" role="navigation" aria-label="Filtra per categoria" style={{ '--enter-y': '14px', '--enter-dur': '0.62s', '--enter-delay': '0.22s' }}>
           <a className={`chip chip--surface${!activeSector ? ' is-active' : ''}`} href="/blog/">
             Tutti
           </a>
@@ -44,9 +48,13 @@ export default function BlogIndex({ posts, activeSector, sectorSlugs = [] }) {
         </div>
 
         <ul className="blog-index__list">
-          {posts.map((post) => {
+          {posts.map((post, index) => {
             return (
-              <li key={post.slug} className="blog-index__item">
+              <li
+                key={post.slug}
+                className="blog-index__item enter"
+                style={{ '--enter-y': '28px', '--enter-dur': '0.7s', '--enter-delay': `${0.3 + Math.min(index, 5) * 0.08}s` }}
+              >
                 <a href={`/blog/${post.slug}`} className="blog-index__link">
                   <div className="blog-index__visual">
                     {post.image ? (
