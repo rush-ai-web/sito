@@ -1303,6 +1303,10 @@ a.chip {
   border-radius: var(--r-card);
   display: block;
 }
+.blog-article__cover--compact img {
+  height: min(300px, 42vw);
+  aspect-ratio: auto;
+}
 .blog-article__cover-credit {
   margin-top: 6px;
   font-size: 0.75rem;

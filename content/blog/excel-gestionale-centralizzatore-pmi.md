@@ -12,8 +12,9 @@ ctas:
 sector: "generale"
 cluster: "cluster-excel"
 keyword: "alternativa a excel gestione attivita"
-image: "/blog/excel-gestionale-caffe-v3.jpg"
-imageAlt: "Computer con un foglio di calcolo: 12 confezioni di caffè iniziali, 3 vendute e 9 rimaste"
+image: "/blog/excel-gestionale-caffe-v4.jpg"
+imageAlt: "Computer sul banco di una caffetteria con un foglio di calcolo delle scorte di caffè e altri prodotti"
+coverCompact: true
 ---
 
 Se aggiornare Excel ti porta via sempre più tempo, puoi organizzare meglio i fogli, scegliere un gestionale ERP oppure collegare i programmi che già usi.

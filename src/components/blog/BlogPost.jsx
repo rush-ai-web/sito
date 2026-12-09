@@ -75,7 +75,7 @@ export default function BlogPost({ post }) {
             <p className="blog-article__intro">{post.intro || post.excerpt}</p>
 
             {post.image ? (
-              <div className="blog-article__cover">
+              <div className={`blog-article__cover${post.coverCompact ? ' blog-article__cover--compact' : ''}`}>
                 <img src={post.image} alt={post.imageAlt || post.title} loading="eager" />
                 {post.imageCredit ? (
                   <p className="blog-article__cover-credit">
