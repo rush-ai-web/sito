@@ -6,6 +6,21 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Introduzione, elenchi e titoli
 
+- Nel tema chiaro, tutto il testo editoriale su fondo bianco o chiaro deve
+  essere `#1c1c1c` o più scuro: titoli, corpo, introduzione, indice, metadati,
+  didascalie, link e testi secondari. Non schiarire questi elementi con grigi
+  o opacità. Distinguere le gerarchie con dimensione, peso e spaziatura.
+  Conservare il contrasto inverso dei pulsanti e delle superfici colorate;
+  questa regola non scurisce i testi del tema scuro.
+- Nel tema scuro, i testi editoriali bianchi devono essere bianco puro
+  `#ffffff`, inclusi titoli, introduzione, indice, didascalie, link e testi
+  secondari. Non usare bianco sporco, grigi o opacità per schiarirli meno.
+  I testi scuri sui pulsanti o sulle superfici chiare mantengono il proprio
+  contrasto inverso.
+- Lo sfondo di tutti gli articoli include la stessa grana statica della home:
+  riusare `--grain-img`, dimensione `240px 240px`, opacità `0.2`, con variante
+  automatica chiara/scura. La grana deve stare dietro ai contenuti e non
+  sovrapporsi a testo, immagini o controlli né intercettare clic.
 - Inserire `intro` nel frontmatter: testo specifico dell'articolo, tra titolo e
   copertina, con font, peso, stile e dimensione del corpo (17px / 1.7).
   Massimo due righe su desktop, senza troncamento; verificare nel browser.

@@ -1185,9 +1185,48 @@ a.chip {
    Blog
    ============================================================ */
 .blog-main {
+  position: relative;
+  isolation: isolate;
   padding-top: 104px;
   padding-bottom: var(--s-block);
   min-height: 60vh;
+}
+
+/* Same static, theme-aware background grain as the home aurora. It sits
+   behind the article, never over text, illustrations or controls. */
+.blog-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--grain-img);
+  background-size: 240px 240px;
+  opacity: 0.2;
+}
+
+/* Editorial text in light mode must never fade into light gray. Keep the
+   shared site's theme tokens scoped to the blog reading surface. */
+:root:not([data-theme='dark']) .blog-main {
+  --text: #1c1c1c;
+  --text-2: #1c1c1c;
+  --text-3: #1c1c1c;
+  --chip-ink: #1c1c1c;
+  --accent-text: #1c1c1c;
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .blog-main {
+  --text: #ffffff;
+  --text-2: #ffffff;
+  --text-3: #ffffff;
+  --chip-ink: #ffffff;
+  --accent-text: #ffffff;
+  color: var(--text);
+}
+
+.blog-main .blog-marquee__cta {
+  color: var(--text);
 }
 
 .blog-breadcrumb {
