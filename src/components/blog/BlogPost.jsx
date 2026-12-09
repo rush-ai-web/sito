@@ -46,7 +46,7 @@ export default function BlogPost({ post }) {
       </div>
       <article className="blog-article" data-reading-active={railsVisible}>
         <div className="wrap blog-article__grid" ref={readingRef}>
-          <div className="blog-article__headrow fx-spot fx-accent-glow">
+          <div className="blog-article__headrow">
             <nav className="blog-breadcrumb blog-breadcrumb--sm" aria-label="Posizione nel sito">
               <a href="/">Rush AI</a>
               <span aria-hidden="true">/</span>

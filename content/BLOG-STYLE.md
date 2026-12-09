@@ -22,6 +22,9 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
   riusare `--grain-img`, dimensione `240px 240px`, opacità `0.2`, con variante
   automatica chiara/scura. La grana deve stare dietro ai contenuti e non
   sovrapporsi a testo, immagini o controlli né intercettare clic.
+- La testata degli articoli non deve avere aloni, ombreggiature o bagliori
+  d'accento dietro titolo, introduzione o copertina. Non applicare `fx-spot`
+  o `fx-accent-glow` alla testata condivisa; conservare la grana dello sfondo.
 - Inserire `intro` nel frontmatter: testo specifico dell'articolo, tra titolo e
   copertina, con font, peso, stile e dimensione del corpo (17px / 1.7).
   Massimo due righe su desktop, senza troncamento; verificare nel browser.
