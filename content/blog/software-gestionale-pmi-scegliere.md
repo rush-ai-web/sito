@@ -2,6 +2,12 @@
 title: "Software gestionale per PMI: quando ti serve davvero e come sceglierlo"
 date: "2026-12-07"
 excerpt: "Non tutte le PMI hanno bisogno di un gestionale. Come capire se è il momento giusto e cosa guardare prima di firmare."
+intro: "Dati duplicati, decisioni in attesa, errori ricorrenti: riconosci i segnali e valuta il software sui tuoi processi."
+ctas:
+  - question: "Il tuo gestionale deve adattarsi a te?"
+    text: "Mettiamo a fuoco i processi e le eccezioni della tua attività, per capire se serve un sistema pronto o un collegamento su misura."
+  - question: "Da quale problema conviene partire?"
+    text: "Portaci un'attività che oggi rifai a mano: valutiamo insieme se Rush può aiutarti a semplificarla."
 sector: "generale"
 cluster: "cluster-gestionale"
 keyword: "software gestionale pmi"
@@ -41,11 +47,24 @@ Una volta deciso che ti serve, la scelta del software è dove si gioca davvero i
 2. **Quanto costa partire, non solo quanto costa al mese.** Il canone mensile è la parte visibile del prezzo. La parte che sorprende è il tempo di configurazione, la migrazione dei dati storici, e le settimane in cui il team lavora su due sistemi insieme. Chiedi sempre una stima di queste tre cose prima di firmare, non solo il listino.
 3. **Cosa succede se devi disdire.** I tuoi dati restano esportabili in un formato che puoi riusare altrove, o restano chiusi dentro il software che hai scelto? Un fornitore serio risponde a questa domanda in modo diretto, prima ancora che tu la faccia.
 
+<!-- rush:cta:0 -->
+
 ## L'errore più comune: comprare la piattaforma invece del problema
 
 Capita spesso di scegliere un gestionale perché "lo usano le aziende come la mia", senza aver scritto da nessuna parte quale problema specifico deve risolvere. Il risultato è un sistema che fa tutto in teoria e niente in pratica, perché nessuno ha configurato bene la parte che serviva davvero, e il resto delle funzioni resta inutilizzato ma pagato lo stesso.
 
 Il modo per evitarlo è scrivere, prima di guardare qualsiasi demo, le tre cose che oggi ti fanno perdere più tempo o generano più errori. Non "vogliamo un gestionale migliore": qualcosa di misurabile, tipo "il riordino di magazzino richiede un giro di tre persone" o "le fatture da incassare non sono mai aggiornate in tempo reale". Ogni demo va giudicata su quelle tre cose, non sulla lista completa di funzioni che il venditore ti mostra.
+
+<figure class="article-concept" aria-label="Come valutare una demo software">
+<figcaption>La demo deve risolvere il tuo problema.</figcaption>
+<div class="article-concept__flow">
+<div><span aria-hidden="true">✍️</span><strong>Scrivi l'ostacolo</strong><small>Un lavoro che rifai a mano</small></div>
+<span class="article-concept__arrow" aria-hidden="true">→</span>
+<div><span aria-hidden="true">🧪</span><strong>Provalo nella demo</strong><small>Usa il tuo caso concreto</small></div>
+<span class="article-concept__arrow" aria-hidden="true">→</span>
+<div><span aria-hidden="true">✅</span><strong>Valuta il risultato</strong><small>Il passaggio si semplifica?</small></div>
+</div>
+</figure>
 
 ## Gestionale generico o su misura: come confrontarli
 
@@ -73,3 +92,5 @@ Il modo per evitarlo è scrivere, prima di guardare qualsiasi demo, le tre cose 
 Il momento giusto per un gestionale non si misura a calendario: si misura su quanti dati rifai a mano, quante decisioni aspettano un giro di telefonate, e quanto spesso un errore invisibile diventa un problema visibile con un cliente. Quando quei segnali ci sono, il criterio di scelta più importante non è la lista di funzioni, ma quanto il software rispetta i processi che hai oggi invece di chiederti di riscriverli da zero.
 
 Se vuoi capire se è il momento giusto per la tua attività, e quale delle due strade ha più senso nel tuo caso, [parliamo della tua attività](/#contatti): 30 minuti per avere un quadro chiaro, zero impegno.
+
+<!-- rush:cta:1 -->
