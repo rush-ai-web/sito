@@ -1598,54 +1598,113 @@ a.chip {
   }
 }
 
-/* Riga di numeri/fatti chiave stile infografica: un richiamo visivo tra due
-   sezioni di testo, con un bagliore sullo sfondo che deriva piano in loop
-   (nessun elemento disegnato a mano stavolta, solo un gradiente). */
+/* Riga di numeri/fatti chiave stile infografica: una card "da cruscotto"
+   nel blu d'accento pieno (non più lo sfondo neutro della pagina), con una
+   trama a griglia stile tech e un riflesso che la attraversa in loop lento.
+   I toni restano scuri abbastanza da garantire il contrasto AA del testo
+   bianco su tutta l'area della card, non solo agli estremi del gradiente. */
 .blog-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 20px 16px;
-  margin: 44px 0;
-  padding: 30px 26px;
-  border-radius: 22px;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
   position: relative;
+  isolation: isolate;
   overflow: hidden;
+  margin: 44px 0;
+  padding: 36px 28px 32px;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 64%, #050b24 36%) 0%,
+    color-mix(in srgb, var(--accent) 38%, #050b24 62%) 100%
+  );
+  box-shadow: 0 28px 56px -22px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 .blog-stats::before {
   content: '';
   position: absolute;
-  inset: -45%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);
-  animation: blogstats-drift 9s ease-in-out infinite;
+  inset: 0;
   z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 20% 15%, black 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 20% 15%, black 0%, transparent 75%);
 }
-@keyframes blogstats-drift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(5%, -4%) scale(1.1); }
+.blog-stats::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 42%;
+  z-index: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  transform: translateX(-140%) skewX(-12deg);
+  animation: blogstats-sweep 7s ease-in-out infinite;
 }
-.blog-stats__item {
+@keyframes blogstats-sweep {
+  0%, 15% {
+    transform: translateX(-140%) skewX(-12deg);
+  }
+  60%, 100% {
+    transform: translateX(240%) skewX(-12deg);
+  }
+}
+.blog-stats__eyebrow {
   position: relative;
   z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 22px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+.blog-stats__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: blogstats-pulse 2.2s ease-out infinite;
+}
+@keyframes blogstats-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(255, 255, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+.blog-stats__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 22px 18px;
+}
+.blog-stats__item {
   text-align: center;
 }
 .blog-stats__number {
   display: block;
-  font-size: clamp(26px, 4vw, 34px);
-  font-weight: 700;
-  color: var(--accent-text);
+  font-size: clamp(28px, 4.4vw, 38px);
+  font-weight: 800;
   letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
 }
 .blog-stats__label {
   display: block;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.4;
-  color: var(--text-2);
-  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 6px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blog-stats::before {
+  .blog-stats::after {
+    animation: none !important;
+    display: none;
+  }
+  .blog-stats__dot {
     animation: none !important;
   }
 }
