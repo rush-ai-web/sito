@@ -12,10 +12,8 @@ ctas:
 sector: "generale"
 cluster: "cluster-excel"
 keyword: "alternativa a excel gestione attivita"
-image: "/blog/excel-gestionale-centralizzatore-pmi-cover.jpg"
-imageAlt: "Persona al lavoro su un laptop con planner e smartphone sulla scrivania, mentre valuta gli strumenti per gestire la propria attività"
-imageCredit: "Shixart1985"
-imageCreditUrl: "https://commons.wikimedia.org/wiki/User:Shixart1985"
+image: "/blog/excel-gestionale-copertina-generata.jpg"
+imageAlt: "Computer su una scrivania con un foglio di calcolo e dati di magazzino di esempio"
 ---
 
 Se aggiornare Excel ti porta via sempre più tempo, puoi organizzare meglio i fogli, scegliere un gestionale ERP oppure collegare i programmi che già usi.
