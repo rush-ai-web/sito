@@ -6826,7 +6826,7 @@ textarea.input::-webkit-scrollbar {
 /* Risultati: ciclo sincronizzato tra orbita e lista. */
 .results-demo {
   --results-background: #181b23;
-  --results-pattern: rgba(255, 255, 255, .22);
+  --results-pattern: rgba(255, 255, 255, .14);
   --results-ring: rgba(255, 255, 255, .8);
   position: relative;
   isolation: isolate;
@@ -6842,7 +6842,7 @@ textarea.input::-webkit-scrollbar {
 }
 :root[data-theme='dark'] .results-demo {
   --results-background: #eef0f4;
-  --results-pattern: rgba(24, 27, 35, .22);
+  --results-pattern: rgba(24, 27, 35, .14);
   --results-ring: rgba(24, 27, 35, .72);
 }
 .results-demo::before {
@@ -6854,7 +6854,7 @@ textarea.input::-webkit-scrollbar {
   background-image:
     linear-gradient(45deg, transparent calc(50% - .5px), var(--results-pattern) calc(50% - .5px), var(--results-pattern) calc(50% + .5px), transparent calc(50% + .5px)),
     linear-gradient(-45deg, transparent calc(50% - .5px), var(--results-pattern) calc(50% - .5px), var(--results-pattern) calc(50% + .5px), transparent calc(50% + .5px));
-  background-size: 38px 38px;
+  background-size: 62px 62px;
 }
 .results-demo__orbit {
   position: relative;
