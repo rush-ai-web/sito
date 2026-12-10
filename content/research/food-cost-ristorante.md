@@ -1,11 +1,11 @@
 # Ricerca editoriale: food cost nella ristorazione
 
-Data della ricerca: 2026-12-10.
+Data della ricerca e della revisione: 2026-12-10.
 
 ## Intento e query verificate
 
-Intento informativo: un titolare vuole calcolare l'incidenza degli ingredienti
-e capire perché inventario e ricette producono valori diversi.
+Intento informativo: un titolare vuole capire perché le scorte non coincidono
+con i dati del programma e perché gli ingredienti costano più del previsto.
 
 Verificati i suggerimenti pubblici Google con lingua italiana e paese Italia,
 endpoint `suggestqueries.google.com/complete/search`, client `firefox`:
@@ -18,45 +18,47 @@ endpoint `suggestqueries.google.com/complete/search`, client `firefox`:
 - `food cost reale` restituisce solo la query stessa. Non attribuire a questa
   variante una domanda di ricerca dimostrata dai suggerimenti.
 
-Controllate anche le pagine restituite dalla ricerca web su calcolo del food
-cost e confronto reale/teorico. Non sono disponibili volumi certificati,
+Controllati anche i risultati web. Non sono disponibili volumi certificati,
 difficoltà keyword o dati Search Console; non sono stati inventati.
 
 ## Scelta editoriale
 
 - Titolo: Food cost ristorante: perché i conti non tornano?
 - Query principale: food cost ristorante.
-- Varianti pertinenti: calcolo food cost, formula food cost, food cost reale e
-  teorico, costo ricetta, inventario ristorante, consumi di magazzino.
-- Categoria: Ristorazione, già presente nella tassonomia, ora con una lettura
-  pubblicata e una pagina categoria generata.
-- Valore dell'esempio: distingue 240 euro di scostamento totale, 140 euro di
-  uscite documentate e 100 euro da verificare. Non attribuisce tutta la
-  differenza agli sprechi. Non usa benchmark o risultati di clienti.
-- Struttura: risposta iniziale, formula e tabella, definizione del teorico,
-  ricostruzione delle differenze, annotazioni di cucina, verifica delle
-  integrazioni, procedura di controllo circoscritta.
-- Collegamenti interni: guida sulle alternative a Excel e pagina Ristorazione;
-  2 CTA contestuali verso i contatti. Il marquee collega anche la guida Excel.
-- Skill applicate: seo-content e unslop-seo. Regole della repo prioritarie per
-  lunghezza titoli, introduzione, impaginazione e stile.
+- Categoria: Ristorazione.
+- Percorso: scorte diverse dal programma, verifica delle porzioni, scarti
+  nella preparazione, ricetta corretta, pannello Rush, margine del piatto.
+- Un unico esempio di magazzino: 10 kg iniziali, 10 piatti con 100 g indicati
+  nella ricetta, previsione di 9 kg rimasti e conteggio di 8 kg.
+- Causa possibile verificata nell'esempio: per servire 100 g puliti servono
+  200 g acquistati. Per 10 piatti si consumano 2 kg, lasciandone 8.
+  Quantità inventate, senza proporre una resa standard del pollo.
+- Distinzione: scarto normale nella ricetta; spreco evitabile segnato a parte
+  e da ridurre. La differenza iniziale non dimostra da sola uno spreco.
+- Tolti tabella mensile, confronto monetario fra reale e teorico e dettagli
+  sul trattamento dei documenti. Le informazioni non necessarie sono state
+  eliminate, oltre a semplificare il vocabolario.
+- Esempio finale separato sul margine: prezzo senza IVA 12 euro, ingredienti
+  3 euro, margine 9 euro prima delle altre spese. Personale a 10 euro l'ora
+  solo come esempio fittizio, non come riferimento salariale.
+- Collegamenti interni: guida Excel, pagina Ristorazione e 2 CTA ai contatti,
+  con l'ultima alla fine del corpo. Il marquee collega la guida Excel.
+- Skill applicate: seo-content e unslop-seo, con priorità alle regole utente.
 
-## Fonti e perimetro delle affermazioni
+## Fonti
 
-- [myPOS, calcolo del food cost](https://www.mypos.com/it-it/blog/guida-imprese/come-calcolare-il-food-cost-di-un-ristorante): formula, coerenza di periodo,
-  scorte, ricavi alimentari e distinzione dagli altri costi del locale.
-- [Restaurant365, formula](https://www.restaurant365.com/blog/food-cost-equation-and-calculator/): riscontro della formula e delle definizioni di consumi e vendite.
-- [Restaurant365, documentazione reale/teorico](https://docs.restaurant365.com/docs/actual-vs-theoretical-analysis): confronto, criteri di costo e arrotondamenti.
-- [Restaurant365, verifica scostamenti](https://docs.restaurant365.com/docs/actual-vs-theoretical-analysis-troubleshooting-variances): errori di ricevimento e unità, ricette, porzioni e scarti.
-- Fonte delle affermazioni su Rush: `src/components/ristorazione/AvvioRisto.jsx`
-  e `src/components/Ristorazione.jsx`. Nessuna promessa di integrazione
-  universale o di riduzione garantita del food cost.
+- [Restaurant365, verifica delle differenze](https://docs.restaurant365.com/docs/actual-vs-theoretical-analysis-troubleshooting-variances): porzioni, ricette, scarti, errori di conteggio.
+- [Restaurant365, scarti nella ricetta](https://docs.restaurant365.com/doc/docs/purchased-item-record-recipes-tab): quantità e resa dell'ingrediente quando una parte viene scartata.
+- [Lightspeed, margine del piatto](https://www.lightspeedhq.com/blog/menu-engineering/): prezzo di vendita meno costo degli ingredienti, prima delle altre spese.
+- Consultata nella ricerca iniziale anche la [guida myPOS](https://www.mypos.com/it-it/blog/guida-imprese/come-calcolare-il-food-cost-di-un-ristorante). La formula mensile non è usata nella versione pubblicata.
+- Funzioni Rush: codice delle pagine Ristorazione e indicazioni dirette
+  dell'utente su pannello, fatture/DDT, ricette e cassa. Ricette salvate e
+  riusate, da aggiornare se cambiano ingredienti o dosi. Distinguere le
+  quantità previste dal conteggio fisico e registrare gli sprechi.
 
-Calcoli verificati: 900 + 2100 - 600 = 2400; 2400 / 8000 = 30%;
-2160 / 8000 = 27%; 2400 - 2160 = 240; 240 - 80 - 60 = 100.
-Le cifre sono didattiche. Le 3 immagini sono generate con IA: dichiarato nel
-testo pubblicato. Copertina a collage, distinta dalla foto della caffetteria
-con computer già presente nel blog per stile, ambientazione e soggetti.
+Le immagini sono generate con IA e le cifre sono didattiche: dichiarato nel
+corpo dell'articolo. Copertina a collage, distinta dalla foto con computer
+presente nella guida Excel per stile, ambientazione e soggetti.
 
 ## Immagini e prompt
 
@@ -81,41 +83,20 @@ Use case: illustration-story. Asset: square editorial illustration for an Italia
 
 ## Verifica editoriale
 
-- First 40 words: definizione del food cost con parole comuni e indicazione
-  di acquisti, scorte e porzioni da controllare.
-- Headings: 6 H2 numerati in sentence case; 5 H3 fra margine, personale e
-  controllo delle differenze. Domande su calcolo, dati da registrare e Rush.
-- Grounding: formule riscontrate su fonti esterne, funzionalità Rush verificate
-  nel codice del sito. Nessun dato di cliente o risultato promesso.
+- First 40 words: definizione del food cost e rapporto fra dose scritta e
+  costo del piatto; introduzione del controllo delle quantità in cucina.
+- Headings: 5 H2 numerati, senza suddivisioni aggiunte per allungare il testo.
+- Grounding: fonti citate e dati del prodotto confermati. Nessun dato di
+  cliente, benchmark di scarto o risultato promesso.
 - Slop: controllo della skill unslop-seo sul file, 0 hits; revisione manuale
-  di frasi, esempi, ripetizioni e parole astratte. Nessun trattino lungo.
+  di frasi e sequenza dei concetti. Nessun trattino lungo.
+- CTA finale obbligatoria verificata dalla build per tutti gli articoli.
 
-## Verifica di pubblicazione
+## Verifiche della versione semplice
 
-- 35 test automatici superati; build statica completata. La build richiede
-  una CTA come ultimo blocco del corpo in ogni articolo.
-- Browser: 1440px e 390px in light e dark, 760px e 1024px in light;
-  controllati anche movimento ridotto e assenza di errori JavaScript.
-- Verificati copertina, immagini caricate, colori, tabella, alternanza dei
-  blocchi, indice H2/H3, CTA, condivisione e soglia del 40% del pulsante su.
-- Marquee verificato con i 2 contenuti reali: hover, pausa e apertura della
-  guida Excel; verificato il link di ritorno al nuovo contenuto.
-- Open Graph, Twitter Card grande e schema BlogPosting usano la copertina
-  del relativo contenuto. Rimosse le dimensioni fisse del favicon dai post.
-
-## Revisione richiesta il 10 dicembre 2026
-
-- Vocabolario comune, frasi brevi e spiegazione dei termini prima del loro
-  uso nei calcoli. Semplificate anche etichette, tabella e CTA.
-- Esempio del singolo piatto: prezzo senza IVA 12 euro, ingredienti 3 euro,
-  food cost 25%, margine sulle materie prime 9 euro prima delle altre spese.
-  Fonte della distinzione: [Lightspeed, menu engineering](https://www.lightspeedhq.com/blog/menu-engineering/).
-- Esempio del personale a 10 euro l'ora dichiarato fittizio: stesso costo
-  per la stessa ora di turno; ore e numero di persone possono cambiare.
-  Il personale è separato dagli ingredienti nel food cost.
-- Funzioni Rush sui DDT confermate direttamente dall'utente nella richiesta:
-  pannello di magazzino, confronto fatture/DDT per gli ingressi, ricette e
-  vendite di cassa per i consumi previsti. Ricette salvate all'avvio e
-  riusate, con aggiornamento quando cambiano ingredienti o dosi.
-- La CTA conclusiva segue anche la nota sulle immagini. La guida generale
-  conserva queste indicazioni per i contenuti successivi.
+- 35 test superati e build statica completata.
+- Browser a 1440 e 390 px nei temi chiaro e scuro, più 760 e 1024 px.
+- Verificati assenza della tabella, esempio in chilogrammi, CTA finale,
+  immagini, colori, indice, pulsante su al 40% e movimento ridotto.
+- Verificati anche hover e clic del marquee verso la guida Excel, metadati
+  della copertina e assenza di errori JavaScript.

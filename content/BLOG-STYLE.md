@@ -113,6 +113,20 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - Spiegare i concetti prima di usarli nei calcoli. Per formule e procedure,
   seguire l'ordine delle operazioni, mostrare cosa significa il risultato
   e accompagnare il lettore con lo stesso esempio fino alla fine.
+- Semplificare anche il ragionamento, non soltanto le parole. Partire da
+  una situazione riconoscibile, mostrare il problema e spiegare una causa
+  per volta. Evitare di aprire subito formule mensili, eccezioni contabili
+  e dettagli sui documenti quando basta confrontare quantità previste e reali.
+- Preferire un unico esempio concreto con numeri piccoli e unità chiare.
+  Riprenderlo fino alla soluzione. Ogni numero deve avere un significato
+  esplicito: una cella come `600 euro, si toglie` non spiega perché quel
+  valore entri nel conto. Togliere una tabella se richiede più spiegazioni
+  di una sequenza di frasi semplici.
+- Nella ristorazione, spiegare prima il confronto fra magazzino del programma
+  e prodotti contati in cucina. Poi verificare dosi, scarti e consumi non
+  segnati. Gli scarti normali di pulizia o preparazione vanno considerati
+  nelle quantità e nel costo della ricetta. Gli sprechi evitabili vanno
+  registrati a parte e ridotti; non nasconderli aumentando la dose standard.
 - Rileggere ad alta voce prima di pubblicare: riscrivere ogni passaggio che
   richiede una seconda lettura. Verificare anche titoli, intro, tabelle,
   etichette delle infografiche e CTA. Semplificare il linguaggio conservando

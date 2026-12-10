@@ -1821,6 +1821,9 @@ a.chip {
 .stock-graphic__counts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .stock-graphic__counts > div + div { padding-left: 32px; border-left: 1px solid var(--hairline-strong); }
 .stock-graphic__counts dt { font-size: 14px; }
+@media (max-width: 700px) {
+  .food-stock-gap .stock-graphic__counts dt { min-height: 3.4em; }
+}
 .stock-graphic__counts dd { margin: 8px 0 0; font-size: 56px; line-height: 1.1; letter-spacing: -0.04em; font-weight: 550; font-variant-numeric: tabular-nums; }
 .stock-graphic__counts dd span { font-size: 14px; letter-spacing: 0; font-weight: 400; }
 .reconcile-graphic__pair { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); align-items: stretch; margin-top: 32px; }
