@@ -8503,6 +8503,7 @@ textarea.input::-webkit-scrollbar {
 .hero-note-mobile-break { display: none; }
 @media (max-width: 720px) {
   .hero-note-break { display: block; }
+  .hero-note-break.hero-note-break--home { display: none; }
   .hero-note-mobile-break { display: block; }
 }
 
