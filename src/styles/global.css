@@ -1760,6 +1760,32 @@ a.chip {
 }
 .blog-article__body .graphic-context { margin: 12px 0 0; font-size: 14px; }
 .blog-article__body .article-concept__note { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--hairline-strong); font-size: 14px; line-height: 1.6; max-width: 65ch; }
+.cost-reconciliation .article-concept__intro { margin: 12px 0 0; font-size: 15px; line-height: 1.6; }
+.cost-reconciliation__total,
+.cost-reconciliation__open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+}
+.cost-reconciliation__total { margin-top: 28px; padding-block: 20px; border-block: 1px solid var(--hairline-strong); }
+.cost-reconciliation__total strong,
+.cost-reconciliation__open strong { font-size: 32px; font-weight: 650; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cost-reconciliation__ledger { margin: 0; }
+.cost-reconciliation__ledger > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--hairline); }
+.cost-reconciliation__ledger dt { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: baseline; font-size: 15px; }
+.cost-reconciliation__sign { color: var(--text); font-weight: 650; }
+.cost-reconciliation__ledger dd { margin: 0; font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cost-reconciliation__open { margin-top: 20px; padding: 18px; border: 2px dashed var(--accent); border-radius: 14px; background: var(--accent-soft); }
+@media (max-width: 700px) {
+  .cost-reconciliation__total,
+  .cost-reconciliation__open { gap: 12px; font-size: 14px; }
+  .cost-reconciliation__total strong,
+  .cost-reconciliation__open strong { font-size: 27px; }
+  .cost-reconciliation__ledger dt { font-size: 14px; grid-template-columns: 20px minmax(0, 1fr); }
+  .cost-reconciliation__ledger dd { font-size: 18px; }
+  .cost-reconciliation__open { padding: 14px; }
+}
 .stock-graphic__stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 190px;

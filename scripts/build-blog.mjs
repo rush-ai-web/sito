@@ -22,7 +22,7 @@ function absolutizePaths(html) {
     .replace(/url\(\.\/assets\//g, 'url(/assets/');
 }
 
-function setMeta(html, { title, description, canonical }) {
+function setMeta(html, { title, description, canonical, image }) {
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
   html = html.replace(/name="description"\s+content="[^"]*"/, `name="description" content="${description}"`);
   html = html.replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonical}" />`);
@@ -33,12 +33,31 @@ function setMeta(html, { title, description, canonical }) {
   html = html.replace(/property="og:url" content="[^"]*"/, `property="og:url" content="${canonical}"`);
   html = html.replace(/name="twitter:title" content="[^"]*"/, `name="twitter:title" content="${title}"`);
   html = html.replace(/name="twitter:description"\s+content="[^"]*"/, `name="twitter:description" content="${description}"`);
+  if (image) {
+    html = html.replace(/property="og:type" content="[^"]*"/, 'property="og:type" content="article"');
+    html = html.replace(/name="twitter:card" content="[^"]*"/, 'name="twitter:card" content="summary_large_image"');
+    const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const url = escape(image.url);
+    const alt = escape(image.alt);
+    const extension = new URL(image.url).pathname.split('.').at(-1).toLowerCase();
+    const type = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', avif: 'image/avif' }[extension];
+    html = html.replace(/property="og:image" content="[^"]*"/, `property="og:image" content="${url}"`);
+    html = html.replace(/property="og:image:secure_url" content="[^"]*"/, `property="og:image:secure_url" content="${url}"`);
+    html = html.replace(/property="og:image:alt" content="[^"]*"/, `property="og:image:alt" content="${alt}"`);
+    html = html.replace(/name="twitter:image" content="[^"]*"/, `name="twitter:image" content="${url}"`);
+    html = html.replace(/name="twitter:image:alt" content="[^"]*"/, `name="twitter:image:alt" content="${alt}"`);
+    // The template's logo dimensions do not describe an article cover.
+    html = html.replace(/\s*<meta property="og:image:(?:width|height)"[^>]*\/>/g, '');
+    html = type
+      ? html.replace(/property="og:image:type" content="[^"]*"/, `property="og:image:type" content="${type}"`)
+      : html.replace(/\s*<meta property="og:image:type"[^>]*\/>/g, '');
+  }
   if (title.length < 50 || title.length > 60) console.warn(`[blog] titolo fuori dal range 50-60 (${title.length}): "${title}"`);
   if (description.length < 50 || description.length > 135) console.warn(`[blog] description fuori dal range 50-135 (${description.length}): "${description}"`);
   return html;
 }
 
-async function renderPage({ data, title, description, canonical, outPath, server }) {
+async function renderPage({ data, title, description, canonical, image, outPath, server }) {
   const { renderBlog } = await server.ssrLoadModule('/src/render-blog.jsx');
   const { html, schema } = renderBlog(data);
 
@@ -48,7 +67,7 @@ async function renderPage({ data, title, description, canonical, outPath, server
   }
 
   let document = await readFile(TEMPLATE_PATH, 'utf8');
-  document = setMeta(document, { title, description, canonical });
+  document = setMeta(document, { title, description, canonical, image });
   document = document.replace('<div id="root"></div>', `<div id="root" data-prerender>${html}</div>`);
   // L'hash dei loghi va assegnato (sul placeholder "/nome.ext" assoluto)
   // prima di assolutizzare gli altri percorsi, altrimenti non trova più
@@ -90,6 +109,7 @@ try {
         title: post.title.length <= 60 ? post.title : `${post.title.slice(0, 57)}...`,
         description: post.excerpt,
         canonical: `${BASE}/blog/${post.slug}`,
+        image: post.image ? { url: new URL(post.image, BASE).href, alt: post.imageAlt || post.title } : null,
         outPath: `docs/blog/${post.slug}.html`,
         server,
       });

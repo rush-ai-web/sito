@@ -154,6 +154,14 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Sequenza di foto e testo
 
+- Ogni nuova copertina deve distinguersi da tutte quelle già pubblicate per
+  stile visivo, ambientazione e riferimenti o soggetti. Prima di generarla,
+  confrontare le copertine esistenti: non riusare la stessa scena con prodotti
+  diversi, lo stesso computer sul banco o una composizione equivalente.
+  Il soggetto deve restare pertinente al problema trattato nell'articolo.
+- Usare la copertina del singolo articolo anche in Open Graph, Twitter Card
+  e nello schema BlogPosting. Non lasciare il favicon o le dimensioni del
+  logo nei metadati delle copertine. L'alt deve descrivere la scena.
 - La copertina nella pagina di ogni articolo è alta esattamente `450px`
   su desktop e tablet (oltre `760px` di viewport), con la larghezza attuale.
   Usare `height: 450px` e `object-fit: cover`, senza minimi a 500px.

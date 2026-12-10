@@ -18,7 +18,7 @@ function postSchema(post) {
         '@id': `${url}#article`,
         headline: post.title,
         description: post.excerpt,
-        image: `${BASE}/favicon.png`,
+        image: post.image ? new URL(post.image, BASE).href : `${BASE}/favicon.png`,
         url,
         datePublished: post.date,
         dateModified: post.dateModified || post.date,
