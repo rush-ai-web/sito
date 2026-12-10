@@ -4551,7 +4551,7 @@ html.mobile-keyboard-open .tsw {
 
 .back-to-top {
   position: fixed;
-  left: 22px;
+  right: 22px;
   bottom: 85px;
   z-index: 55;
   display: inline-flex;
