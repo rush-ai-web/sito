@@ -55,7 +55,7 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
   della finestra su desktop. Con più spazio, l'indice si sposta verso il bordo
   sinistro; su tablet/mobile torna nel flusso della pagina.
 - Indice fisso e icone di condivisione scompaiono insieme quando si raggiunge
-  la fine dell'articolo, prima di "La prossima buona idea". Restano nascosti anche nel
+  la fine dell'articolo, prima di "Potrebbe interessarti anche". Restano nascosti anche nel
   footer e ricompaiono tornando al testo. Verificare anche salti diretti a fondo
   pagina, ridimensionamento e tastiera. L'indice inline mobile non deve cambiare
   altezza quando si nascondono i rail desktop.
@@ -65,7 +65,7 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - Ordine delle icone su tutti i dispositivi: copia link, WhatsApp, LinkedIn,
   Facebook, Instagram. Definire l'ordine nel componente condiviso, non nel CSS.
 - Solo su mobile (fino a `760px`), mostrare le icone alla fine del testo e delle
-  CTA, prima di "La prossima buona idea", con la scritta `Condividi questo articolo:`
+  CTA, prima di "Potrebbe interessarti anche", con la scritta `Condividi questo articolo:`
   sopra. Non mostrare un secondo gruppo sotto la copertina.
 - Su tablet conservare il gruppo inline sotto la copertina e su desktop ampio
   il rail laterale, con la stessa sequenza. Non aggiungere l'etichetta mobile
@@ -76,8 +76,8 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
   WhatsApp`, `Condividi su LinkedIn`, `Condividi su Facebook`, `Condividi su
   Instagram`. Riutilizzare i nomi accessibili dei controlli, mantenere il
   contrasto nei due temi e rispettare la preferenza di movimento ridotto.
-- La sezione finale delle letture consigliate si intitola `La prossima buona
-  idea`. Evitare titoli generici come `Altri articoli` e la parola `articolo`
+- La sezione finale delle letture consigliate si intitola `Potrebbe interessarti
+  anche`. Evitare titoli generici come `Altri articoli` e la parola `articolo`
   nel titolo di questa sezione. Applicare il titolo al componente condiviso.
 
 ## Scrittura e revisione SEO
