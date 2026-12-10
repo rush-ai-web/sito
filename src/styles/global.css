@@ -6821,7 +6821,7 @@ textarea.input::-webkit-scrollbar {
 /* ============================================================
    Confronto - colonne dei nomi (dal nome in giù) separate dalla
    tabella delle voci (che parte dalla prima voce). In alto a
-   sinistra: niente. Rush = bordo accento, gli altri = bordo scuro.
+   sinistra: niente. Le colonne condividono lo stesso bordo.
    ============================================================ */
 .cf-wrap {
   margin-top: var(--s-sec);
@@ -6860,17 +6860,14 @@ textarea.input::-webkit-scrollbar {
   z-index: 1;
 }
 
-.cf-col-deco--other {
+.cf-col-deco--other,
+.cf-col-deco--rush {
   border: 1.5px solid var(--text);
 }
 
 .cf-col-deco--rush {
   grid-column: 2;
   background: var(--accent);
-  border: 2px solid var(--accent);
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent),
-    0 18px 44px -16px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 /* tabella delle voci: fascia dietro le colonne.
@@ -6917,13 +6914,13 @@ textarea.input::-webkit-scrollbar {
   height: 22px;
   width: auto;
   display: block;
-  filter: brightness(0);
+  filter: brightness(0) invert(1);
 }
 
 .cf-rush-logo__img--d { display: none; }
 :root[data-theme='dark'] .cf-rush-logo__img--l { display: none; }
 :root[data-theme='dark'] .cf-rush-logo__img--d { display: block; }
-:root[data-theme='dark'] .cf-rush-logo__img { filter: brightness(0) invert(1); }
+:root[data-theme='dark'] .cf-rush-logo__img { filter: brightness(0); }
 
 /* celle dati - sopra i box, con linea orizzontale di divisione */
 .cf-cell {
@@ -6986,12 +6983,12 @@ textarea.input::-webkit-scrollbar {
 }
 
 .cf-icon--rush {
-  background: #000;
-  color: #fff;
-}
-:root[data-theme='dark'] .cf-icon--rush {
   background: #fff;
   color: #000;
+}
+:root[data-theme='dark'] .cf-icon--rush {
+  background: #000;
+  color: #fff;
 }
 
 .cf-icon--no {
@@ -7042,11 +7039,6 @@ textarea.input::-webkit-scrollbar {
     height: calc(100% + 14px);
   }
   .cf-col-deco { border-radius: 12px; }
-  .cf-col-deco--rush {
-    box-shadow:
-      0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent),
-      0 10px 26px -12px color-mix(in srgb, var(--accent) 40%, transparent);
-  }
   .cf-hcell {
     min-height: 46px;
     font-size: 9.5px;
