@@ -112,6 +112,12 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Sequenza di foto e testo
 
+- La copertina nella pagina di ogni articolo deve essere alta almeno `500px`
+  a tutte le larghezze e in entrambi i temi, mantenendo la larghezza del
+  contenitore attuale. Usare `min-height: 500px` e `object-fit: cover`;
+  non introdurre varianti compatte che scendano sotto questo limite.
+  Verificare che il soggetto resti riconoscibile anche nel ritaglio mobile.
+  Le anteprime nelle card del blog mantengono le proprie proporzioni.
 - Il primo blocco affiancato ha testo a sinistra e foto a destra. Il successivo
   ha foto a sinistra e testo a destra. Continuare alternando: mai iniziare con
   foto a sinistra né ripetere la stessa disposizione nei blocchi successivi.

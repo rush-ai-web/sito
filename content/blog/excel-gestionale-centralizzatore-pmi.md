@@ -1,7 +1,7 @@
 ---
 title: "Alternative a Excel per la tua PMI: 3 opzioni a confronto"
 date: "2026-12-05"
-dateModified: "2026-12-09"
+dateModified: "2026-12-10"
 excerpt: "Excel, ERP o programmi collegati: scopri cosa cambia nel lavoro di ogni giorno e come scegliere."
 intro: "Excel funziona ancora per la tua attività? Vediamo 3 modi per gestire dati e operazioni quando i fogli iniziano a stare stretti."
 ctas:
@@ -12,9 +12,8 @@ ctas:
 sector: "generale"
 cluster: "cluster-excel"
 keyword: "alternativa a excel gestione attivita"
-image: "/blog/excel-gestionale-caffe-v4.jpg"
-imageAlt: "Computer sul banco di una caffetteria con un foglio di calcolo delle scorte di caffè e altri prodotti"
-coverCompact: true
+image: "/blog/excel-gestionale-caffe-v5.jpg"
+imageAlt: "Computer sul banco di una caffetteria con un foglio delle scorte di caffè e scaffali del magazzino sullo sfondo"
 ---
 
 Se aggiornare Excel ti porta via sempre più tempo, puoi organizzare meglio i fogli, scegliere un gestionale ERP oppure collegare i programmi che già usi.

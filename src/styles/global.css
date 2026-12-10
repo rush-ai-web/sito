@@ -1298,14 +1298,11 @@ a.chip {
 }
 .blog-article__cover img {
   width: 100%;
+  min-height: 500px;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--r-card);
   display: block;
-}
-.blog-article__cover--compact img {
-  height: min(300px, 42vw);
-  aspect-ratio: auto;
 }
 .blog-article__cover-credit {
   margin-top: 6px;

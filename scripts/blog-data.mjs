@@ -117,7 +117,6 @@ export async function readAllPosts() {
         keyword: data.keyword || '',
         image: data.image || null,
         imageAlt: data.imageAlt || '',
-        coverCompact: data.coverCompact === true,
         imageCredit: data.imageCredit || null,
         imageCreditUrl: data.imageCreditUrl || null,
         imageLicense: data.imageLicense || 'CC BY 2.0',
