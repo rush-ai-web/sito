@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Sparkles } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useAnimationActivity } from '../lib/hooks';
 import { useReducedMotion } from '../lib/preferences';
 import { getResultsFrame } from '../lib/resultsTimeline';
@@ -51,12 +51,6 @@ export default function EsitiShowcase() {
       </div>
 
       <div className="results-demo__panel">
-        <div className="results-demo__panel-head">
-          <div className="results-demo__panel-title">
-            <span className="results-demo__panel-icon"><Sparkles size={16} aria-hidden="true" /></span>
-            <div><strong>Il lavoro, più chiaro</strong><span>Un esempio con Rush AI</span></div>
-          </div>
-        </div>
         <p className="results-demo__prompt">Cosa succede quando i tuoi strumenti lavorano insieme?</p>
         <ol className="results-demo__outcomes">
           {STEPS.map((step, index) => {
@@ -72,6 +66,7 @@ export default function EsitiShowcase() {
             );
           })}
         </ol>
+        <p className={`results-demo__conclusion${states.every((state) => state === 'done') ? ' is-visible' : ''}`}>Tutto quello che conta, in un unico posto.</p>
       </div>
     </div>
   );
