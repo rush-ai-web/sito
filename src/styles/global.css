@@ -1298,11 +1298,17 @@ a.chip {
 }
 .blog-article__cover img {
   width: 100%;
-  min-height: 500px;
-  aspect-ratio: 16 / 9;
+  height: 450px;
+  aspect-ratio: auto;
   object-fit: cover;
   border-radius: var(--r-card);
   display: block;
+}
+@media (max-width: 760px) {
+  .blog-article__cover img {
+    height: auto;
+    object-fit: contain;
+  }
 }
 .blog-article__cover-credit {
   margin-top: 6px;
@@ -1437,7 +1443,7 @@ a.chip {
 /* Rail fisso con le icone di condivisione, nel margine a destra del
    .wrap centrato: resta visibile mentre si scrolla, ma solo quando c'è
    spazio reale ai lati del contenuto (sotto soglia diventa la versione
-   inline, mostrata invece sotto la copertina). */
+   inline sotto la copertina su tablet, oppure a fine articolo su mobile). */
 .blog-article__share-rail {
   position: fixed;
   right: 32px;
@@ -1469,6 +1475,20 @@ a.chip {
   .blog-article__share.blog-article__share--inline {
     display: none;
   }
+}
+
+.blog-article__share-end {
+  display: none;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline-strong);
+}
+.blog-article__share-end > p { margin: 0 0 14px; font-weight: 600; }
+@media (max-width: 760px) {
+  .blog-article__headrow .blog-article__share--inline { display: none; }
+  .blog-article__share-end { display: block; }
+  .blog-article__share-end .blog-article__share-btn { width: 44px; height: 44px; }
+  .blog-article__share--bottom { gap: 12px; }
 }
 
 .blog-article__share {

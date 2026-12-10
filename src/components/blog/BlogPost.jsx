@@ -128,6 +128,10 @@ export default function BlogPost({ post }) {
                   )}
                 </nav>
               ) : null}
+              <div className="blog-article__share-end" role="group" aria-labelledby="article-share-label">
+                <p id="article-share-label">Condividi questo articolo:</p>
+                <ShareLinks url={shareUrl} title={post.title} className="blog-article__share--bottom" />
+              </div>
             </div>
           </div>
         </div>

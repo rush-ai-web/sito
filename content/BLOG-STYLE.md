@@ -51,6 +51,18 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
   pagina, ridimensionamento e tastiera. L'indice inline mobile non deve cambiare
   altezza quando si nascondono i rail desktop.
 
+## Condivisione degli articoli
+
+- Ordine delle icone su tutti i dispositivi: copia link, WhatsApp, LinkedIn,
+  Facebook, Instagram. Definire l'ordine nel componente condiviso, non nel CSS.
+- Solo su mobile (fino a `760px`), mostrare le icone alla fine del testo e delle
+  CTA, prima di "Altri articoli", con la scritta `Condividi questo articolo:`
+  sopra. Non mostrare un secondo gruppo sotto la copertina.
+- Su tablet conservare il gruppo inline sotto la copertina e su desktop ampio
+  il rail laterale, con la stessa sequenza. Non aggiungere l'etichetta mobile
+  a questi gruppi. Sul telefono usare bersagli di almeno `44px` e non creare
+  scorrimento orizzontale.
+
 ## Scrittura e revisione SEO
 
 - Usare parole comuni e frasi semplici, collegando i paragrafi con un filo
@@ -112,11 +124,12 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Sequenza di foto e testo
 
-- La copertina nella pagina di ogni articolo deve essere alta almeno `500px`
-  a tutte le larghezze e in entrambi i temi, mantenendo la larghezza del
-  contenitore attuale. Usare `min-height: 500px` e `object-fit: cover`;
-  non introdurre varianti compatte che scendano sotto questo limite.
-  Verificare che il soggetto resti riconoscibile anche nel ritaglio mobile.
+- La copertina nella pagina di ogni articolo è alta esattamente `450px`
+  su desktop e tablet (oltre `760px` di viewport), con la larghezza attuale.
+  Usare `height: 450px` e `object-fit: cover`, senza minimi a 500px.
+- Su mobile (fino a `760px`) mostrare sempre la copertina intera e a tutta
+  larghezza: `width: 100%`, `height: auto`, proporzioni originali e nessun
+  ritaglio. Questa eccezione prevale sull'altezza fissa desktop.
   Le anteprime nelle card del blog mantengono le proprie proporzioni.
 - Il primo blocco affiancato ha testo a sinistra e foto a destra. Il successivo
   ha foto a sinistra e testo a destra. Continuare alternando: mai iniziare con
