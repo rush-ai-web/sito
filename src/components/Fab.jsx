@@ -4,6 +4,7 @@ import { ArrowUp, Sparkles, X } from 'lucide-react';
 import { DUR, EASE_MODAL } from '../lib/motion';
 import { useHotkey, useIsMobile } from '../lib/hooks';
 import { watchBackToTop, watchArticleBackToTop } from '../lib/scrollControls';
+import { watchMobileScrollControls } from '../lib/mobileScrollControls';
 import { useThemeValue } from '../lib/hooks';
 
 /* stesso endpoint del form di contatto: /chat e /chat-summary vivono
@@ -137,6 +138,7 @@ export default function Fab({ page = 'home' }) {
 
   const set = useCallback((v) => setOpen(v), []);
   useHotkey(set);
+  useEffect(watchMobileScrollControls, []);
 
   useEffect(() => {
     const article = page === 'blog' && document.querySelector('.blog-article__body');

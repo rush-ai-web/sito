@@ -4531,6 +4531,24 @@ html.mobile-keyboard-open .tsw {
   pointer-events: none !important;
 }
 
+/* Su telefono lasciano spazio alla lettura mentre si scorre verso il basso. */
+@media (max-width: 720px) {
+  .fab, .tsw {
+    transition: opacity .24s var(--e-out), translate .28s var(--e-out), visibility 0s,
+      box-shadow .25s ease, border-color .25s ease, transform .15s ease;
+  }
+  html.mobile-controls-hidden :is(.fab, .tsw):not(:focus-visible) {
+    opacity: 0 !important;
+    translate: 0 18px;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .24s var(--e-out), translate .28s var(--e-out), visibility 0s linear .28s;
+  }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .fab, .tsw, html.mobile-controls-hidden :is(.fab, .tsw) { transition: none; }
+}
+
 .back-to-top {
   position: fixed;
   left: 22px;
