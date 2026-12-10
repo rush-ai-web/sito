@@ -1,0 +1,68 @@
+/* Testo della home: stesso colore in ogni sezione, senza toccare blog e ristorazione. */
+.home-page {
+  --home-ink: #000;
+  --home-surface: #fff;
+  --home-surface-alt: #f1f3f8;
+  --home-accent-surface: #becffa;
+  --text: #000;
+  --text-2: #000;
+  --text-3: #000;
+  color: var(--home-ink);
+}
+
+:root[data-theme='dark'] .home-page {
+  --home-ink: #fff;
+  --home-surface: #1b1b1d;
+  --home-surface-alt: #292b31;
+  --home-accent-surface: #304c91;
+  --text: #fff;
+  --text-2: #fff;
+  --text-3: #fff;
+}
+
+.home-page :is(h1, h2, h3, h4, h5, h6, p, a, button, label, input, textarea, select, option, li, strong, em, small, b, td, th),
+.home-page span:not(:has(> svg:only-child)),
+.home-page div:not(:has(> *)) {
+  color: var(--home-ink) !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Le superfici prima invertite seguono il tema, così il testo resta leggibile. */
+:root .home-page .nav {
+  --nav-bg: var(--home-surface);
+  --nav-ink: var(--home-ink);
+  --nav-muted: var(--home-ink);
+  --nav-line: color-mix(in srgb, var(--home-ink) 18%, transparent);
+}
+.home-page .nav__logo-img--on-dark { display: none; }
+.home-page .nav__logo-img--on-light { display: block; }
+:root[data-theme='dark'] .home-page .nav__logo-img--on-dark { display: block; }
+:root[data-theme='dark'] .home-page .nav__logo-img--on-light { display: none; }
+
+:root .home-page .contrast-card {
+  --surface: var(--home-surface);
+  --surface-top: var(--home-surface-alt);
+  --text: var(--home-ink);
+  --text-2: var(--home-ink);
+  --text-3: var(--home-ink);
+  --chip-bg: var(--home-surface-alt);
+  --chip-ink: var(--home-ink);
+  --hairline: color-mix(in srgb, var(--home-ink) 12%, transparent);
+  --hairline-strong: color-mix(in srgb, var(--home-ink) 24%, transparent);
+  background-color: var(--home-surface);
+}
+:root .home-page .prezzi2__card { background: var(--home-surface); border: 1px solid var(--hairline-strong); }
+:root .home-page .prezzi2__divider { background: color-mix(in srgb, var(--home-ink) 16%, transparent); }
+:root .home-page .prezzi2__card .prezzi-toggle { background: var(--home-surface-alt); border-color: var(--hairline-strong); }
+:root .home-page .prezzi2__card .prezzi-toggle__pill { background: var(--home-surface); }
+:root .home-page .fab { --fab-bg: var(--home-surface); --fab-ink: var(--home-ink); }
+
+/* I fondi blu sono schiariti o scuriti per mantenere contrasto con il testo. */
+.home-page :is(.hero__pill, .orbit-card.is-open, .btn--accent, .btn--primary, .chip--surface, .chip.is-active, .chat-panel__msg--user, .dash__navhi, .dash__ava, .faq-tab__bg, .segbar__pill, .prezzi-toggle__tag),
+:root .home-page .prezzi2__card .btn--primary {
+  background: var(--home-accent-surface);
+  border-color: transparent;
+}
+.home-page .chat-panel__msg--user { color: var(--home-ink); }
+.home-page .results-demo__node::before { background: var(--home-accent-surface); }
+.home-page .hero__line--accent { -webkit-text-fill-color: var(--home-ink); background: none; animation: none; }
