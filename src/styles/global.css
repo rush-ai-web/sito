@@ -9357,6 +9357,11 @@ body.risto-orange-page .hero__title {
   }
 }
 
+.blog-article__desktop-break { display: none; }
+@media (min-width: 761px) {
+  .blog-article__desktop-break { display: initial; }
+}
+
 .blog-article__intro {
   max-width: 860px;
   margin: 24px auto 0;

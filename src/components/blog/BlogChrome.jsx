@@ -42,7 +42,7 @@ const BLOG_FOOTER_COLUMNS = [
 export default function BlogChrome({ children }) {
   useEffect(releasePrerender, []);
   return (
-    <div className="site-shell is-visible">
+    <div className="site-shell is-visible" id="blog-top">
       <Nav links={BLOG_NAV_LINKS} homeHref="/" contactHref="/#contatti" contactLabel="Parliamone" />
       <main className="blog-main">{children}</main>
       <Fab page="blog" />

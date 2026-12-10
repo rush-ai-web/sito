@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Clock, Calendar } from 'lucide-react';
 import ArticleCta from './ArticleCta';
+import ArticleHeadlineText from './ArticleHeadlineText';
 import BlogChrome from './BlogChrome';
 import ReadingProgress from './ReadingProgress';
 import TableOfContents from './TableOfContents';
@@ -54,7 +55,7 @@ export default function BlogPost({ post }) {
               <span aria-hidden="true">/</span>
               <span aria-current="page">{post.title}</span>
             </nav>
-            <h1 className="blog-article__title">{post.title}</h1>
+            <h1 className="blog-article__title"><ArticleHeadlineText>{post.title}</ArticleHeadlineText></h1>
 
             <div className="blog-article__pills">
               <a className="chip chip--surface" href={`/blog/categoria/${sector.slug}/`}>
@@ -72,7 +73,7 @@ export default function BlogPost({ post }) {
               </span>
             </div>
 
-            <p className="blog-article__intro">{post.intro || post.excerpt}</p>
+            <p className="blog-article__intro"><ArticleHeadlineText>{post.intro || post.excerpt}</ArticleHeadlineText></p>
 
             {post.image ? (
               <div className="blog-article__cover">

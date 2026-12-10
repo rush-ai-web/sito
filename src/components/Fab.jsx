@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, Sparkles, X } from 'lucide-react';
 import { DUR, EASE_MODAL } from '../lib/motion';
 import { useHotkey, useIsMobile } from '../lib/hooks';
-import { watchBackToTop } from '../lib/scrollControls';
+import { watchBackToTop, watchArticleBackToTop } from '../lib/scrollControls';
 import { useThemeValue } from '../lib/hooks';
 
 /* stesso endpoint del form di contatto: /chat e /chat-summary vivono
@@ -138,7 +138,12 @@ export default function Fab({ page = 'home' }) {
   const set = useCallback((v) => setOpen(v), []);
   useHotkey(set);
 
-  useEffect(() => watchBackToTop(setShowBackToTop), []);
+  useEffect(() => {
+    const article = page === 'blog' && document.querySelector('.blog-article__body');
+    return article
+      ? watchArticleBackToTop(article, setShowBackToTop)
+      : watchBackToTop(setShowBackToTop);
+  }, [page]);
 
   /* Il problema di fondo su iOS: quando un input dentro un elemento fixed
      prende il focus, Safari SPOSTA la pagina per "portarlo in vista". Un
@@ -336,7 +341,7 @@ export default function Fab({ page = 'home' }) {
   return (
     <>
       <motion.a
-        href="#home"
+        href={page === 'blog' ? '#blog-top' : '#home'}
         className="back-to-top"
         initial={false}
         animate={showBackToTop

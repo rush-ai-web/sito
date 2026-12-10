@@ -36,6 +36,44 @@ export function watchNavWidth(onWidth) {
   return () => { listen(false); observer.disconnect(); probe.remove(); };
 }
 
+// Measure article geometry on layout changes, then let the browser report
+// threshold crossings, including instant jumps past the end of the article.
+export function watchArticleBackToTop(article, onChange) {
+  const probe = marker();
+  let observer;
+  let threshold = 0;
+  let previous;
+  const publish = visible => {
+    if (visible !== previous) { previous = visible; onChange(visible); }
+  };
+  const update = () => publish(window.scrollY >= threshold);
+  const measure = () => {
+    const rect = article.getBoundingClientRect();
+    const viewport = window.innerHeight;
+    // Same reading interval as ReadingProgress, excluding cover and related posts.
+    threshold = rect.top + window.scrollY + Math.max(0, rect.height - viewport) * 0.4;
+    update();
+    if (!window.IntersectionObserver) return;
+    probe.style.top = `${threshold + viewport}px`;
+    observer?.disconnect();
+    observer = new IntersectionObserver(([entry]) => publish(entry.isIntersecting), {
+      rootMargin: `${Math.ceil(document.documentElement.scrollHeight)}px 0px 0px`,
+    });
+    observer.observe(probe);
+  };
+  const resize = window.ResizeObserver ? new ResizeObserver(measure) : null;
+  resize?.observe(article);
+  resize?.observe(document.body);
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  if (!window.IntersectionObserver) window.addEventListener('scroll', update, { passive: true });
+  return () => {
+    observer?.disconnect(); resize?.disconnect(); probe.remove();
+    window.removeEventListener('resize', measure);
+    window.removeEventListener('scroll', update);
+  };
+}
+
 // The browser reports threshold crossings; there is no scroll handler and no
 // synchronous page measurement. Extend the observed area upwards by the page
 // height so an instant jump past the target still reports it as reached.

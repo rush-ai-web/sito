@@ -34,6 +34,15 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - Inserire `intro` nel frontmatter: testo specifico dell'articolo, tra titolo e
   copertina, con font, peso, stile e dimensione del corpo (17px / 1.7).
   Massimo due righe su desktop, senza troncamento; verificare nel browser.
+- Su desktop (oltre 760px), sia il titolo H1 sia il paragrafo introduttivo
+  devono andare a capo dopo ogni `?` o `:` se segue altro testo. Vale per
+  entrambi i segni in entrambi gli elementi. Su mobile il testo scorre
+  normalmente. Questi a capo obbligatori prevalgono sul limite di due righe.
+- Il pulsante "Torna su" compare al 40% della lettura del corpo dell'articolo,
+  con la stessa progressione della barra di lettura, su tutti i dispositivi.
+  Resta fisso e visibile da quel punto fino al fondo della pagina, inclusi
+  altri articoli e footer; tornando sopra il 40% si nasconde. Ricalcolare la
+  soglia quando cambiano dimensioni o impaginazione. Il clic torna alla testata.
 - Se si annunciano un numero preciso di alternative, passi o criteri, mostrarli
   in un elenco numerato. Non comprimerli in una frase separata da virgole.
 - Numerare gli H2 in ordine (`1.`, `2.`, ecc.). Quando l'articolo confronta tre
