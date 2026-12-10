@@ -7051,6 +7051,14 @@ textarea.input::-webkit-scrollbar {
   .results-demo__node strong { font-size: 11px; }
   .results-demo__node span { font-size: 10px; }
 }
+@media (max-width: 720px) {
+  .results-demo__node { width: 39%; padding-inline: 3px; }
+  .results-demo__node span { font-size: clamp(8px, 3vw, 10px); white-space: nowrap; }
+}
+@media (max-width: 300px) {
+  .results-demo__node { padding-inline: 2px; }
+  .results-demo__node span { font-size: 8px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .results-demo__node, .results-demo__node::before, .results-demo__node span, .results-demo__ring-progress, .results-demo__outcome, .results-demo__outcome::before, .results-demo__conclusion { transition: none; }
   .results-demo__outcome.is-loading .results-demo__status { animation: none; }
