@@ -6911,7 +6911,7 @@ textarea.input::-webkit-scrollbar {
   color: var(--text);
   text-align: center;
   box-shadow: var(--sh-1);
-  transition: transform var(--d-pop) var(--e-lift);
+  transition: color 1.1s var(--e-lift);
 }
 .results-demo__node::before {
   content: '';
@@ -6921,10 +6921,10 @@ textarea.input::-webkit-scrollbar {
   border-radius: inherit;
   background: var(--accent);
   opacity: 0;
-  transition: opacity var(--d-pop) var(--e-lift);
+  transition: opacity 1.1s var(--e-lift);
 }
 .results-demo__node strong { font-size: clamp(13px, 1.3vw, 17px); line-height: 1.2; }
-.results-demo__node span { font-size: clamp(10px, 1vw, 12px); line-height: 1.25; color: var(--text-2); }
+.results-demo__node span { font-size: clamp(10px, 1vw, 12px); line-height: 1.25; color: var(--text-2); transition: color 1.1s var(--e-lift); }
 .results-demo__node.is-active { color: #fff; }
 .results-demo__node.is-active::before { opacity: 1; }
 .results-demo__node.is-active span { color: #fff; }
@@ -6937,7 +6937,8 @@ textarea.input::-webkit-scrollbar {
 .results-demo__panel {
   position: relative;
   min-width: 0;
-  height: 100%;
+  height: auto;
+  align-self: center;
   display: flex;
   flex-direction: column;
   padding: clamp(24px, 3vw, 36px);
@@ -7005,11 +7006,11 @@ textarea.input::-webkit-scrollbar {
   margin: 12px 0 0;
   padding-top: 16px;
   border-top: 1px solid var(--hairline-strong);
-  color: var(--accent-text);
+  color: var(--text);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
-  opacity: 0;
+  opacity: .25;
   transition: opacity .55s var(--e-lift);
 }
 .results-demo__conclusion.is-visible { opacity: 1; }
@@ -7027,7 +7028,7 @@ textarea.input::-webkit-scrollbar {
   .results-demo__node span { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .results-demo__node, .results-demo__node::before, .results-demo__ring-progress, .results-demo__outcome, .results-demo__outcome::before, .results-demo__conclusion { transition: none; }
+  .results-demo__node, .results-demo__node::before, .results-demo__node span, .results-demo__ring-progress, .results-demo__outcome, .results-demo__outcome::before, .results-demo__conclusion { transition: none; }
   .results-demo__outcome.is-loading .results-demo__status { animation: none; }
 }
 
