@@ -6825,6 +6825,9 @@ textarea.input::-webkit-scrollbar {
    ============================================================ */
 /* Risultati: ciclo sincronizzato tra orbita e lista. */
 .results-demo {
+  --results-background: #181b23;
+  --results-pattern: rgba(255, 255, 255, .22);
+  --results-ring: rgba(255, 255, 255, .8);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -6835,10 +6838,12 @@ textarea.input::-webkit-scrollbar {
   padding: clamp(28px, 4.5vw, 56px);
   border: 1px solid var(--hairline-strong);
   border-radius: var(--r-lg);
-  background:
-    radial-gradient(ellipse at 18% 25%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 60%),
-    radial-gradient(ellipse at 86% 85%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 56%),
-    var(--surface);
+  background-color: var(--results-background);
+}
+:root[data-theme='dark'] .results-demo {
+  --results-background: #eef0f4;
+  --results-pattern: rgba(24, 27, 35, .22);
+  --results-ring: rgba(24, 27, 35, .72);
 }
 .results-demo::before {
   content: '';
@@ -6846,9 +6851,10 @@ textarea.input::-webkit-scrollbar {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: var(--grain-img);
-  background-size: 240px 240px;
-  opacity: .16;
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - .5px), var(--results-pattern) calc(50% - .5px), var(--results-pattern) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(-45deg, transparent calc(50% - .5px), var(--results-pattern) calc(50% - .5px), var(--results-pattern) calc(50% + .5px), transparent calc(50% + .5px));
+  background-size: 38px 38px;
 }
 .results-demo__orbit {
   position: relative;
@@ -6867,7 +6873,7 @@ textarea.input::-webkit-scrollbar {
   transform: rotate(-90deg);
 }
 .results-demo__ring-base, .results-demo__ring-progress { fill: none; stroke-width: .8; }
-.results-demo__ring-base { stroke: color-mix(in srgb, var(--text) 45%, transparent); stroke-dasharray: 1 1.8; stroke-linecap: round; }
+.results-demo__ring-base { stroke: var(--results-ring); stroke-dasharray: 1 1.8; stroke-linecap: round; }
 .results-demo__ring-progress { stroke: var(--accent); stroke-width: 1.1; stroke-dasharray: 100; stroke-linecap: round; transition: stroke-dashoffset 1.1s var(--e-lift); }
 .results-demo__core {
   position: absolute;
