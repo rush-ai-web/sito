@@ -43,7 +43,7 @@ difficoltà keyword o dati Search Console; non sono stati inventati.
 - Esempio iniziale sul margine: prezzo senza IVA 12 euro, ingredienti
   3 euro, margine 9 euro prima delle altre spese. Personale a 10 euro l'ora
   solo come esempio fittizio, non come riferimento salariale.
-- Collegamenti interni: guida Excel, pagina Ristorazione e 2 CTA ai contatti,
+- Collegamenti interni: guida Excel, pagina Ristorazione e 2 CTA al servizio,
   con l'ultima alla fine del corpo. Il marquee collega la guida Excel.
 - Skill applicate: seo-content e unslop-seo, con priorità alle regole utente.
 
@@ -103,3 +103,18 @@ Use case: illustration-story. Asset: square editorial illustration for an Italia
   immagini, colori, indice, pulsante su al 40% e movimento ridotto.
 - Verificati anche hover e clic del marquee verso la guida Excel, metadati
   della copertina e assenza di errori JavaScript.
+
+## CTA del servizio Ristorazione
+
+- Variante applicata dal settore nel componente condiviso: classe
+  `risto-orange`, stesso accento `#ff642f` della pagina del servizio.
+- Sfondo e bordo animato arancioni; pulsanti con hover condiviso del sito,
+  etichetta `Scopri il servizio` e destinazione `/ristorazione`.
+- Le CTA degli altri settori mantengono stile e destinazione ai contatti.
+- Richiamo al servizio inserito nel paragrafo sui dati utili al food cost.
+  Titolo della sezione senza il marchio, evitando ulteriori inviti nel testo.
+- Colore confrontato con lo stile calcolato della pagina pubblica del
+  servizio. Browser a 1440, 390 e 320 px in light e dark: verificati i 2 link
+  al servizio, hover, CTA finale, assenza di overflow e movimento ridotto.
+- Clic verificato sulla pagina del servizio; controllo separato della guida
+  Excel, che mantiene le CTA blu con destinazione ai contatti.

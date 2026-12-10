@@ -6,9 +6,9 @@ excerpt: "Food cost ristorante: come controllare ingredienti, porzioni e sprechi
 intro: "Il food cost aumenta? Partiamo dal costo dei piatti e vediamo cosa controllare tra cucina e magazzino."
 ctas:
   - question: "Sai quanto ti resta da ogni piatto?"
-    text: "Rush usa ricette e prezzi di acquisto per mostrarti il costo degli ingredienti e il margine del piatto. Partiamo dai dati del tuo menu."
+    text: "Con Rush per la ristorazione confronti il costo delle ricette con il prezzo di vendita. Puoi controllare il margine prima delle altre spese."
   - question: "Il tuo magazzino torna con le vendite della cassa?"
-    text: "Ti mostriamo come Rush riunisce acquisti, ricette e vendite in un pannello. Verifichiamo i collegamenti disponibili per il tuo locale."
+    text: "Rush per la ristorazione collega acquisti, ricette e vendite. Puoi confrontare le quantità previste con quelle che conti in cucina."
 sector: "ristorazione"
 cluster: "controllo-food-cost"
 keyword: "food cost ristorante"
@@ -101,9 +101,9 @@ La [guida Restaurant365 al controllo delle differenze](https://docs.restaurant36
 
 Per confrontare i dati, scegli lo stesso momento: per esempio, la fine del servizio. Contare il frigorifero e continuare a registrare vendite o consegne mentre fai il confronto può creare altre differenze.
 
-## 5. Come Rush collega acquisti, ricette e vendite
+## 5. Come collegare acquisti, ricette e vendite
 
-Con Rush puoi vedere in un pannello la situazione del magazzino e i dati che la alimentano. L'obiettivo è sapere cosa è entrato nel locale, cosa risulta usato e quali quantità controllare in cucina.
+Quando controlli il food cost, ti servono sia le vendite sia gli acquisti. [Rush per la ristorazione](/ristorazione) mette questi dati accanto alle ricette e alle quantità previste in magazzino.
 
 Il collegamento si basa su questi passaggi:
 
@@ -128,7 +128,7 @@ Poi il programma può usare quel dato come punto di partenza. Se la quantità in
 </div>
 </div>
 
-Prima di attivare [Rush per la ristorazione](/ristorazione), verifichiamo quali programmi si possono collegare e quali dati sono disponibili. Controlliamo anche prodotti, ricette e quantità presenti, così il lavoro parte da informazioni che puoi verificare.
+Prima di attivare i collegamenti, verifichiamo quali dati sono disponibili nei programmi del locale. Controlliamo anche prodotti, ricette e quantità presenti, così il lavoro parte da informazioni che puoi verificare.
 
 Se oggi raccogli questi dati in un foglio, puoi leggere anche il confronto sulle [alternative a Excel per gestire l'attività](/blog/excel-gestionale-centralizzatore-pmi). Per valutare un collegamento, porta una ricetta e i relativi dati di vendita: la dimostrazione dovrebbe mostrarti come diventano consumi e costi.
 

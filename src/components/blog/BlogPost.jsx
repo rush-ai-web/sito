@@ -105,7 +105,7 @@ export default function BlogPost({ post }) {
                 {post.bodyHtml.split(/<!-- rush:cta:(\d+) -->/).map((part, index) => {
                   if (index % 2 === 0) return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
                   const cta = post.ctas?.[Number(part)];
-                  return cta ? <ArticleCta key={index} {...cta} /> : null;
+                  return cta ? <ArticleCta key={index} {...cta} sector={post.sector} /> : null;
                 })}
               </div>
 

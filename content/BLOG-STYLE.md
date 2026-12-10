@@ -165,6 +165,11 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - Spiegare Rush attraverso il lavoro concreto: quali dati riceve, come li
   confronta, cosa vede l'utente nel pannello e quali controlli deve ancora
   fare. Collegare ogni funzione al problema appena spiegato.
+- Negli articoli di ristorazione, inserire un richiamo naturale al servizio
+  Rush per la ristorazione e collegarlo a `/ristorazione`. Descrivere la
+  funzione nel punto in cui aiuta il lettore, con poche menzioni pertinenti.
+  Evitare titoli pubblicitari, ripetizioni del marchio e inviti commerciali
+  distribuiti in ogni sezione; concentrare gli inviti espliciti nelle CTA.
 - Si possono usare domande dirette come `Sai quanto ti resta da ogni piatto?`
   per far riconoscere un problema. Dare subito una spiegazione concreta e
   corretta, senza promesse esagerate o domande lasciate senza risposta.
@@ -217,10 +222,17 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - Usare uno sfondo con l'accento Rush e un'illuminazione leggera del bordo in
   loop. Animare soltanto l'opacità della luce, sospendendola fuori vista e a
   pagina nascosta; rispettare `prefers-reduced-motion`.
+- Per tutti gli articoli con `sector: ristorazione`, usare nelle CTA lo scope
+  `.risto-orange` e i token originali del servizio, con accento `#ff642f`.
+  Sfondo e bordo animato seguono l'arancione nei due temi. Applicare questa
+  variante dal settore nel componente condiviso, senza dipendere da campi
+  aggiunti a mano nelle singole CTA.
 - Il cerchio del marchio è nero in light e bianco in dark. Usare le immagini
   originali `rush-mark-on-dark.png` e `rush-mark.png`: **la riga blu deve restare
   blu**. Non applicare filtri di inversione, desaturazione o monocromia al logo.
-- Il pulsante porta a `/#contatti` e usa le stesse classi, badge, freccia,
+- Negli articoli di ristorazione, tutti i pulsanti delle CTA dicono `Scopri il
+  servizio` e portano sempre a `/ristorazione`, per scoprire il servizio.
+  Negli altri articoli il pulsante porta a `/#contatti`. Usare le stesse classi, badge, freccia,
   proporzioni e comportamento hover dei pulsanti della home (`btn--hero`).
   Non ricostruire una variante visivamente simile con un hover diverso.
 
