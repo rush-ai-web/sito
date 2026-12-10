@@ -97,6 +97,26 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 - Usare parole comuni e frasi semplici, collegando i paragrafi con un filo
   logico facile da seguire. Spiegare i termini tecnici quando servono.
+- Scrivere per chi gestisce un'attività e può non conoscere il tema. Il testo
+  deve scorrere alla prima lettura, senza costringere a rileggere una frase
+  per capire a cosa si riferisce o quale passaggio manca.
+- Sviluppare un'idea per frase. Preferire frasi di circa 10-20 parole, senza
+  trasformare il limite in una regola meccanica. Dividere quelle con più
+  subordinate, incisi o istruzioni; collegarle in modo naturale.
+- Preferire verbi concreti e parole quotidiane: `differenza` invece di
+  `scostamento`, `motivo` invece di `causale`, `calcolare il valore` invece
+  di `valorizzare`, `cosa comprende` invece di `perimetro`. Non sostituire
+  parole semplici con sinonimi più formali per evitare ripetizioni.
+- Usare un termine tecnico solo se necessario e spiegarlo subito con parole
+  comuni o un esempio. Conservare i termini utili alla ricerca, come
+  `food cost teorico`, senza dare per scontato che il lettore li conosca.
+- Spiegare i concetti prima di usarli nei calcoli. Per formule e procedure,
+  seguire l'ordine delle operazioni, mostrare cosa significa il risultato
+  e accompagnare il lettore con lo stesso esempio fino alla fine.
+- Rileggere ad alta voce prima di pubblicare: riscrivere ogni passaggio che
+  richiede una seconda lettura. Verificare anche titoli, intro, tabelle,
+  etichette delle infografiche e CTA. Semplificare il linguaggio conservando
+  condizioni, limiti e informazioni necessarie per capire correttamente.
 - Citare Rush con moderazione, solo dove è pertinente al problema discusso.
   Integrare vantaggi e limiti nel ragionamento, senza ripetere il marchio o
   trasformare l'articolo in una presentazione commerciale.
@@ -114,6 +134,31 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - Per il controllo editoriale usare `.claude/skills/unslop-seo/SKILL.md`.
   Consultare le skill SEO per struttura e intento di ricerca, evitando di
   gonfiare il testo per raggiungere conteggi di parole o parole chiave.
+- Partire da query e dubbi cercati davvero dagli utenti, verificandoli con
+  suggerimenti di ricerca, risultati e dati disponibili. Conservare le prove
+  della ricerca; non inventare volumi. Il testo deve rispondere alla domanda,
+  spiegare il problema e i concetti con parole semplici e mostrare come Rush
+  può aiutare nel caso descritto.
+- Spiegare Rush attraverso il lavoro concreto: quali dati riceve, come li
+  confronta, cosa vede l'utente nel pannello e quali controlli deve ancora
+  fare. Collegare ogni funzione al problema appena spiegato.
+- Si possono usare domande dirette come `Sai quanto ti resta da ogni piatto?`
+  per far riconoscere un problema. Dare subito una spiegazione concreta e
+  corretta, senza promesse esagerate o domande lasciate senza risposta.
+- Negli articoli sulla ristorazione, distinguere food cost, margine sulle
+  materie prime e guadagno finale. Il food cost comprende gli ingredienti;
+  il prezzo meno gli ingredienti dà un margine prima di personale e altre
+  spese. Non sommare personale, affitto o bollette al food cost.
+- Per spiegare il personale, si può usare un costo orario inventato e
+  dichiarato: durante la stessa ora di turno il costo non dipende dai piatti
+  serviti. Non dire che il personale è sempre un costo fisso: ore e organico
+  possono cambiare. Separare gli indicatori e poi valutare le spese complessive.
+- Meccanismo Rush nella ristorazione, confermato dall'utente: il pannello
+  riunisce il magazzino; fatture e DDT alimentano i dati di merce in entrata;
+  vendite della cassa e ricette permettono di calcolare gli ingredienti in
+  uscita. Le ricette si impostano all'avvio e si riusano per ogni vendita;
+  vanno aggiornate se cambiano ingredienti o dosi. Distinguere le quantità
+  previste dal programma da quelle contate in cucina, inclusi scarti e resi.
 - Verificare le affermazioni su Rush nei componenti del sito e nelle fonti
   aziendali disponibili. Citare i limiti delle integrazioni e le attività da
   preventivare; non promettere che un collegamento renda corretta ogni giacenza.
@@ -139,6 +184,10 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 - Almeno due CTA in ogni articolo, ciascuna con una domanda pertinente e un
   breve paragrafo relativo al punto in cui viene inserita.
+- Una CTA deve essere sempre l'ultimo blocco del corpo dell'articolo, dopo
+  conclusione, note e fonti. Le altre possono stare in punti pertinenti del
+  testo. Condivisione e letture consigliate restano fuori dal corpo. La build
+  deve impedire di pubblicare contenuti privi di CTA finale.
 - Nel frontmatter definire `ctas`, con `question` e `text`. Nel Markdown inserire
   `<!-- rush:cta:0 -->`, `<!-- rush:cta:1 -->`, ecc. una volta ciascuno, fuori
   da blocchi HTML aperti. Il componente condiviso è `ArticleCta.jsx`.

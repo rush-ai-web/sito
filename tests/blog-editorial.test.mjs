@@ -1,7 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readAllPosts, parseMarkdown } from '../scripts/blog-data.mjs';
-import { validateArticleCopy, validateArticleLayout, validateArticleMetadata } from '../scripts/article-rules.mjs';
+import { validateArticleCopy, validateArticleLayout, validateArticleMetadata, validateFinalArticleCta } from '../scripts/article-rules.mjs';
+
+test('articles end with a CTA, including after any publication notes', () => {
+  assert.doesNotThrow(() => validateFinalArticleCta('Testo.\n\n*Nota sulle immagini.*\n\n<!-- rush:cta:1 -->\n'));
+  assert.throws(() => validateFinalArticleCta('Testo.\n\n<!-- rush:cta:1 -->\n\nAltro testo.'), /ultimo blocco/);
+  assert.throws(() => validateFinalArticleCta('Solo testo.'), /ultimo blocco/);
+});
 
 test('article title limit accepts the reference title and rejects one additional character', () => {
   const data = { title: 'Alternative a Excel per la tua PMI: 3 opzioni a confronto', sector: 'gestione-aziendale' };
@@ -24,6 +30,7 @@ test('published articles include contextual CTA placements and concept diagrams'
   for (const post of posts) {
     assert.ok(post.intro.length > 0 && post.intro.length <= 160, post.slug);
     assert.ok(post.ctas.length >= 2, post.slug);
+    assert.match(post.bodyHtml.trimEnd(), /<!-- rush:cta:\d+ -->$/, post.slug);
     const parts = post.bodyHtml.split(/<!-- rush:cta:(\d+) -->/);
     const used = parts.filter((_, index) => index % 2 === 1).map(Number);
     assert.deepEqual(used, post.ctas.map((_, index) => index), post.slug);

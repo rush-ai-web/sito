@@ -2,6 +2,12 @@ import { SECTORS } from '../src/lib/sectors.js';
 
 export const MAX_ARTICLE_TITLE_LENGTH = 57;
 
+export function validateFinalArticleCta(source, label = 'articolo') {
+  if (!/<!--\s*rush:cta:\d+\s*-->\s*$/.test(source)) {
+    throw new Error(`${label}: una CTA deve essere l'ultimo blocco del corpo dell'articolo`);
+  }
+}
+
 export function validateArticleMetadata(data, label = 'articolo') {
   if (typeof data.title !== 'string' || !data.title.trim()
     || [...data.title].length > MAX_ARTICLE_TITLE_LENGTH) {

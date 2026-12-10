@@ -81,10 +81,10 @@ Use case: illustration-story. Asset: square editorial illustration for an Italia
 
 ## Verifica editoriale
 
-- First 40 words: risposta diretta sul confronto fra consumi da inventario e
-  costo delle ricette vendute nello stesso periodo.
-- Headings: 6 H2 numerati in sentence case; 3 H3 sotto il controllo degli
-  scostamenti. Domande su calcolo, dati da registrare e verifica operativa.
+- First 40 words: definizione del food cost con parole comuni e indicazione
+  di acquisti, scorte e porzioni da controllare.
+- Headings: 6 H2 numerati in sentence case; 5 H3 fra margine, personale e
+  controllo delle differenze. Domande su calcolo, dati da registrare e Rush.
 - Grounding: formule riscontrate su fonti esterne, funzionalità Rush verificate
   nel codice del sito. Nessun dato di cliente o risultato promesso.
 - Slop: controllo della skill unslop-seo sul file, 0 hits; revisione manuale
@@ -92,7 +92,8 @@ Use case: illustration-story. Asset: square editorial illustration for an Italia
 
 ## Verifica di pubblicazione
 
-- 34 test automatici superati; build statica completata.
+- 35 test automatici superati; build statica completata. La build richiede
+  una CTA come ultimo blocco del corpo in ogni articolo.
 - Browser: 1440px e 390px in light e dark, 760px e 1024px in light;
   controllati anche movimento ridotto e assenza di errori JavaScript.
 - Verificati copertina, immagini caricate, colori, tabella, alternanza dei
@@ -101,3 +102,20 @@ Use case: illustration-story. Asset: square editorial illustration for an Italia
   guida Excel; verificato il link di ritorno al nuovo contenuto.
 - Open Graph, Twitter Card grande e schema BlogPosting usano la copertina
   del relativo contenuto. Rimosse le dimensioni fisse del favicon dai post.
+
+## Revisione richiesta il 10 dicembre 2026
+
+- Vocabolario comune, frasi brevi e spiegazione dei termini prima del loro
+  uso nei calcoli. Semplificate anche etichette, tabella e CTA.
+- Esempio del singolo piatto: prezzo senza IVA 12 euro, ingredienti 3 euro,
+  food cost 25%, margine sulle materie prime 9 euro prima delle altre spese.
+  Fonte della distinzione: [Lightspeed, menu engineering](https://www.lightspeedhq.com/blog/menu-engineering/).
+- Esempio del personale a 10 euro l'ora dichiarato fittizio: stesso costo
+  per la stessa ora di turno; ore e numero di persone possono cambiare.
+  Il personale è separato dagli ingredienti nel food cost.
+- Funzioni Rush sui DDT confermate direttamente dall'utente nella richiesta:
+  pannello di magazzino, confronto fatture/DDT per gli ingressi, ricette e
+  vendite di cassa per i consumi previsti. Ricette salvate all'avvio e
+  riusate, con aggiornamento quando cambiano ingredienti o dosi.
+- La CTA conclusiva segue anche la nota sulle immagini. La guida generale
+  conserva queste indicazioni per i contenuti successivi.

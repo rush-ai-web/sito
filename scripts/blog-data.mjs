@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
-import { validateArticleCopy, validateArticleLayout, validateArticleMetadata } from './article-rules.mjs';
+import { validateArticleCopy, validateArticleLayout, validateArticleMetadata, validateFinalArticleCta } from './article-rules.mjs';
 
 const CONTENT_DIR = 'content/blog';
 
@@ -102,6 +102,7 @@ export async function readAllPosts() {
         throw new Error(`content/blog/${file}: servono intro, almeno due CTA con question/text e un marker rush:cta per ciascuna`);
       }
       const { bodyHtml, headings } = parseMarkdown(content);
+      validateFinalArticleCta(content, file);
       validateArticleLayout(bodyHtml, headings, file);
       const words = wordCount(content);
       return {
