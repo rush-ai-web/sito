@@ -6866,6 +6866,7 @@ textarea.input::-webkit-scrollbar {
 
 .cf-col-deco--rush {
   grid-column: 2;
+  background: var(--accent);
   border: 2px solid var(--accent);
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent),
@@ -6916,11 +6917,13 @@ textarea.input::-webkit-scrollbar {
   height: 22px;
   width: auto;
   display: block;
+  filter: brightness(0);
 }
 
 .cf-rush-logo__img--d { display: none; }
 :root[data-theme='dark'] .cf-rush-logo__img--l { display: none; }
 :root[data-theme='dark'] .cf-rush-logo__img--d { display: block; }
+:root[data-theme='dark'] .cf-rush-logo__img { filter: brightness(0) invert(1); }
 
 /* celle dati - sopra i box, con linea orizzontale di divisione */
 .cf-cell {
@@ -6983,9 +6986,12 @@ textarea.input::-webkit-scrollbar {
 }
 
 .cf-icon--rush {
-  background: var(--accent);
+  background: #000;
   color: #fff;
-  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+:root[data-theme='dark'] .cf-icon--rush {
+  background: #fff;
+  color: #000;
 }
 
 .cf-icon--no {
