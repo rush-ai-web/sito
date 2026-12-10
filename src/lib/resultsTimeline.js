@@ -1,7 +1,14 @@
+const HOLD_PHASES = 2;
+
+export function getResultsCycleLength(count) {
+  return count * 2 + HOLD_PHASES;
+}
+
 export function getResultsFrame(phase, count, reducedMotion = false) {
-  const step = Math.floor(phase / 2);
+  const cyclePhase = Math.min(phase % getResultsCycleLength(count), count * 2 - 1);
+  const step = Math.floor(cyclePhase / 2);
   const current = step % count;
-  const advancing = phase % 2;
+  const advancing = cyclePhase % 2;
   const finished = current === count - 1 && advancing;
   const active = (current + advancing) % count;
   // The lower pair sits higher on the circle, so its arcs are not all equal.

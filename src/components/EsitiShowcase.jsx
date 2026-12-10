@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
 import { useAnimationActivity } from '../lib/hooks';
 import { useReducedMotion } from '../lib/preferences';
-import { getResultsFrame } from '../lib/resultsTimeline';
+import { getResultsCycleLength, getResultsFrame } from '../lib/resultsTimeline';
 
 // Un esempio illustrativo, senza dati o risultati attribuiti a un cliente.
 const STEPS = [
@@ -33,7 +33,7 @@ export default function EsitiShowcase() {
   return (
     <div className="results-demo" ref={ref} data-motion-active={running}>
       <div className="results-demo__orbit" aria-label="Le attività che Rush può aiutarti a gestire">
-        <svg className="results-demo__ring" viewBox="0 0 100 100" aria-hidden="true" key={Math.floor(phase / (STEPS.length * 2))}>
+        <svg className="results-demo__ring" viewBox="0 0 100 100" aria-hidden="true" key={Math.floor(phase / getResultsCycleLength(STEPS.length))}>
           <circle className="results-demo__ring-base" cx="50" cy="50" r="50" pathLength="100" />
           <circle className="results-demo__ring-progress" cx="50" cy="50" r="50" pathLength="100" style={{ strokeDashoffset: 100 - progress }} />
         </svg>
