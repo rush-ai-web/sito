@@ -2,11 +2,11 @@
 title: "Food cost ristorante: perché i conti non tornano?"
 date: "2026-12-10"
 dateModified: "2026-12-10"
-excerpt: "Food cost ristorante: perché le scorte non tornano, come contare gli scarti nelle ricette e cosa ti mostra Rush."
-intro: "Il programma indica più merce di quella che trovi? Parti da una ricetta e controlla porzioni e scarti."
+excerpt: "Food cost ristorante: come controllare ingredienti, porzioni e sprechi, capire i margini e collegare cucina e magazzino con Rush."
+intro: "Il food cost aumenta? Partiamo dal costo dei piatti e vediamo cosa controllare tra cucina e magazzino."
 ctas:
-  - question: "Le tue ricette tengono conto degli scarti?"
-    text: "Con Rush salvi ingredienti e dosi di ogni piatto. Controlliamo insieme se le quantità inserite corrispondono a quelle che usi in cucina."
+  - question: "Sai quanto ti resta da ogni piatto?"
+    text: "Rush usa ricette e prezzi di acquisto per mostrarti il costo degli ingredienti e il margine del piatto. Partiamo dai dati del tuo menu."
   - question: "Il tuo magazzino torna con le vendite della cassa?"
     text: "Ti mostriamo come Rush riunisce acquisti, ricette e vendite in un pannello. Verifichiamo i collegamenti disponibili per il tuo locale."
 sector: "ristorazione"
@@ -17,35 +17,44 @@ imageAlt: "Collage editoriale visto dall'alto con un piatto di pasta, ingredient
 imageLicense: "Illustrazione generata con IA"
 ---
 
-Il food cost è il costo degli ingredienti usati per preparare i piatti. Se usi più prodotto di quanto hai scritto nella ricetta, il piatto ti costa di più. Per capire perché, parti dalle quantità presenti in cucina.
+Il food cost del ristorante può aumentare quando gli ingredienti costano di più, le porzioni cambiano o una parte del cibo viene sprecata. Per capire cosa sta succedendo, bisogna guardare come vengono acquistati, preparati e usati gli ingredienti.
 
-Il programma può indicare che hai ancora della merce, mentre sullo scaffale ne trovi meno. Quella differenza va spiegata. Vediamo un caso semplice, seguendo lo stesso ingrediente dall'inizio alla fine.
+Può capitare di lavorare molto e trovare, a fine mese, meno soldi di quanto ci si aspettava. Il totale degli incassi dice quanto hai venduto. Per capire quanto ti resta serve sapere anche quanto spendi per preparare quei piatti.
 
-## 1. Il programma indica 9 kg: perché ne trovi 8?
+Per capire dove intervenire, guarda prima quanto ti costa ogni piatto. Da lì puoi controllare se le dosi sono corrette, se gli scarti sono previsti e se le quantità in magazzino tornano.
 
-Immagina di avere **10 kg di pollo da pulire**. Nella ricetta hai segnato **100 g di pollo per piatto**. Durante il servizio vendi **10 piatti**. Le quantità di questo esempio sono inventate.
+## 1. Come si calcola il food cost di un piatto?
 
-Seguendo la ricetta, il programma calcola che hai usato **1 kg** di pollo. Quindi ne dovrebbero restare **9 kg**. Quando controlli il frigorifero, però, ne trovi **8 kg**.
+Il food cost è il costo degli ingredienti necessari per preparare un piatto. Comprende anche condimenti, salse e guarnizioni: sono piccole quantità, ma vengono usate ogni volta che servi quella portata.
 
-<figure class="article-concept stock-graphic food-stock-gap" aria-labelledby="food-stock-gap-title">
-<figcaption id="food-stock-gap-title">1 kg da spiegare</figcaption>
-<p class="graphic-context">Partivi da 10 kg. Le ricette dei piatti venduti ne prevedono 1 kg, ma nel frigorifero ne manca un altro.</p>
-<dl class="stock-graphic__counts"><div><dt>Secondo il programma</dt><dd>9 <span>kg rimasti</span></dd></div><div><dt>Contati in cucina</dt><dd>8 <span>kg rimasti</span></dd></div></dl>
-<p class="article-concept__note">Il chilo di differenza non dimostra uno spreco. Devi capire dove è finito prima di correggere i numeri.</p>
-</figure>
+Per calcolarlo, scrivi gli ingredienti della ricetta, le dosi e quanto paghi ciascun prodotto. Somma poi il costo delle quantità usate. Il risultato ti dice quanto spendi per gli ingredienti di una porzione.
 
-## 2. Dove è finito il chilo che manca?
+Facciamo un esempio con prezzi inventati e senza IVA. Vendi un piatto a **12 €** e gli ingredienti costano **3 €**. Il food cost è 3 € e corrisponde al **25%** del prezzo di vendita.
 
-Parti dalla ricetta e guarda come prepari il piatto. I 100 g indicati sono il peso del pollo prima o dopo la pulizia? E la porzione che servi pesa davvero 100 g?
+Tolti gli ingredienti, rimangono **9 €**. Questo è il margine sulle materie prime, prima di personale, affitto, bollette e altre spese. La [guida Lightspeed ai margini dei piatti](https://www.lightspeedhq.com/blog/menu-engineering/) spiega come leggere questo confronto.
 
-Chiedi poi a chi ha lavorato in cucina se è stato buttato del pollo o usato per altri pasti. Prima di rifare il conteggio, controlla anche di aver incluso tutte le confezioni presenti.
+**Sapere quanto resta dopo gli ingredienti aiuta a valutare il menu.** Un piatto molto venduto può lasciare poco margine, soprattutto se richiede prodotti costosi o dosi che nessuno ha misurato da tempo.
+
+### Dove entra il costo del personale?
+
+Il personale va considerato a parte. Se, per fare un esempio, un cameriere costa 10 € l'ora, quella spesa rimane per tutta l'ora di turno. Vale sia con la sala piena sia con pochi clienti.
+
+Ore e numero di persone possono cambiare, quindi il costo del personale va controllato. Sommarlo agli ingredienti nel food cost, però, rende difficile capire quale spesa sta aumentando. Per conoscere il guadagno finale dovrai considerare entrambe, insieme agli altri costi del locale.
+
+## 2. Perché il costo delle ricette cambia?
+
+Una ricetta scritta mesi fa può descrivere un piatto diverso da quello che servi oggi. Potresti aver cambiato un ingrediente, aumentato la dose o aggiunto una salsa. Anche il fornitore potrebbe aver modificato il prezzo di un prodotto.
+
+Se il prezzo aumenta e nel foglio resta quello vecchio, il costo del piatto appare più basso. Conviene quindi aggiornare i prezzi delle ricette quando arrivano nuovi acquisti, senza aspettare di accorgersi della differenza a fine mese.
+
+Lo stesso vale per le dosi. Una manciata di formaggio o un giro d'olio sono gesti abituali, ma possono cambiare da una persona all'altra. Per avere un costo utile, la ricetta deve descrivere la porzione che viene servita.
 
 <div class="blog-split">
 <div class="blog-split__text">
 
-**Pesa una porzione mentre la prepari.** Segui il lavoro dall'ingrediente ancora da pulire fino al piatto pronto. Potresti scoprire che la quantità presa dal frigorifero supera quella scritta nella ricetta.
+**Controlla una porzione durante il servizio.** Guarda quanta materia prima viene presa e cosa finisce nel piatto, compresi condimenti e guarnizioni. Confronta quelle quantità con la ricetta salvata.
 
-Se qualcuno serve porzioni più abbondanti, confrontale con la dose prevista. Decidete quale porzione usare e riportate quella quantità nella ricetta.
+Se le dosi sono diverse, decidete quale porzione volete servire e aggiornate la scheda. Chi cucina deve avere un riferimento comune, anche quando cambia la persona al banco.
 
 </div>
 <div class="blog-split__media">
@@ -53,42 +62,65 @@ Se qualcuno serve porzioni più abbondanti, confrontale con la dose prevista. De
 </div>
 </div>
 
-Controlla dosi, scarti e conteggio prima di pensare a un errore del programma. Una porzione più grande o una confezione non contata possono spiegare il chilo di differenza.
+Conta anche come cambia quello che vendi. Se in una settimana i clienti ordinano più spesso i piatti con ingredienti costosi, il costo totale del cibo può salire. Controlla quindi sia le ricette sia il numero di porzioni vendute per ogni piatto.
 
-Anche la [guida Restaurant365 al controllo delle differenze](https://docs.restaurant365.com/docs/actual-vs-theoretical-analysis-troubleshooting-variances) suggerisce di verificare porzioni, ricette, scarti e conteggi. Scegli un ingrediente e controlla questi passaggi prima di allargare la ricerca.
+Puoi partire dalle portate più richieste o dagli ingredienti che pesano di più sulla spesa. Non occorre riscrivere tutto il menu in un giorno: scegli una parte del lavoro e verifica che prezzi e dosi siano aggiornati.
 
-## 3. Gli scarti fanno aumentare il food cost?
+## 3. Scarti e sprechi: cosa va contato?
 
-**Sì, perché paghi anche la parte del prodotto che non finisce nel piatto.** Se la ricetta ignora quella parte, il costo che leggi è troppo basso.
+Paghi anche la parte del prodotto che non arriva al cliente. Ossa, bucce e parti eliminate durante la pulizia devono essere considerate quando calcoli il costo della porzione.
 
-Torniamo al pollo. Supponiamo che, dopo aver tolto ossa e parti da scartare, per servire **100 g** tu debba partire da **200 g** di prodotto acquistato.
+Per esempio, per servire 100 g di un ingrediente pulito potresti dover partire da 200 g di prodotto acquistato. Sono quantità inventate per spiegare il passaggio, non una resa da applicare a tutti gli alimenti.
 
-Per i 10 piatti hai quindi preso dal frigorifero **2 kg di pollo**, non 1 kg. Dagli iniziali 10 kg ne restano 8. In questo caso, il chilo che mancava nel confronto era lo scarto della preparazione.
+In quel caso, il costo della porzione deve comprendere i 200 g acquistati. Se conti soltanto i 100 g serviti, il piatto sembra costare meno di quanto spendi. Per verificarlo, pesa il prodotto prima e dopo la preparazione.
 
-La ricetta deve tenere conto dei **200 g acquistati per ottenere la porzione da 100 g**. Altrimenti sottovaluti sia quanto pollo consumi sia quanto ti costa il piatto. È il motivo per cui i [programmi di calcolo delle ricette considerano anche gli scarti](https://docs.restaurant365.com/doc/docs/purchased-item-record-recipes-tab).
+Questo scarto normale va incluso nella ricetta. I [programmi di calcolo delle ricette considerano anche la parte scartata](https://docs.restaurant365.com/doc/docs/purchased-item-record-recipes-tab), proprio per collegare il prodotto acquistato alla quantità che puoi servire.
 
-Se quello scarto è normale per la preparazione, includilo nella ricetta. Se invece il pollo va a male o butti una preparazione invenduta, segna lo spreco a parte. Aumenta il costo reale del cibo e, se succede spesso, devi rivedere quanto ordini o prepari.
+Un prodotto andato a male o una preparazione invenduta che devi buttare sono invece sprechi da segnare a parte. Aumentano il costo reale del cibo. Se succede spesso, occorre rivedere le quantità ordinate o preparate e capire in quali momenti avviene lo spreco.
+
+Annotare cosa hai buttato, quanto e perché permette di riconoscere un problema che si ripete. Puoi poi confrontarti con chi cucina e decidere cosa cambiare, senza modificare tutte le dosi delle ricette per assorbire gli errori.
 
 <!-- rush:cta:0 -->
 
-## 4. Come ti aiuta Rush a controllare questi numeri?
+## 4. Cosa controllare se il magazzino non torna?
 
-Rush ti mostra in un pannello la situazione del magazzino. Collega quello che entra nel locale a quello che usi per i piatti venduti.
+Il magazzino del programma mostra una quantità calcolata sui dati che riceve. Il conteggio in cucina mostra invece i prodotti presenti. Se i 2 numeri sono diversi, devi cercare il passaggio che manca.
 
-1. **Gli acquisti indicano cosa entra.** Rush incrocia fatture e DDT, i documenti che accompagnano la merce, per ricostruire gli ingressi.
-2. **Le ricette indicano quanto usi.** All'inizio inserisci ingredienti e dosi di ogni piatto, tenendo conto degli scarti di preparazione.
-3. **La cassa indica cosa hai venduto.** Rush usa le vendite e le ricette salvate per calcolare gli ingredienti consumati.
+Prendiamo un esempio semplice. Hai 10 kg di un ingrediente e le ricette dei piatti venduti ne prevedono un consumo di 1 kg. Il programma indica quindi 9 kg rimasti. Quando controlli il frigorifero, ne trovi 8 kg.
 
-Nel nostro esempio, con la ricetta corretta il programma considera 200 g di pollo per ogni piatto venduto. Dopo 10 piatti calcola un consumo di 2 kg. La quantità prevista in magazzino diventa quindi 8 kg.
+<figure class="article-concept stock-graphic food-stock-gap" aria-labelledby="food-stock-gap-title">
+<figcaption id="food-stock-gap-title">1 kg da spiegare</figcaption>
+<p class="graphic-context">Esempio: partivi da 10 kg e le ricette ne prevedono 1 kg consumato. In cucina trovi 8 kg, invece dei 9 indicati dal programma.</p>
+<dl class="stock-graphic__counts"><div><dt>Secondo il programma</dt><dd>9 <span>kg rimasti</span></dd></div><div><dt>Contati in cucina</dt><dd>8 <span>kg rimasti</span></dd></div></dl>
+<p class="article-concept__note">Il chilo di differenza va spiegato controllando dosi, scarti e quantità segnate. Da solo, il confronto non indica la causa.</p>
+</figure>
 
-La ricetta resta salvata: non devi rifarla a ogni servizio. La aggiorni quando cambi ingredienti o dosi. Gli sprechi non previsti vanno comunque segnati, perché la cassa non può sapere cosa hai buttato.
+Potresti aver servito porzioni più abbondanti, buttato del prodotto o usato quell'ingrediente per un pasto del personale. Potrebbe anche esserci una confezione non contata. Il confronto segnala dove guardare, poi serve il controllo di chi lavora nel locale.
+
+La [guida Restaurant365 al controllo delle differenze](https://docs.restaurant365.com/docs/actual-vs-theoretical-analysis-troubleshooting-variances) richiama proprio porzioni, ricette, scarti e conteggi. Controlla un ingrediente alla volta e scrivi la causa trovata, prima di correggere la quantità nel programma.
+
+Per confrontare i dati, scegli lo stesso momento: per esempio, la fine del servizio. Contare il frigorifero e continuare a registrare vendite o consegne mentre fai il confronto può creare altre differenze.
+
+## 5. Come Rush collega acquisti, ricette e vendite
+
+Con Rush puoi vedere in un pannello la situazione del magazzino e i dati che la alimentano. L'obiettivo è sapere cosa è entrato nel locale, cosa risulta usato e quali quantità controllare in cucina.
+
+Il collegamento si basa su questi passaggi:
+
+1. **Gli acquisti indicano cosa entra.** Rush incrocia fatture e DDT, i documenti che accompagnano la merce, per ricostruire gli ingressi e usare i dati di acquisto.
+2. **Le ricette indicano le dosi.** All'inizio salvi ingredienti e quantità di ogni piatto, considerando anche gli scarti normali di preparazione.
+3. **La cassa indica cosa vendi.** Rush usa le porzioni vendute e le ricette salvate per calcolare gli ingredienti consumati.
+
+La ricetta viene riusata a ogni vendita, quindi non devi riscriverla a ogni servizio. La aggiorni quando cambi ingredienti o dosi. I prezzi di acquisto collegati permettono anche di seguire come cambia il costo degli ingredienti.
+
+Il pannello ti aiuta così a confrontare vendite, costo delle ricette e quantità previste in magazzino. Gli sprechi non registrati richiedono ancora attenzione: la cassa conosce i piatti venduti, ma non può sapere cosa è stato buttato.
 
 <div class="blog-split blog-split--reverse">
 <div class="blog-split__text">
 
-**Controlla anche il punto di partenza.** Quando arriva la merce, verifica che la quantità ricevuta sia quella segnata nei documenti. Se manca qualcosa, annotalo subito.
+**Anche la quantità ricevuta deve essere corretta.** Quando arriva la merce, confronta i prodotti con il documento di consegna. Se manca qualcosa, annotalo prima di aggiornare il magazzino.
 
-Un programma che parte dalla quantità sbagliata continuerà a mostrare una differenza. Per questo il primo controllo si fa sui prodotti presenti, prima di iniziare a confrontare le vendite.
+Poi il programma può usare quel dato come punto di partenza. Se la quantità iniziale è sbagliata, anche il confronto successivo con le vendite partirà da un numero da correggere.
 
 </div>
 <div class="blog-split__media">
@@ -96,19 +128,20 @@ Un programma che parte dalla quantità sbagliata continuerà a mostrare una diff
 </div>
 </div>
 
-Con [Rush per la ristorazione](/ristorazione) confronti le quantità previste con quelle che conti in cucina. Se non tornano, sai quale ingrediente controllare e puoi cercare la causa.
+Prima di attivare [Rush per la ristorazione](/ristorazione), verifichiamo quali programmi si possono collegare e quali dati sono disponibili. Controlliamo anche prodotti, ricette e quantità presenti, così il lavoro parte da informazioni che puoi verificare.
 
-Prima di partire, verifichiamo quali programmi si possono collegare e quali dati sono disponibili. Se oggi raccogli tutto in un foglio, puoi leggere anche il confronto sulle [alternative a Excel per gestire l'attività](/blog/excel-gestionale-centralizzatore-pmi).
+Se oggi raccogli questi dati in un foglio, puoi leggere anche il confronto sulle [alternative a Excel per gestire l'attività](/blog/excel-gestionale-centralizzatore-pmi). Per valutare un collegamento, porta una ricetta e i relativi dati di vendita: la dimostrazione dovrebbe mostrarti come diventano consumi e costi.
 
-## 5. Sai quanto ti resta da ogni piatto?
+## 6. Da dove partire per controllare i costi del menu?
 
-Una ricetta corretta serve anche a capire quanto spendi per gli ingredienti. Per esempio, con cifre inventate e senza IVA, vendi un piatto a **12 €** e gli ingredienti costano **3 €**.
+Scegli alcuni piatti venduti spesso e verifica che le ricette descrivano il lavoro attuale della cucina. È un punto di partenza gestibile, dal quale puoi poi estendere il controllo al resto del menu.
 
-Il food cost del piatto è 3 €. Tolti gli ingredienti, restano **9 €**. È il margine prima di personale, affitto, bollette e altre spese, come spiega la [guida Lightspeed ai margini dei piatti](https://www.lightspeedhq.com/blog/menu-engineering/).
+1. **Aggiorna i prezzi.** Controlla quanto paghi oggi gli ingredienti, usando gli acquisti recenti.
+2. **Verifica dosi e scarti.** Pesa una porzione e considera quanto prodotto serve prima della pulizia o della cottura.
+3. **Segna gli sprechi.** Annota cosa viene buttato, quanto e per quale motivo.
+4. **Confronta le quantità.** Controlla se il magazzino del programma corrisponde ai prodotti che trovi in cucina.
 
-Il personale va contato a parte. Se, per fare un esempio, un cameriere costa 10 € l'ora, quella spesa rimane per tutta l'ora di turno. Vale sia con la sala piena sia con pochi clienti. Se cambi ore o numero di persone, cambia anche il costo.
-
-Per sapere quanto guadagni alla fine devi considerare tutte le spese. Per capire se una ricetta costa più del previsto, comincia invece da ingredienti, porzioni e scarti. Puoi provare lo stesso controllo su un solo piatto del tuo menu.
+Conserva anche le correzioni fatte. Al controllo successivo potrai vedere se il problema era occasionale o se continua a ripetersi. Avrai così elementi concreti per rivedere un acquisto, una preparazione o il prezzo di un piatto.
 
 *Quantità e prezzi sono esempi didattici, non dati di un cliente. La copertina e le illustrazioni interne sono generate con IA.*
 

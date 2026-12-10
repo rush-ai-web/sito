@@ -95,6 +95,12 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Scrittura e revisione SEO
 
+- Durata di lettura degli articoli: da 7 a 10 minuti secondo la stima del
+  sito, senza aggiungere riempitivi per allungare il testo. Approfondire il
+  problema con informazioni utili, limiti, verifiche pratiche e ruolo di Rush.
+- Usare l'articolo sulle alternative a Excel come riferimento per tono e
+  ritmo: quadro generale all'inizio, approfondimenti progressivi, paragrafi
+  collegati e piccoli esempi nei punti in cui chiariscono un concetto.
 - Usare parole comuni e frasi semplici, collegando i paragrafi con un filo
   logico facile da seguire. Spiegare i termini tecnici quando servono.
 - Scrivere per chi gestisce un'attività e può non conoscere il tema. Il testo
@@ -112,19 +118,22 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
   `food cost teorico`, senza dare per scontato che il lettore li conosca.
 - Spiegare i concetti prima di usarli nei calcoli. Per formule e procedure,
   seguire l'ordine delle operazioni, mostrare cosa significa il risultato
-  e accompagnare il lettore con lo stesso esempio fino alla fine.
+  e usare esempi coerenti con il concetto appena introdotto.
 - Semplificare anche il ragionamento, non soltanto le parole. Partire da
-  una situazione riconoscibile, mostrare il problema e spiegare una causa
-  per volta. Evitare di aprire subito formule mensili, eccezioni contabili
-  e dettagli sui documenti quando basta confrontare quantità previste e reali.
-- Preferire un unico esempio concreto con numeri piccoli e unità chiare.
-  Riprenderlo fino alla soluzione. Ogni numero deve avere un significato
+  una spiegazione generale del problema, poi passare ai singoli aspetti.
+  Spiegare una causa per volta. Evitare formule mensili, eccezioni contabili
+  e dettagli sui documenti che non aiutano a rispondere alla domanda.
+- Gli esempi forniti dall'utente chiariscono un concetto o il tono desiderato:
+  non diventano automaticamente il tema o la struttura dell'intero articolo.
+  Usare esempi brevi con numeri piccoli e unità chiare, dove servono.
+  Ogni numero deve avere un significato
   esplicito: una cella come `600 euro, si toglie` non spiega perché quel
   valore entri nel conto. Togliere una tabella se richiede più spiegazioni
   di una sequenza di frasi semplici.
-- Nella ristorazione, spiegare prima il confronto fra magazzino del programma
-  e prodotti contati in cucina. Poi verificare dosi, scarti e consumi non
-  segnati. Gli scarti normali di pulizia o preparazione vanno considerati
+- Negli articoli sul food cost, introdurre il costo dei piatti e il suo
+  significato, poi approfondire prezzi, dosi, scarti, sprechi e magazzino.
+  Il confronto fra quantità previste e reali è uno degli approfondimenti,
+  non deve assorbire tutto il discorso. Gli scarti normali vanno considerati
   nelle quantità e nel costo della ricetta. Gli sprechi evitabili vanno
   registrati a parte e ridotti; non nasconderli aumentando la dose standard.
 - Rileggere ad alta voce prima di pubblicare: riscrivere ogni passaggio che

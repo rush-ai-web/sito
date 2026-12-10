@@ -28,6 +28,7 @@ test('published articles include contextual CTA placements and concept diagrams'
   const posts = await readAllPosts();
   assert.ok(posts.length > 0);
   for (const post of posts) {
+    assert.ok(post.readingMinutes >= 7 && post.readingMinutes <= 10, `${post.slug}: lettura da 7 a 10 minuti`);
     assert.ok(post.intro.length > 0 && post.intro.length <= 160, post.slug);
     assert.ok(post.ctas.length >= 2, post.slug);
     assert.match(post.bodyHtml.trimEnd(), /<!-- rush:cta:\d+ -->$/, post.slug);

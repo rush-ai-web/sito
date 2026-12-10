@@ -4,8 +4,8 @@ Data della ricerca e della revisione: 2026-12-10.
 
 ## Intento e query verificate
 
-Intento informativo: un titolare vuole capire perché le scorte non coincidono
-con i dati del programma e perché gli ingredienti costano più del previsto.
+Intento informativo: un titolare vuole capire cosa misura il food cost,
+perché aumenta e quali controlli fare su ricette, cucina e magazzino.
 
 Verificati i suggerimenti pubblici Google con lingua italiana e paese Italia,
 endpoint `suggestqueries.google.com/complete/search`, client `firefox`:
@@ -26,19 +26,21 @@ difficoltà keyword o dati Search Console; non sono stati inventati.
 - Titolo: Food cost ristorante: perché i conti non tornano?
 - Query principale: food cost ristorante.
 - Categoria: Ristorazione.
-- Percorso: scorte diverse dal programma, verifica delle porzioni, scarti
-  nella preparazione, ricetta corretta, pannello Rush, margine del piatto.
-- Un unico esempio di magazzino: 10 kg iniziali, 10 piatti con 100 g indicati
-  nella ricetta, previsione di 9 kg rimasti e conteggio di 8 kg.
-- Causa possibile verificata nell'esempio: per servire 100 g puliti servono
-  200 g acquistati. Per 10 piatti si consumano 2 kg, lasciandone 8.
-  Quantità inventate, senza proporre una resa standard del pollo.
+- Percorso dal generale al particolare: costo e margine del piatto, prezzi
+  e dosi, scarti e sprechi, confronto delle scorte, funzionamento di Rush,
+  controlli da fare sul menu. Tono e ritmo di riferimento: guida Excel.
+- Esempi brevi a supporto dei singoli concetti, senza un caso unico che
+  assorba tutto il testo. Il magazzino è uno degli approfondimenti.
+- Scarti di preparazione: esempio fittizio di 200 g acquistati per servire
+  100 g puliti. Non è una resa standard da applicare a un alimento.
+- Magazzino: 10 kg iniziali, consumo previsto di 1 kg, programma a 9 kg e
+  conteggio a 8 kg. Il confronto non dimostra quale sia la causa.
 - Distinzione: scarto normale nella ricetta; spreco evitabile segnato a parte
   e da ridurre. La differenza iniziale non dimostra da sola uno spreco.
 - Tolti tabella mensile, confronto monetario fra reale e teorico e dettagli
   sul trattamento dei documenti. Le informazioni non necessarie sono state
   eliminate, oltre a semplificare il vocabolario.
-- Esempio finale separato sul margine: prezzo senza IVA 12 euro, ingredienti
+- Esempio iniziale sul margine: prezzo senza IVA 12 euro, ingredienti
   3 euro, margine 9 euro prima delle altre spese. Personale a 10 euro l'ora
   solo come esempio fittizio, non come riferimento salariale.
 - Collegamenti interni: guida Excel, pagina Ristorazione e 2 CTA ai contatti,
@@ -83,18 +85,19 @@ Use case: illustration-story. Asset: square editorial illustration for an Italia
 
 ## Verifica editoriale
 
-- First 40 words: definizione del food cost e rapporto fra dose scritta e
-  costo del piatto; introduzione del controllo delle quantità in cucina.
-- Headings: 5 H2 numerati, senza suddivisioni aggiunte per allungare il testo.
+- First 40 words: cause generali di aumento del food cost, fra prezzi,
+  porzioni e sprechi. Il costo del piatto viene spiegato nella prima sezione.
+- Headings: 6 H2 numerati e un H3 sul personale.
 - Grounding: fonti citate e dati del prodotto confermati. Nessun dato di
   cliente, benchmark di scarto o risultato promesso.
 - Slop: controllo della skill unslop-seo sul file, 0 hits; revisione manuale
   di frasi e sequenza dei concetti. Nessun trattino lungo.
 - CTA finale obbligatoria verificata dalla build per tutti gli articoli.
 
-## Verifiche della versione semplice
+## Verifiche della versione dal generale al particolare
 
-- 35 test superati e build statica completata.
+- 35 test superati, inclusa la durata da 7 a 10 minuti per gli articoli.
+- Testo di circa 1650 parole secondo il conteggio del sito: 8 minuti.
 - Browser a 1440 e 390 px nei temi chiaro e scuro, più 760 e 1024 px.
 - Verificati assenza della tabella, esempio in chilogrammi, CTA finale,
   immagini, colori, indice, pulsante su al 40% e movimento ridotto.
