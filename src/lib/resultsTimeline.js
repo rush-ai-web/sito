@@ -3,7 +3,7 @@ export function getResultsFrame(phase, count, reducedMotion = false) {
   const active = step % count;
   return {
     active,
-    rotation: step * (360 / count),
+    progress: reducedMotion ? 100 : ((active + 1) / count) * 100,
     states: Array.from({ length: count }, (_, index) => {
       if (reducedMotion || index < active || (index === active && phase % 2 === 1)) return 'done';
       return index === active ? 'loading' : 'pending';

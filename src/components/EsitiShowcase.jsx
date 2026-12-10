@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Pause, Play, Sparkles } from 'lucide-react';
+import { Check, Sparkles } from 'lucide-react';
 import { useAnimationActivity } from '../lib/hooks';
 import { useReducedMotion } from '../lib/preferences';
 import { getResultsFrame } from '../lib/resultsTimeline';
@@ -18,10 +18,9 @@ const STEP_PHASE_MS = 1400;
 export default function EsitiShowcase() {
   const [ref, inView] = useAnimationActivity();
   const reduce = useReducedMotion();
-  const [paused, setPaused] = useState(false);
   const [phase, setPhase] = useState(0);
-  const running = inView && !reduce && !paused;
-  const { active, rotation, states } = getResultsFrame(phase, STEPS.length, reduce);
+  const running = inView && !reduce;
+  const { active, progress, states } = getResultsFrame(phase, STEPS.length, reduce);
 
   useEffect(() => {
     if (!running) return undefined;
@@ -34,12 +33,13 @@ export default function EsitiShowcase() {
   return (
     <div className="results-demo" ref={ref} data-motion-active={running}>
       <div className="results-demo__orbit" aria-label="Le attività che Rush può aiutarti a gestire">
-        <div className="results-demo__ring" aria-hidden="true">
-          <span className="results-demo__orbit-dot" style={{ transform: `rotate(${rotation}deg)` }} />
-        </div>
+        <svg className="results-demo__ring" viewBox="0 0 100 100" aria-hidden="true" key={Math.floor(phase / (STEPS.length * 2))}>
+          <circle className="results-demo__ring-base" cx="50" cy="50" r="50" pathLength="100" />
+          <circle className="results-demo__ring-progress" cx="50" cy="50" r="50" pathLength="100" style={{ strokeDashoffset: 100 - progress }} />
+        </svg>
         <div className="results-demo__core">
-          <img className="results-demo__mark results-demo__mark--light" src="/rush-mark-on-dark.png" width="48" height="48" alt="Marchio Rush" aria-hidden="true" />
-          <img className="results-demo__mark results-demo__mark--dark" src="/rush-mark.png" width="48" height="48" alt="Marchio Rush" aria-hidden="true" />
+          <img className="results-demo__mark results-demo__mark--light" src="/rush-mark.png" width="48" height="48" alt="Marchio Rush" aria-hidden="true" />
+          <img className="results-demo__mark results-demo__mark--dark" src="/rush-mark-on-dark.png" width="48" height="48" alt="Marchio Rush" aria-hidden="true" />
           <span>Rush AI</span>
         </div>
         {STEPS.map((step, index) => (
@@ -56,11 +56,6 @@ export default function EsitiShowcase() {
             <span className="results-demo__panel-icon"><Sparkles size={16} aria-hidden="true" /></span>
             <div><strong>Il lavoro, più chiaro</strong><span>Un esempio con Rush AI</span></div>
           </div>
-          {!reduce && (
-            <button type="button" className="results-demo__pause" onClick={() => setPaused((value) => !value)} aria-label={paused ? 'Riprendi animazione' : 'Metti in pausa animazione'}>
-              {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-            </button>
-          )}
         </div>
         <p className="results-demo__prompt">Cosa succede quando i tuoi strumenti lavorano insieme?</p>
         <ol className="results-demo__outcomes">
@@ -77,7 +72,6 @@ export default function EsitiShowcase() {
             );
           })}
         </ol>
-        <p className="results-demo__note">Esempio illustrativo. Dati, collegamenti e funzioni dipendono dal progetto.</p>
       </div>
     </div>
   );
