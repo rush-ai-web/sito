@@ -1,3 +1,17 @@
+import { SECTORS } from '../src/lib/sectors.js';
+
+export const MAX_ARTICLE_TITLE_LENGTH = 57;
+
+export function validateArticleMetadata(data, label = 'articolo') {
+  if (typeof data.title !== 'string' || !data.title.trim()
+    || [...data.title].length > MAX_ARTICLE_TITLE_LENGTH) {
+    throw new Error(`${label}: titolo obbligatorio, massimo ${MAX_ARTICLE_TITLE_LENGTH} caratteri, spazi inclusi`);
+  }
+  if (!SECTORS.some(category => category.slug === data.sector)) {
+    throw new Error(`${label}: scegliere una categoria pertinente e valida; vietata la categoria "generale"`);
+  }
+}
+
 export function validateArticleCopy(source, label = 'articolo') {
   if (/[\u2013\u2014]/u.test(source)) {
     throw new Error(`${label}: vietato il trattino lungo (U+2013/U+2014); usare punto, virgola o due punti`);

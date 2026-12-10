@@ -1,7 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readAllPosts, parseMarkdown } from '../scripts/blog-data.mjs';
-import { validateArticleCopy, validateArticleLayout } from '../scripts/article-rules.mjs';
+import { validateArticleCopy, validateArticleLayout, validateArticleMetadata } from '../scripts/article-rules.mjs';
+
+test('article title limit accepts the reference title and rejects one additional character', () => {
+  const data = { title: 'Alternative a Excel per la tua PMI: 3 opzioni a confronto', sector: 'gestione-aziendale' };
+  assert.doesNotThrow(() => validateArticleMetadata(data));
+  assert.throws(() => validateArticleMetadata({ ...data, title: data.title + '!' }), /massimo 57/);
+  assert.throws(() => validateArticleMetadata({ ...data, title: '   ' }), /titolo obbligatorio/);
+});
+
+test('articles require a specific known category, with no general or implicit category', () => {
+  const title = 'Controllare le scorte';
+  for (const sector of ['generale', undefined, 'categoria-inesistente']) {
+    assert.throws(() => validateArticleMetadata({ title, sector }), /categoria pertinente/);
+  }
+  assert.doesNotThrow(() => validateArticleMetadata({ title, sector: 'ristorazione' }));
+});
 
 test('published articles include contextual CTA placements and concept diagrams', async () => {
   const posts = await readAllPosts();

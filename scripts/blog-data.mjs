@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
-import { validateArticleCopy, validateArticleLayout } from './article-rules.mjs';
+import { validateArticleCopy, validateArticleLayout, validateArticleMetadata } from './article-rules.mjs';
 
 const CONTENT_DIR = 'content/blog';
 
@@ -93,6 +93,7 @@ export async function readAllPosts() {
       if (!data.title || !data.date) {
         throw new Error(`content/blog/${file}: servono "title" e "date" nel frontmatter`);
       }
+      validateArticleMetadata(data, file);
       const placements = [...content.matchAll(/<!-- rush:cta:(\d+) -->/g)];
       if (!data.intro || !Array.isArray(data.ctas) || data.ctas.length < 2
         || data.ctas.some((cta, index) => !cta.question || !cta.text
@@ -112,7 +113,7 @@ export async function readAllPosts() {
         ctas: data.ctas || [],
         date: data.date,
         dateModified: data.dateModified || data.date,
-        sector: data.sector || 'generale',
+        sector: data.sector,
         cluster: data.cluster || null,
         keyword: data.keyword || '',
         image: data.image || null,

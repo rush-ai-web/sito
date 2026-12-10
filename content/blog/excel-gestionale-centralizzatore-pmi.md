@@ -9,7 +9,7 @@ ctas:
     text: "Raccontaci come registri vendite, resi e carichi. Possiamo verificare quali passaggi richiedono ancora un aggiornamento a mano."
   - question: "La cassa può inviare i movimenti al magazzino?"
     text: "Verifichiamo le integrazioni disponibili tra i programmi che usi, prima di definire costi e perimetro del progetto."
-sector: "generale"
+sector: "gestione-aziendale"
 cluster: "cluster-excel"
 keyword: "alternativa a excel gestione attivita"
 image: "/blog/excel-gestionale-caffe-v6.jpg"
@@ -92,7 +92,7 @@ Chiedi anche come verrà gestito il periodo di passaggio: per quanto tempo usera
 
 Un ERP può avere senso quando il cambiamento coinvolge più attività. Se invece i programmi attuali coprono già buona parte del lavoro, prima di sostituirli conviene capire se il problema riguarda soprattutto i passaggi tra uno strumento e l'altro.
 
-Per preparare la dimostrazione puoi usare la [guida alla valutazione di un software gestionale per PMI](/blog/software-gestionale-pmi-scegliere).
+Per preparare la dimostrazione, porta una fattura, il relativo pagamento e un caso di reso. Chiedi al fornitore di mostrare tutti i passaggi usando questi documenti.
 
 ## 3. Collegare gli strumenti: quali dati possono scambiarsi?
 

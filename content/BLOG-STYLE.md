@@ -6,6 +6,13 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Introduzione, elenchi e titoli
 
+- Titoli lunghi al massimo 57 caratteri, spazi e punteggiatura inclusi, come
+  `Alternative a Excel per la tua PMI: 3 opzioni a confronto`. Il limite vale
+  per il titolo completo prima degli a capo ed è verificato dalla build.
+- Scegliere sempre una categoria esplicita e pertinente fra quelle definite
+  in `src/lib/sectors.js`. Non usare mai `Generale`, nemmeno come fallback.
+  Per i contenuti su strumenti e processi delle PMI usare `Gestione aziendale`
+  (`gestione-aziendale`); usare una categoria di settore quando pertinente.
 - Scrivere le quantità numeriche in cifre, anche nei titoli e nelle didascalie
   (per esempio `3 opzioni`); lasciare invariati gli articoli grammaticali come
   `un`, `una` e le espressioni non numeriche come `uno strumento`.
@@ -79,6 +86,12 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - La sezione finale delle letture consigliate si intitola `Potrebbe interessarti
   anche`. Evitare titoli generici come `Altri articoli` e la parola `articolo`
   nel titolo di questa sezione. Applicare il titolo al componente condiviso.
+- Le card del marquee sono link all'intero contenuto. Su desktop, in hover,
+  evidenziare il bordo con l'accento Rush, sollevare leggermente la card,
+  ingrandire appena l'immagine e muovere la freccia di lettura. Fermare lo
+  scorrimento in hover e al focus interno; mantenere un focus ben visibile
+  da tastiera. Con movimento ridotto conservare il bordo, senza spostamenti.
+  Non mostrare il marquee quando non esistono altre letture disponibili.
 
 ## Scrittura e revisione SEO
 

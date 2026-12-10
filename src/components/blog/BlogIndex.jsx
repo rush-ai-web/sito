@@ -11,7 +11,7 @@ function formatDate(iso) {
 export default function BlogIndex({ posts, activeSector, sectorSlugs = [] }) {
   const usedSectorSlugs = new Set(sectorSlugs.length ? sectorSlugs : posts.map((post) => post.sector));
   const availableSectors = SECTORS.filter((sector) => usedSectorSlugs.has(sector.slug));
-  const title = activeSector ? `Blog — ${sectorBySlug(activeSector).label}` : 'Blog';
+  const title = activeSector ? `Blog: ${sectorBySlug(activeSector).label}` : 'Blog';
   return (
     <BlogChrome>
       <div className="wrap blog-index">

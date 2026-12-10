@@ -1,10 +1,9 @@
 import { UtensilsCrossed, Factory, Truck, Store, Stethoscope, HardHat, Building2, Scissors, Layers } from 'lucide-react';
 
-/* Stessa tassonomia di Settori.jsx, più "generale" per i contenuti
-   trasversali (non legati a un singolo settore). Usata dai tag/categoria
+/* Tassonomia di Settori.jsx e argomenti aziendali specifici. Usata dai tag/categoria
    degli articoli del blog. */
 export const SECTORS = [
-  { slug: 'generale', label: 'Generale', icon: Layers },
+  { slug: 'gestione-aziendale', label: 'Gestione aziendale', icon: Layers },
   { slug: 'ristorazione', label: 'Ristorazione', icon: UtensilsCrossed },
   { slug: 'produzione', label: 'Produzione', icon: Factory },
   { slug: 'logistica', label: 'Logistica', icon: Truck },
