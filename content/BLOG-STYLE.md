@@ -6,6 +6,8 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Introduzione, elenchi e titoli
 
+- Usare un’interlinea `1.5` per tutti i testi, inclusi titoli e corpo.
+
 - Titoli lunghi al massimo 57 caratteri, spazi e punteggiatura inclusi, come
   `Alternative a Excel per la tua PMI: 3 opzioni a confronto`. Il limite vale
   per il titolo completo prima degli a capo ed è verificato dalla build.
@@ -39,7 +41,7 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
   d'accento dietro titolo, introduzione o copertina. Non applicare `fx-spot`
   o `fx-accent-glow` alla testata condivisa; conservare la grana dello sfondo.
 - Inserire `intro` nel frontmatter: testo specifico dell'articolo, tra titolo e
-  copertina, con font, peso, stile e dimensione del corpo (17px / 1.7).
+  copertina, con font, peso, stile e dimensione del corpo (17px / 1.5).
   Massimo due righe su desktop, senza troncamento; verificare nel browser.
 - Su desktop (oltre 760px), sia il titolo H1 sia il paragrafo introduttivo
   devono andare a capo dopo ogni `?` o `:` se segue altro testo. Vale per

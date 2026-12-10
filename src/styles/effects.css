@@ -266,7 +266,7 @@
 .pillcard span {
   font-size: 15.5px;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.5;
   letter-spacing: -0.012em;
 }
 
@@ -594,7 +594,7 @@
   background: var(--accent-soft);
   border: 0.5px solid color-mix(in srgb, var(--accent) 22%, transparent);
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--text-2);
 }
 .sc-ai__suggest b {
@@ -1400,7 +1400,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  line-height: 1.25;
+  line-height: 1.5;
 }
 .eco__mod-t b {
   font-size: 14.5px;
@@ -1486,7 +1486,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-text);
-  line-height: 1;
+  line-height: 1.5;
 }
 
 /* card destinazione: la dashboard che ne esce */
@@ -1519,7 +1519,7 @@
   max-width: 22ch;
   font-size: 12.5px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.5;
   letter-spacing: -0.005em;
   color: var(--text-3);
 }

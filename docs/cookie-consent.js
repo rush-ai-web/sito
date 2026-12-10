@@ -119,7 +119,7 @@
 .rc-row:last-child { border-bottom: none; }
 .rc-row-text { flex: 1; }
 .rc-row-label { display: block; font-size: 13.5px; font-weight: 700; color: var(--rc-text); margin-bottom: 2px; }
-.rc-row-desc { display: block; font-size: 12.5px; line-height: 1.45; color: var(--rc-text-2); }
+.rc-row-desc { display: block; font-size: 12.5px; line-height: 1.5; color: var(--rc-text-2); }
 .rc-switch { position: relative; flex: none; width: 40px; height: 24px; margin-top: 2px; }
 .rc-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .rc-switch input:disabled { cursor: not-allowed; }
