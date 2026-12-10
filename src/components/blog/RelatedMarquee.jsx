@@ -55,9 +55,9 @@ export default function RelatedMarquee({ posts }) {
   const items = Array.from({ length: repeats }, () => posts).flat();
 
   return (
-    <section className="blog-marquee" aria-label="Altri articoli del blog">
+    <section className="blog-marquee" aria-labelledby="blog-more-title">
       <div className="wrap blog-marquee__head">
-        <h2 className="t-sec blog-marquee__title-main">Altri articoli</h2>
+        <h2 id="blog-more-title" className="t-sec blog-marquee__title-main">La prossima buona idea</h2>
       </div>
       <div className="blog-marquee__viewport">
         <div className="blog-marquee__track">

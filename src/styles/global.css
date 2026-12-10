@@ -1512,6 +1512,52 @@ a.chip {
 .blog-article__share-btn:hover {
   opacity: 0.8;
 }
+@media (min-width: 1401px) {
+  .blog-article__share-rail .blog-article__share-btn { position: relative; }
+  .blog-article__share-rail .blog-article__share-btn::after {
+    content: attr(aria-label);
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translate(4px, -50%);
+    padding: 8px 12px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 10px;
+    background: var(--btn-fill);
+    color: var(--btn-ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
+  }
+  .blog-article__share-rail .blog-article__share-btn:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+  }
+}
+@media (min-width: 1401px) and (hover: hover) and (pointer: fine) {
+  .blog-article__share-rail .blog-article__share-btn:hover { opacity: 1; }
+  .blog-article__share-rail .blog-article__share-btn:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-article__share-rail .blog-article__share-btn::after { transition: none; }
+}
+@media (min-width: 1401px) {
+  .blog-article__share-rail[data-reading-active='false'] .blog-article__share-btn::after {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
 .blog-article__share-btn--instagram {
   background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
   color: #fff;
