@@ -1246,6 +1246,14 @@ a.chip {
   font-weight: 500;
 }
 
+/* Sfondo di pagina leggermente più scuro in dark mode per i soli articoli
+   di blog: con --bg di base il testo lungo e le immagini perdevano
+   contrasto. :has() individua la pagina articolo senza bisogno di una
+   classe dedicata sul body. */
+:root[data-theme='dark']:has(.blog-article) {
+  --bg: #0d0d0f;
+}
+
 /* La testata (titolo, pill, copertina) è leggermente più larga della
    colonna di lettura sottostante: supera il contenitore stretto con
    margini negativi simmetrici e resta centrata. */
@@ -1278,7 +1286,7 @@ a.chip {
   margin-bottom: 14px;
 }
 .blog-article__title {
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: clamp(32px, 4.3vw, 46px);
   line-height: 1.5;
   letter-spacing: -0.01em;
 }
@@ -1576,7 +1584,7 @@ a.chip {
 }
 
 .blog-article__body {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.5;
 }
 .blog-article__lead {
@@ -1586,13 +1594,13 @@ a.chip {
   color: var(--text-2);
 }
 .blog-article__body h2 {
-  font-size: clamp(22px, 3vw, 28px);
+  font-size: clamp(25px, 3.2vw, 31px);
   margin: 2em 0 0.6em;
   letter-spacing: -0.005em;
 }
 .blog-article__body :is(h2, h3) { scroll-margin-top: 110px; }
 .blog-article__body h3 {
-  font-size: 19px;
+  font-size: 22px;
   margin: 1.6em 0 0.5em;
 }
 .blog-article__body p {
