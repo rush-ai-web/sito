@@ -1,0 +1,13 @@
+/* Solo testo su superfici del tema: controlli e aree a contrasto restano
+   indipendenti, così conservano colori e stati già previsti. */
+.home-page.home-page main :where(h1, h2, h3, h4, h5, h6, p, li:not(:has(svg)), dt, dd, figcaption, blockquote):not(:where(.contrast-card *, .prezzi2__card *, .hero__pill *, .orbit-card.is-open *, .chat-panel__msg--user *, button *, .btn *)),
+.home-page.home-page main :where(.results-demo__core > span, .results-demo__outcome, .results-demo__node:not(.is-active) > strong, .results-demo__node:not(.is-active) > span),
+.home-page.home-page .footer :where(h3, p, a:not(.btn), .footer__base > span:not(:has(button))) {
+  color: #000;
+}
+
+:root[data-theme='dark'] .home-page.home-page main :where(h1, h2, h3, h4, h5, h6, p, li:not(:has(svg)), dt, dd, figcaption, blockquote):not(:where(.contrast-card *, .prezzi2__card *, .hero__pill *, .orbit-card.is-open *, .chat-panel__msg--user *, button *, .btn *)),
+:root[data-theme='dark'] .home-page.home-page main :where(.results-demo__core > span, .results-demo__outcome, .results-demo__node:not(.is-active) > strong, .results-demo__node:not(.is-active) > span),
+:root[data-theme='dark'] .home-page.home-page .footer :where(h3, p, a:not(.btn), .footer__base > span:not(:has(button))) {
+  color: #fff;
+}

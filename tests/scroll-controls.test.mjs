@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { watchNavWidth, watchBackToTop, watchSectionProgress } from '../src/lib/scrollControls.js';
+import { watchNavWidth, watchBackToTop, watchArticleBackToTop, watchSectionProgress } from '../src/lib/scrollControls.js';
 
 function fixture({ section = null } = {}) {
   const previous = Object.fromEntries(['window', 'document', 'IntersectionObserver', 'ResizeObserver'].map(key => [key, globalThis[key]]));
@@ -74,6 +74,53 @@ test('back-to-top observes the original section or page midpoint without any scr
       cleanup(); assert.equal(f.resizes[0].stopped, true);
     } finally { f.restore(); }
   }
+});
+
+test('article back-to-top uses 40% of reading, retains its reached state and recalculates on resize', () => {
+  const f = fixture(), values = [];
+  let height = 5000, measures = 0;
+  f.doc.documentElement = { scrollHeight: 10000 };
+  const article = { getBoundingClientRect() { measures++; return { top: 1000 - f.win.scrollY, height }; } };
+  try {
+    const cleanup = watchArticleBackToTop(article, value => values.push(value));
+    assert.equal(f.markers[0].style.top, '3480px');
+    assert.deepEqual(values, [false]);
+    const io = f.intersections.at(-1);
+    io.callback([{ isIntersecting: true }]);
+    const reads = f.reads();
+    f.scroll(9000);
+    assert.equal(f.reads(), reads, 'No scroll measurement after crossing the threshold');
+    assert.equal(values.at(-1), true);
+    io.callback([{ isIntersecting: false }]);
+    assert.equal(values.at(-1), false);
+    height = 6000;
+    f.resizes[0].callback([]);
+    assert.equal(f.markers[0].style.top, '3880px');
+    f.win.innerHeight = 1000;
+    f.win.dispatchEvent(new Event('resize'));
+    assert.equal(f.markers[0].style.top, '4000px');
+    cleanup();
+    const count = measures;
+    f.win.dispatchEvent(new Event('resize'));
+    assert.equal(measures, count);
+    assert.equal(f.markers[0].removed, true);
+    assert.equal(f.resizes[0].stopped, true);
+  } finally { f.restore(); }
+});
+
+test('article fallback switches exactly at 40% and hides on return above it', () => {
+  const f = fixture(), values = [];
+  let measures = 0;
+  f.win.IntersectionObserver = undefined;
+  try {
+    const cleanup = watchArticleBackToTop({ getBoundingClientRect() { measures++; return { top: 1000, height: 5000 }; } }, value => values.push(value));
+    f.scroll(2679); assert.equal(values.at(-1), false);
+    f.scroll(2680); assert.equal(values.at(-1), true);
+    f.scroll(9000); assert.equal(values.at(-1), true);
+    f.scroll(2679); assert.equal(values.at(-1), false);
+    assert.equal(measures, 1);
+    cleanup();
+  } finally { f.restore(); }
 });
 
 test('timeline reads cached bounds only while visible, with the same center-to-center progress', () => {

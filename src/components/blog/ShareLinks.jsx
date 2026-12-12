@@ -42,13 +42,8 @@ export default function ShareLinks({ url, title, className = '' }) {
 
   return (
     <div className={`blog-article__share ${className}`.trim()}>
-      <button
-        type="button"
-        className="blog-article__share-btn blog-article__share-btn--instagram"
-        onClick={shareInstagram}
-        aria-label="Condividi su Instagram"
-      >
-        <Instagram size={16} strokeWidth={2} />
+      <button type="button" className="blog-article__share-btn" onClick={copyLink} aria-label="Copia link">
+        {copied ? <Check size={16} strokeWidth={2} /> : <Link2 size={16} strokeWidth={2} />}
       </button>
       <a
         className="blog-article__share-btn blog-article__share-btn--whatsapp"
@@ -77,8 +72,13 @@ export default function ShareLinks({ url, title, className = '' }) {
       >
         <Facebook size={16} strokeWidth={2} />
       </a>
-      <button type="button" className="blog-article__share-btn" onClick={copyLink} aria-label="Copia link">
-        {copied ? <Check size={16} strokeWidth={2} /> : <Link2 size={16} strokeWidth={2} />}
+      <button
+        type="button"
+        className="blog-article__share-btn blog-article__share-btn--instagram"
+        onClick={shareInstagram}
+        aria-label="Condividi su Instagram"
+      >
+        <Instagram size={16} strokeWidth={2} />
       </button>
     </div>
   );

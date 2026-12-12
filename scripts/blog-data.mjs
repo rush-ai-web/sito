@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
+import { validateArticleCopy, validateArticleLayout, validateArticleMetadata, validateFinalArticleCta } from './article-rules.mjs';
 
 const CONTENT_DIR = 'content/blog';
 
@@ -34,7 +35,7 @@ function slugify(text) {
    con stato (slug già usati, indice) condiviso tra post diversi darebbe
    id duplicati o persi per via della concorrenza. Aggiunge l'id agli H2
    (serve all'indice cliccabile) e raccoglie {id, text} per ciascuno. */
-function parseMarkdown(content) {
+export function parseMarkdown(content) {
   const headings = [];
   const seen = new Map();
   const marked = new Marked({
@@ -42,11 +43,13 @@ function parseMarkdown(content) {
       heading(token) {
         const html = this.parser.parseInline(token.tokens);
         const text = decodeEntities(html.replace(/<[^>]+>/g, ''));
-        let id = slugify(text) || 'sezione';
+        // Keep existing deep links when editorial numbering is added.
+        let id = slugify(text.replace(/^\d+\.\s+/, '')) || 'sezione';
         const count = seen.get(id) || 0;
         seen.set(id, count + 1);
         if (count > 0) id = `${id}-${count + 1}`;
-        if (token.depth === 2) headings.push({ id, text });
+        if (token.depth === 2) headings.push({ id, text, children: [] });
+        if (token.depth === 3 && headings.length) headings.at(-1).children.push({ id, text });
         return `<h${token.depth} id="${id}">${html}</h${token.depth}>\n`;
       },
     },
@@ -85,20 +88,33 @@ export async function readAllPosts() {
     files.map(async (file) => {
       const slug = file.replace(/\.md$/, '');
       const raw = await readFile(`${CONTENT_DIR}/${file}`, 'utf8');
+      validateArticleCopy(raw, file);
       const { data, content } = matter(raw);
       if (!data.title || !data.date) {
         throw new Error(`content/blog/${file}: servono "title" e "date" nel frontmatter`);
       }
+      validateArticleMetadata(data, file);
+      const placements = [...content.matchAll(/<!-- rush:cta:(\d+) -->/g)];
+      if (!data.intro || !Array.isArray(data.ctas) || data.ctas.length < 2
+        || data.ctas.some((cta, index) => !cta.question || !cta.text
+          || placements.filter((match) => Number(match[1]) === index).length !== 1)
+        || placements.some((match) => !data.ctas[Number(match[1])])) {
+        throw new Error(`content/blog/${file}: servono intro, almeno due CTA con question/text e un marker rush:cta per ciascuna`);
+      }
       const { bodyHtml, headings } = parseMarkdown(content);
+      validateFinalArticleCta(content, file);
+      validateArticleLayout(bodyHtml, headings, file);
       const words = wordCount(content);
       return {
         slug,
         sourcePath: `${CONTENT_DIR}/${file}`,
         title: data.title,
         excerpt: data.excerpt || '',
+        intro: data.intro || data.excerpt || '',
+        ctas: data.ctas || [],
         date: data.date,
         dateModified: data.dateModified || data.date,
-        sector: data.sector || 'generale',
+        sector: data.sector,
         cluster: data.cluster || null,
         keyword: data.keyword || '',
         image: data.image || null,

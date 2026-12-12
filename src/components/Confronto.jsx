@@ -82,8 +82,7 @@ export default function Confronto() {
           aria-label="Tabella comparativa: Rush a confronto con SaaS verticale, software house e freelance."
         >
           <div className="cf-grid" style={{ '--rows': RIGHE.length }}>
-            {/* colonne dei nomi: partono dal nome (riga 1) fino in fondo.
-                Rush = bordo accento, gli altri = bordo scuro. */}
+            {/* Colonne dal nome (riga 1) fino in fondo, con bordi uguali. */}
             <div className="cf-col-deco cf-col-deco--rush" aria-hidden="true" />
             <div className="cf-col-deco cf-col-deco--other" style={{ gridColumn: 3 }} aria-hidden="true" />
             <div className="cf-col-deco cf-col-deco--other" style={{ gridColumn: 4 }} aria-hidden="true" />

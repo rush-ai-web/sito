@@ -1,5 +1,7 @@
-import { useRef } from 'react';
-import { Sparkles, Clock, Calendar, ArrowDown } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Clock, Calendar } from 'lucide-react';
+import ArticleCta from './ArticleCta';
+import ArticleHeadlineText from './ArticleHeadlineText';
 import BlogChrome from './BlogChrome';
 import ReadingProgress from './ReadingProgress';
 import TableOfContents from './TableOfContents';
@@ -14,20 +16,38 @@ function formatDate(iso) {
 export default function BlogPost({ post }) {
   const sector = sectorBySlug(post.sector);
   const bodyRef = useRef(null);
+  const readingRef = useRef(null);
+  const endRef = useRef(null);
+  const [railsVisible, setRailsVisible] = useState(true);
   const hasToc = post.headings && post.headings.length >= 2;
   const hasPager = post.prev || post.next;
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://rush-ai.it';
   const shareUrl = `${origin}/blog/${post.slug}`;
 
+  useEffect(() => {
+    const reading = readingRef.current;
+    const end = endRef.current;
+    if (!reading || !end) return;
+    const sync = () => setRailsVisible(end.getBoundingClientRect().top > window.innerHeight);
+    // Observing both the long reading area and its end also catches instant
+    // jumps straight to the footer, which can skip a small sentinel entirely.
+    const observer = new IntersectionObserver(sync);
+    observer.observe(reading);
+    observer.observe(end);
+    window.addEventListener('resize', sync);
+    sync();
+    return () => { observer.disconnect(); window.removeEventListener('resize', sync); };
+  }, [post.slug]);
+
   return (
     <BlogChrome>
       <ReadingProgress targetRef={bodyRef} />
-      <div className="blog-article__share-rail" aria-label="Condividi l'articolo">
+      <div className="blog-article__share-rail" data-reading-active={railsVisible} aria-label="Condividi l'articolo">
         <ShareLinks url={shareUrl} title={post.title} className="blog-article__share--vertical" />
       </div>
-      <article className="blog-article">
-        <div className="wrap blog-article__grid">
-          <div className="blog-article__headrow fx-spot fx-accent-glow">
+      <article className="blog-article" data-reading-active={railsVisible}>
+        <div className="wrap blog-article__grid" ref={readingRef}>
+          <div className="blog-article__headrow">
             <nav className="blog-breadcrumb blog-breadcrumb--sm" aria-label="Posizione nel sito">
               <a href="/">Rush AI</a>
               <span aria-hidden="true">/</span>
@@ -35,13 +55,9 @@ export default function BlogPost({ post }) {
               <span aria-hidden="true">/</span>
               <span aria-current="page">{post.title}</span>
             </nav>
-            <h1 className="blog-article__title">{post.title}</h1>
+            <h1 className="blog-article__title"><ArticleHeadlineText>{post.title}</ArticleHeadlineText></h1>
 
             <div className="blog-article__pills">
-              <span className="chip chip--surface">
-                <Sparkles size={14} strokeWidth={2} />
-                Rush AI
-              </span>
               <a className="chip chip--surface" href={`/blog/categoria/${sector.slug}/`}>
                 {sector.label}
               </a>
@@ -56,6 +72,8 @@ export default function BlogPost({ post }) {
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
               </span>
             </div>
+
+            <p className="blog-article__intro"><ArticleHeadlineText>{post.intro || post.excerpt}</ArticleHeadlineText></p>
 
             {post.image ? (
               <div className="blog-article__cover">
@@ -83,17 +101,12 @@ export default function BlogPost({ post }) {
             {hasToc ? <TableOfContents headings={post.headings} /> : null}
 
             <div className="blog-article__main">
-              <div className="blog-article__body" ref={bodyRef} dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
-
-              <div className="blog-article__cta">
-                <p className="blog-article__cta-title">Vuoi smettere di rincorrere i dati sparsi tra Excel e gestionali?</p>
-                <p className="blog-article__cta-text">Rush AI collega gli strumenti che usi già e ti dà le risposte in un posto solo.</p>
-                <a className="btn btn--primary btn--hero" href="/#contatti">
-                  Parliamo della tua attività
-                  <span className="btn__badge">
-                    <ArrowDown size={16} strokeWidth={2.2} />
-                  </span>
-                </a>
+              <div className="blog-article__body" ref={bodyRef}>
+                {post.bodyHtml.split(/<!-- rush:cta:(\d+) -->/).map((part, index) => {
+                  if (index % 2 === 0) return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
+                  const cta = post.ctas?.[Number(part)];
+                  return cta ? <ArticleCta key={index} {...cta} sector={post.sector} /> : null;
+                })}
               </div>
 
               {hasPager ? (
@@ -116,9 +129,14 @@ export default function BlogPost({ post }) {
                   )}
                 </nav>
               ) : null}
+              <div className="blog-article__share-end" role="group" aria-labelledby="article-share-label">
+                <p id="article-share-label">Condividi questo articolo:</p>
+                <ShareLinks url={shareUrl} title={post.title} className="blog-article__share--bottom" />
+              </div>
             </div>
           </div>
         </div>
+        <div className="blog-article__end" ref={endRef} aria-hidden="true" />
         <RelatedMarquee posts={post.others} />
       </article>
     </BlogChrome>
