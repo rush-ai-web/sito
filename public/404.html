@@ -35,7 +35,7 @@
 
       :root[data-theme='dark'] {
         color-scheme: dark;
-        --bg: #17171a;
+        --bg: #0d0d0f;
         --surface: #222225;
         --surface-2: #2b2b2e;
         --text: #f5f5f7;
@@ -542,7 +542,7 @@
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         if (next === 'dark') root.dataset.theme = 'dark';
         else delete root.dataset.theme;
-        themeMeta.setAttribute('content', next === 'dark' ? '#17171a' : '#fafaf9');
+        themeMeta.setAttribute('content', next === 'dark' ? '#0d0d0f' : '#fafaf9');
         try { localStorage.setItem('rush-theme', next); } catch (_) {}
       });
 

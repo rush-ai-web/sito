@@ -16,7 +16,7 @@
         try { t = localStorage.getItem('rush-theme'); } catch (e) {}
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', t);
-        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#17171A');
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0D0D0F');
       })();
     </script>
     <meta name="application-name" content="Rush Ristorazione" />

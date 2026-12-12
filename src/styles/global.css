@@ -1246,14 +1246,6 @@ a.chip {
   font-weight: 500;
 }
 
-/* Sfondo di pagina leggermente più scuro in dark mode per i soli articoli
-   di blog: con --bg di base il testo lungo e le immagini perdevano
-   contrasto. :has() individua la pagina articolo senza bisogno di una
-   classe dedicata sul body. */
-:root[data-theme='dark']:has(.blog-article) {
-  --bg: #0d0d0f;
-}
-
 /* La testata (titolo, pill, copertina) è leggermente più larga della
    colonna di lettura sottostante: supera il contenitore stretto con
    margini negativi simmetrici e resta centrata. */
@@ -9372,11 +9364,11 @@ body.risto-orange-page .hero__title {
   box-shadow: var(--sh-2);
 }
 :root[data-theme='dark'] .rh-metrics {
-  --surface: #17171a;
+  --surface: #0d0d0f;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .rh-metrics {
-    --surface: #17171a;
+    --surface: #0d0d0f;
   }
 }
 .rh-metrics__bar {

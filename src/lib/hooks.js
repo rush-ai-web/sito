@@ -119,7 +119,7 @@ function applyTheme(next) {
   const root = document.documentElement;
   if (root.getAttribute('data-theme') !== next) root.setAttribute('data-theme', next);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', next === 'dark' ? '#17171A' : '#FAFAF9');
+  if (meta) meta.setAttribute('content', next === 'dark' ? '#0D0D0F' : '#FAFAF9');
   themeListeners.forEach((listener) => listener());
 }
 
