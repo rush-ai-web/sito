@@ -16,16 +16,22 @@ Un gestionale ha senso quando il problema non è più "dove scrivo questo dato" 
 
 ## I segnali che è il momento giusto
 
-Non esiste una soglia di fatturato o di dipendenti che decide per te. Esistono invece sintomi operativi, e di solito arrivano insieme, non uno alla volta:
+Non esiste una soglia di fatturato o di dipendenti che decide per te.
 
-- **Rifai lo stesso lavoro in più posti.** Lo stesso cliente, lo stesso articolo di magazzino, lo stesso fornitore esistono su tre file diversi, e aggiornarli tutti insieme richiede più tempo del lavoro che dovrebbero descrivere.
+Esistono invece sintomi operativi. E di solito arrivano insieme, non uno alla volta:
+
+- **Rifai lo stesso lavoro in più posti.** Lo stesso cliente, lo stesso articolo di magazzino, lo stesso fornitore esistono su 3 file diversi. Aggiornarli tutti insieme richiede più tempo del lavoro che dovrebbero descrivere.
 - **Le decisioni aspettano i dati, non il contrario.** Prima di rispondere a un cliente su una disponibilità, o di decidere un riordino, serve chiedere a qualcuno che "controlla meglio lui". Il dato esiste, ma non è raggiungibile quando serve.
-- **Hai superato la capacità di un responsabile unico.** Finché una sola persona tiene tutto a mente, i buchi si notano. Quando il controllo è distribuito su più persone senza una fonte comune, gli errori restano invisibili finché non diventano un problema con un cliente o un fornitore.
+- **Hai superato la capacità di un responsabile unico.** Finché una sola persona tiene tutto a mente, i buchi si notano. Quando il controllo è distribuito su più persone senza una fonte comune, gli errori restano invisibili finché non diventano un problema.
 
 <div class="blog-split">
 <div class="blog-split__text">
 
-<p>Se riconosci anche solo due di questi tre punti, il costo di non cambiare è già superiore al costo di valutare un cambiamento. Il problema è che il costo di restare fermi è silenzioso: non compare come una voce di spesa, ma come tempo perso, errori ricorrenti e occasioni mancate che nessuno mette mai in conto per quello che sono davvero.</p>
+Se riconosci anche solo 2 di questi 3 punti, <u>il costo di non cambiare è già superiore al costo di valutare un cambiamento</u>.
+
+Il problema è che il costo di restare fermi è silenzioso. Non compare come una voce di spesa.
+
+Compare come tempo perso, errori ricorrenti e occasioni mancate che nessuno mette mai in conto per quello che sono davvero.
 
 </div>
 <div class="blog-split__media">
@@ -35,17 +41,27 @@ Non esiste una soglia di fatturato o di dipendenti che decide per te. Esistono i
 
 ## Cosa guardare prima di scegliere
 
-Una volta deciso che ti serve, la scelta del software è dove si gioca davvero il risultato. Tre criteri contano più di tutto il resto, e nell'ordine in cui ha senso valutarli:
+Una volta deciso che ti serve, la scelta del software è dove si gioca davvero il risultato.
 
-1. **Copre i tuoi processi, o ti chiede di adattarti ai suoi?** Un gestionale pensato per il caso medio del tuo settore funziona bene se i tuoi processi sono vicini a quel caso medio. Se hai un'eccezione che si ripete sempre (un fornitore gestito diversamente, un flusso di approvazione specifico), capisci subito se il software la prevede o se dovrai aggirarla con fogli Excel paralleli, che è esattamente il problema che volevi risolvere.
-2. **Quanto costa partire, non solo quanto costa al mese.** Il canone mensile è la parte visibile del prezzo. La parte che sorprende è il tempo di configurazione, la migrazione dei dati storici, e le settimane in cui il team lavora su due sistemi insieme. Chiedi sempre una stima di queste tre cose prima di firmare, non solo il listino.
+3 criteri contano più di tutto il resto, e nell'ordine in cui ha senso valutarli:
+
+1. **Copre i tuoi processi, o ti chiede di adattarti ai suoi?** Un gestionale pensato per il caso medio del tuo settore funziona bene se i tuoi processi sono vicini a quel caso medio. Se hai un'eccezione che si ripete sempre, capisci subito se il software la prevede o se dovrai aggirarla con fogli Excel paralleli — che è esattamente il problema che volevi risolvere.
+2. **Quanto costa partire, non solo quanto costa al mese.** Il canone mensile è la parte visibile del prezzo. La parte che sorprende è il tempo di configurazione, la migrazione dei dati storici, e le settimane in cui il team lavora su 2 sistemi insieme. Chiedi sempre una stima di queste 3 cose prima di firmare, non solo il listino.
 3. **Cosa succede se devi disdire.** I tuoi dati restano esportabili in un formato che puoi riusare altrove, o restano chiusi dentro il software che hai scelto? Un fornitore serio risponde a questa domanda in modo diretto, prima ancora che tu la faccia.
 
 ## L'errore più comune: comprare la piattaforma invece del problema
 
-Capita spesso di scegliere un gestionale perché "lo usano le aziende come la mia", senza aver scritto da nessuna parte quale problema specifico deve risolvere. Il risultato è un sistema che fa tutto in teoria e niente in pratica, perché nessuno ha configurato bene la parte che serviva davvero, e il resto delle funzioni resta inutilizzato ma pagato lo stesso.
+Capita spesso di scegliere un gestionale perché "lo usano le aziende come la mia".
 
-Il modo per evitarlo è scrivere, prima di guardare qualsiasi demo, le tre cose che oggi ti fanno perdere più tempo o generano più errori. Non "vogliamo un gestionale migliore": qualcosa di misurabile, tipo "il riordino di magazzino richiede un giro di tre persone" o "le fatture da incassare non sono mai aggiornate in tempo reale". Ogni demo va giudicata su quelle tre cose, non sulla lista completa di funzioni che il venditore ti mostra.
+Senza aver scritto da nessuna parte quale problema specifico deve risolvere.
+
+Il risultato è un sistema che <u>fa tutto in teoria e niente in pratica</u>: nessuno ha configurato bene la parte che serviva davvero, e il resto delle funzioni resta inutilizzato ma pagato lo stesso.
+
+Il modo per evitarlo è scrivere, prima di guardare qualsiasi demo, le 3 cose che oggi ti fanno perdere più tempo o generano più errori.
+
+Non "vogliamo un gestionale migliore": qualcosa di misurabile, tipo "il riordino di magazzino richiede un giro di 3 persone" o "le fatture da incassare non sono mai aggiornate in tempo reale".
+
+Ogni demo va giudicata su quelle 3 cose, non sulla lista completa di funzioni che il venditore ti mostra.
 
 ## Gestionale generico o su misura: come confrontarli
 
@@ -58,18 +74,30 @@ Il modo per evitarlo è scrivere, prima di guardare qualsiasi demo, le tre cose 
 | **Rischio principale** | Il software non si adatta a un'eccezione importante | Non serve se i tuoi processi sono già standard |
 
 <div class="blog-split blog-split--reverse">
-<div class="blog-split__media">
-<img src="/blog/illustrations/gestionale-balance-scale.svg" alt="Illustrazione di una bilancia che confronta un piatto con un grafico dati e un piatto con una recensione software, a simboleggiare il confronto tra gestionale generico e su misura" loading="lazy" width="800" height="800">
-</div>
 <div class="blog-split__text">
 
-<p>Non è un confronto tra "buono" e "cattivo": è un confronto tra due risposte diverse alla stessa domanda, ed entrambe sono giuste per aziende diverse. Un gestionale generico paga quando i tuoi processi sono già abbastanza standard da entrarci senza fatica. Una soluzione su misura, come il centralizzatore che costruiamo con Rush AI, paga quando vuoi collegare gli strumenti che già usi (cassa, fatturazione, magazzino) senza doverli sostituire tutti insieme.</p>
+Non è un confronto tra "buono" e "cattivo".
 
+È un confronto tra 2 risposte diverse alla stessa domanda, ed entrambe sono giuste per aziende diverse.
+
+Un gestionale generico paga quando i tuoi processi sono già abbastanza standard da entrarci senza fatica.
+
+Una soluzione su misura, come il centralizzatore che costruiamo con Rush AI, paga quando vuoi <u>collegare gli strumenti che già usi</u> (cassa, fatturazione, magazzino) senza doverli sostituire tutti insieme.
+
+</div>
+<div class="blog-split__media">
+<img src="/blog/illustrations/gestionale-balance-scale.svg" alt="Illustrazione di una bilancia che confronta un piatto con un grafico dati e un piatto con una recensione software, a simboleggiare il confronto tra gestionale generico e su misura" loading="lazy" width="800" height="800">
 </div>
 </div>
 
 ## In sintesi
 
-Il momento giusto per un gestionale non si misura a calendario: si misura su quanti dati rifai a mano, quante decisioni aspettano un giro di telefonate, e quanto spesso un errore invisibile diventa un problema visibile con un cliente. Quando quei segnali ci sono, il criterio di scelta più importante non è la lista di funzioni, ma quanto il software rispetta i processi che hai oggi invece di chiederti di riscriverli da zero.
+Il momento giusto per un gestionale non si misura a calendario.
 
-Se vuoi capire se è il momento giusto per la tua attività, e quale delle due strade ha più senso nel tuo caso, [parliamo della tua attività](/#contatti): 30 minuti per avere un quadro chiaro, zero impegno.
+Si misura su quanti dati rifai a mano, quante decisioni aspettano un giro di telefonate, e quanto spesso un errore invisibile diventa un problema visibile con un cliente.
+
+Quando quei segnali ci sono, il criterio di scelta più importante non è la lista di funzioni. È **quanto il software rispetta i processi che hai oggi**, invece di chiederti di riscriverli da zero.
+
+Se vuoi capire se è il momento giusto per la tua attività, e quale delle 2 strade ha più senso nel tuo caso, [parliamo della tua attività](/#contatti).
+
+30 minuti per avere un quadro chiaro, <u>zero impegno</u>.
