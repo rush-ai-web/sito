@@ -6,7 +6,10 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Introduzione, elenchi e titoli
 
-- Usare un’interlinea `1.5` per tutti i testi, inclusi titoli e corpo.
+- Usare un'interlinea `1.5` per il corpo del testo, l'introduzione, le
+  didascalie e gli altri testi editoriali. Titoli e intestazioni (H1-H4 e gli
+  altri elementi con ruolo di titolo) usano `1.2`, più compatto, in coerenza
+  con il resto del sito.
 
 - Titoli lunghi al massimo 57 caratteri, spazi e punteggiatura inclusi, come
   `Alternative a Excel per la tua PMI: 3 opzioni a confronto`. Il limite vale

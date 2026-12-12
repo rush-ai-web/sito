@@ -306,7 +306,7 @@ h3,
 h4 {
   margin: 0;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.2;
 }
 
 /* Titolo hero - Inter uppercase bold, come la testata hero */
@@ -315,7 +315,7 @@ h4 {
   font-weight: 800;
   font-size: clamp(38px, 6.2vw, 78px);
   letter-spacing: -0.03em;
-  line-height: 1.5;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
@@ -325,7 +325,7 @@ h4 {
   font-weight: 800;
   font-size: clamp(26px, 3.2vw, 40px);
   letter-spacing: -0.03em;
-  line-height: 1.5;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
@@ -336,7 +336,7 @@ h4 {
 .t-card {
   font-size: clamp(19px, 1.5vw, 22px);
   letter-spacing: -0.018em;
-  line-height: 1.5;
+  line-height: 1.2;
 }
 
 .t-body {
@@ -977,7 +977,7 @@ main {
   margin: 6px 0 10px;
   font-size: 17.5px;
   letter-spacing: -0.015em;
-  line-height: 1.5;
+  line-height: 1.2;
   font-weight: 600;
 }
 
@@ -1287,7 +1287,7 @@ a.chip {
 }
 .blog-article__title {
   font-size: clamp(32px, 4.3vw, 46px);
-  line-height: 1.5;
+  line-height: 1.2;
   letter-spacing: -0.01em;
 }
 .blog-article__pills {
@@ -1763,7 +1763,7 @@ a.chip {
   font-size: clamp(24px, 3vw, 30px);
   font-weight: 650;
   letter-spacing: -0.035em;
-  line-height: 1.5;
+  line-height: 1.2;
   text-wrap: balance;
 }
 .blog-article__body .graphic-context { margin: 12px 0 0; font-size: 14px; }
@@ -1908,7 +1908,7 @@ a.chip {
 .blog-article__body .article-cta h3 {
   margin: 0;
   font-size: 21px;
-  line-height: 1.5;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -2104,7 +2104,7 @@ a.chip {
 .blog-marquee__title {
   font-size: 15.5px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.2;
   margin-bottom: 10px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -2225,7 +2225,7 @@ a.chip {
 .blog-index__item-title {
   max-width: 20ch;
   font-size: clamp(20px, 1.9vw, 26px);
-  line-height: 1.5;
+  line-height: 1.2;
   letter-spacing: -0.025em;
 }
 .blog-index__item-excerpt {
@@ -2667,7 +2667,7 @@ a.chip {
   font-family: var(--ff-body);
   font-weight: 800;
   font-size: clamp(30px, 3.5vw, 45px);
-  line-height: 1.5;
+  line-height: 1.2;
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
@@ -3599,7 +3599,7 @@ a.chip {
   margin: 0;
   font-size: 22px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
@@ -4265,7 +4265,7 @@ a.chip {
 .sol-card__t {
   font-size: 15.5px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.2;
   letter-spacing: -0.01em;
 }
 
@@ -5982,7 +5982,7 @@ textarea.input::-webkit-scrollbar {
   font-weight: 700;
   color: var(--text);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.2;
 }
 
 .tl-item__d {
@@ -6422,7 +6422,7 @@ textarea.input::-webkit-scrollbar {
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.012em;
-  line-height: 1.5;
+  line-height: 1.2;
   color: var(--text-2);
   transition: color 0.25s ease;
 }
@@ -8002,7 +8002,7 @@ textarea.input::-webkit-scrollbar {
   font-weight: 600;
   color: var(--text);
   margin: 7px 0 5px;
-  line-height: 1.5;
+  line-height: 1.2;
 }
 
 .prezzi2__step-d {
@@ -8144,7 +8144,7 @@ textarea.input::-webkit-scrollbar {
   font-weight: 700;
   color: var(--text);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.2;
 }
 
 .tl-item__d {
@@ -8368,7 +8368,7 @@ textarea.input::-webkit-scrollbar {
   margin: 0 0 14px;
   font-size: 17px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.2;
   color: var(--text);
 }
 .wiz__group {
@@ -9067,7 +9067,7 @@ body.risto-orange-page::-webkit-scrollbar-thumb {
 }
 
 body.risto-orange-page .hero__title {
-  line-height: 1.5;
+  line-height: 1.2;
 }
 
 @media (max-width: 720px) {
@@ -9129,7 +9129,7 @@ body.risto-orange-page .hero__title {
 .rh-fx-tile__t {
   font-size: 13.5px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.2;
   color: var(--text);
 }
 .rh-fx-tile__cta {
@@ -9208,7 +9208,7 @@ body.risto-orange-page .hero__title {
 .rh-fx-modal__head strong {
   font-size: 18px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.2;
   color: var(--text);
 }
 .rh-fx-modal__body {
@@ -9629,7 +9629,7 @@ body.risto-orange-page .hero__title {
   font-size: clamp(18px, 1.8vw, 22px);
   font-weight: 720;
   letter-spacing: -0.025em;
-  line-height: 1.5;
+  line-height: 1.2;
 }
 
 .onb__meta .onb__t {
