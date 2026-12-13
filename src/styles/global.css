@@ -1860,6 +1860,73 @@ a.chip {
   .reconcile-graphic__join::after { top: 13px; }
 }
 
+/* Confronto a barre: due righe, stessa leggenda (pezzi/valore), lunghezza
+   della barra proporzionale ai giorni di giacenza. Usato per mostrare che
+   capitale uguale può restare fermo per tempi molto diversi. */
+.turnover-compare__rows {
+  display: grid;
+  gap: 28px;
+  margin-block: 32px;
+}
+.turnover-compare__row {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: 20px;
+}
+.turnover-compare__label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.turnover-compare__label span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.turnover-compare__track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--hairline-strong);
+  overflow: hidden;
+}
+.turnover-compare__bar {
+  position: absolute;
+  inset: 0;
+  width: var(--pct, 50%);
+  border-radius: inherit;
+  background: var(--accent);
+}
+.turnover-compare__bar.is-slow {
+  background: color-mix(in srgb, var(--accent) 55%, #050b24 45%);
+}
+.turnover-compare__value {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.turnover-compare__value span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-2);
+}
+@media (max-width: 700px) {
+  .turnover-compare__row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .turnover-compare__value {
+    text-align: left;
+  }
+}
+
 .article-cta {
   position: relative;
   isolation: isolate;
