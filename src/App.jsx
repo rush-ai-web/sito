@@ -14,6 +14,7 @@ import Ristorazione from './components/Ristorazione';
 import Confronto from './components/Confronto';
 import Prezzi from './components/Prezzi';
 import Faq from './components/Faq';
+import BlogPreview from './components/BlogPreview';
 import Cta from './components/Cta';
 import Footer from './components/Footer';
 import Fab from './components/Fab';
@@ -66,6 +67,8 @@ export default function App() {
           <span className="glow bulb white l" style={{ top: '78%' }} />
           {/* FAQ: bulb neutro a destra */}
           <span className="glow bulb black r" style={{ top: '86%' }} />
+          {/* Blog: bulb accento a sinistra, leggero */}
+          <span className="glow bulb accent l" style={{ top: '91%' }} />
           {/* CTA: i bulb sono direttamente in Cta.jsx, clippati dalla sezione */}
         </div>
         {/* chiaro */}
@@ -89,6 +92,9 @@ export default function App() {
         <Confronto />
         <Prezzi />
         <Faq />
+        {/* dopo le domande, prima della spinta finale: contenuto per chi
+            non è ancora pronto a parlare ma vuole saperne di più */}
+        <BlogPreview />
         {/* scuro */}
         <Cta />
       </main>

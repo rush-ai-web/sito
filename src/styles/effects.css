@@ -839,6 +839,12 @@
   padding-block: 4px;
 }
 
+@media (max-width: 760px) {
+  .marquee__track {
+    gap: 28px;
+  }
+}
+
 .sector-chip {
   display: inline-flex;
   align-items: center;

@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "indice-rotazione-magazzino-retail",
+    "title": "Indice di rotazione del magazzino: la merce ferma costa",
+    "image": "/blog/rotazione-magazzino-negozio-cover.jpg",
+    "imageAlt": "Scaffali in legno di un negozio con maglioni piegati ordinatamente ed etichette di prezzo visibili",
+    "date": "2026-12-13",
+    "readingMinutes": 7
+  },
+  {
+    "slug": "food-cost-ristorante-conti-non-tornano",
+    "title": "Food cost ristorante: perché i conti non tornano?",
+    "image": "/blog/food-cost-ristorante-copertina-collage-v2.jpg",
+    "imageAlt": "Collage editoriale visto dall'alto con un piatto di pasta, ingredienti, scarti di preparazione e comande sul pass di cucina",
+    "date": "2026-12-10",
+    "readingMinutes": 8
+  },
+  {
+    "slug": "excel-gestionale-centralizzatore-pmi",
+    "title": "Alternative a Excel per la tua PMI: 3 opzioni a confronto",
+    "image": "/blog/excel-gestionale-caffe-v6.jpg",
+    "imageAlt": "Computer sul banco di una caffetteria con un foglio Excel di scorte per caffè, latte, tè, zucchero e cornetti, barra multifunzione, formula e schede visibili",
+    "date": "2026-12-05",
+    "readingMinutes": 8
+  }
+]

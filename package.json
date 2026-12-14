@@ -4,8 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/gen-home-blog-data.mjs",
     "dev": "vite",
     "test": "node --test tests/*.test.mjs",
+    "prebuild": "node scripts/gen-home-blog-data.mjs",
     "build": "vite build && node scripts/prerender.mjs && node scripts/build-blog.mjs",
     "preview": "vite preview"
   },

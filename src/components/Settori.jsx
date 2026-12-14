@@ -9,7 +9,7 @@ import {
   Scissors,
 } from 'lucide-react';
 import { Head } from './ui';
-import { useAnimationActivity } from '../lib/hooks';
+import { useAnimationActivity, useIsMobile } from '../lib/hooks';
 import { useReducedMotion } from '../lib/preferences';
 
 const SETTORI = [
@@ -30,7 +30,9 @@ const SETTORI = [
 export default function Settori() {
   const reduce = useReducedMotion();
   const [stripRef, active] = useAnimationActivity();
+  const isMobile = useIsMobile();
   const loop = !reduce && active;
+  const duration = isMobile ? 21 : 34;
 
   return (
     <section data-tone="light" className="section section--strip">
@@ -45,7 +47,7 @@ export default function Settori() {
         <motion.div
           className="marquee__track"
           animate={loop ? { x: ['0%', '-50%'] } : { x: '0%' }}
-          transition={loop ? { duration: 34, ease: 'linear', repeat: Infinity } : { duration: 0 }}
+          transition={loop ? { duration, ease: 'linear', repeat: Infinity } : { duration: 0 }}
         >
           {[0, 1].map((copy) =>
             SETTORI.map(({ icon: Icon, label }) => (

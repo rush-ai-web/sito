@@ -401,7 +401,7 @@ h4 {
 }
 
 .head.head--settori {
-  margin-bottom: 28px;
+  margin-bottom: 48px;
 }
 
 .head.head--faq-home {
@@ -2206,6 +2206,70 @@ a.chip {
     padding-inline: 24px;
   }
   .blog-marquee__card[data-marquee-dup] {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   Anteprima blog in home: testata a bordo .wrap (titolo a sx, CTA
+   a dx) e sotto lo stesso carosello a scorrimento continuo del
+   blog (.blog-marquee__card e affini), ma a piena larghezza di
+   sezione come il nastro dei settori, non del "breakout" a 100vw
+   usato dentro la colonna di lettura degli articoli.
+   ------------------------------------------------------------ */
+.home-blog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.home-blog__head .t-sec {
+  margin: 0;
+  max-width: 480px;
+}
+.home-blog__viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.home-blog__track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  padding: 4px 24px 8px;
+  animation: blog-marquee-scroll 42s linear infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-blog__viewport:hover .home-blog__track {
+    animation-play-state: paused;
+  }
+}
+.home-blog__viewport:focus-within .home-blog__track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-blog__track {
+    animation: none;
+  }
+}
+@media (max-width: 860px), (hover: none) {
+  .home-blog__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .home-blog__viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .home-blog__track {
+    animation: none;
+    padding-inline: 24px;
+  }
+  .home-blog__track .blog-marquee__card[data-marquee-dup] {
     display: none;
   }
 }
