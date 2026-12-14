@@ -1310,6 +1310,42 @@ a.chip {
     object-fit: contain;
   }
 }
+/* ------------------------------------------------------------
+   La copertina "continua" dalla card all'articolo.
+   È la stessa immagine nei due posti: con le View Transition
+   cross-document il browser la porta dalla posizione nella card a
+   quella nella testata, invece di far sparire e ricomparire la
+   pagina. Il nome dev'essere unico nella pagina, quindi l'attributo
+   [data-cover-vt] viene spostato sulla card cliccata da
+   lib/cover-transition.js. Dove non è supportato (oggi Firefox) la
+   navigazione resta quella normale: non c'è nessun fallback da
+   caricare, e il peso aggiunto sono poche righe di CSS.
+   ------------------------------------------------------------ */
+@view-transition {
+  navigation: auto;
+}
+[data-cover-vt] {
+  view-transition-name: blog-cover;
+}
+/* Nella card l'immagine è ritagliata 16/9, nella testata è alta 450px:
+   senza questo il browser la stira mentre cambia proporzioni. */
+::view-transition-old(blog-cover),
+::view-transition-new(blog-cover) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+::view-transition-group(blog-cover) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--e-lift);
+}
+/* chi ha chiesto meno animazioni naviga come sempre */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
 .blog-article__cover-credit {
   margin-top: 6px;
   font-size: 0.75rem;
@@ -2071,43 +2107,23 @@ a.chip {
 .blog-marquee__title-main {
   text-align: center;
 }
+/* Scorre a mano se le card non ci stanno; la barra di scorrimento resta
+   nascosta (quella accento globale sotto le card era solo rumore). */
 .blog-marquee__viewport {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 64px,
-    black calc(100% - 64px),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 64px,
-    black calc(100% - 64px),
-    transparent
-  );
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.blog-marquee__viewport::-webkit-scrollbar {
+  display: none;
 }
 .blog-marquee__track {
   display: flex;
   gap: 20px;
-  width: max-content;
+  /* centrate sotto al titolo finché ci stanno; "safe" evita che in
+     overflow la prima card finisca fuori dallo scroll */
+  justify-content: safe center;
+  min-width: max-content;
   padding: 8px 24px 16px;
-  animation: blog-marquee-scroll 42s linear infinite;
-}
-@keyframes blog-marquee-scroll {
-  to { transform: translateX(-50%); }
-}
-@media (hover: hover) and (pointer: fine) {
-  .blog-marquee__viewport:hover .blog-marquee__track {
-    animation-play-state: paused;
-  }
-}
-.blog-marquee__viewport:focus-within .blog-marquee__track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .blog-marquee__track {
-    animation: none;
-  }
 }
 .blog-marquee__card {
   flex: 0 0 272px;
@@ -2191,31 +2207,18 @@ a.chip {
   font-weight: 600;
   color: var(--accent);
 }
-/* Sotto gli ~860px (stessa soglia del passaggio a una colonna del corpo
-   articolo) niente più animazione: il track torna scrollabile a mano,
-   senza il secondo mazzo di card duplicate che servirebbe solo al loop. */
 @media (max-width: 860px), (hover: none) {
   .blog-marquee__viewport {
-    overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .blog-marquee__track {
-    animation: none;
-    padding-inline: 24px;
-  }
-  .blog-marquee__card[data-marquee-dup] {
-    display: none;
   }
 }
 
 /* ------------------------------------------------------------
    Anteprima blog in home: testata a bordo .wrap (titolo a sx, CTA
-   a dx) e sotto lo stesso carosello a scorrimento continuo del
-   blog (.blog-marquee__card e affini), ma a piena larghezza di
-   sezione come il nastro dei settori, non del "breakout" a 100vw
-   usato dentro la colonna di lettura degli articoli.
+   a dx) e sotto una riga con le stesse card del blog
+   (.blog-marquee__card e affini), a piena larghezza di sezione
+   come il nastro dei settori, non del "breakout" a 100vw usato
+   dentro la colonna di lettura degli articoli.
    ------------------------------------------------------------ */
 .home-blog__head {
   display: flex;
@@ -2236,30 +2239,23 @@ a.chip {
   justify-content: center;
   margin-top: 36px;
 }
+/* Scorre a mano quando le card superano la larghezza. La barra di
+   scorrimento resta nascosta: quella accento globale sotto le card era
+   solo rumore visivo. */
 .home-blog__viewport {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.home-blog__viewport::-webkit-scrollbar {
+  display: none;
 }
 .home-blog__track {
   display: flex;
   gap: 20px;
   width: max-content;
-  padding: 4px 24px 8px;
-  animation: blog-marquee-scroll 42s linear infinite;
-}
-@media (hover: hover) and (pointer: fine) {
-  .home-blog__viewport:hover .home-blog__track {
-    animation-play-state: paused;
-  }
-}
-.home-blog__viewport:focus-within .home-blog__track {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-blog__track {
-    animation: none;
-  }
+  /* la prima card parte dove parte il titolo (bordo interno di .wrap),
+     non dal bordo del viewport */
+  padding: 4px max(24px, calc((100% - var(--maxw)) / 2 + 24px)) 8px;
 }
 @media (max-width: 860px), (hover: none) {
   .home-blog__head {
@@ -2276,17 +2272,10 @@ a.chip {
     display: flex;
   }
   .home-blog__viewport {
-    overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    -webkit-mask-image: none;
-    mask-image: none;
   }
   .home-blog__track {
-    animation: none;
     padding-inline: 24px;
-  }
-  .home-blog__track .blog-marquee__card[data-marquee-dup] {
-    display: none;
   }
 }
 
@@ -2361,11 +2350,13 @@ a.chip {
   min-width: 0;
   padding-top: 18px;
 }
+/* Più stretto di corpo e più largo di colonna: così anche i titoli più
+   lunghi del blog stanno su due righe, senza scalini da card a card. */
 .blog-index__item-title {
-  max-width: 20ch;
-  font-size: clamp(20px, 1.9vw, 26px);
+  max-width: 30ch;
+  font-size: clamp(18px, 1.5vw, 21px);
   line-height: 1.2;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 .blog-index__item-excerpt {
   max-width: 52ch;
@@ -2399,8 +2390,8 @@ a.chip {
     padding-top: 16px;
   }
   .blog-index__item-title {
-    max-width: 24ch;
-    font-size: clamp(22px, 6.2vw, 26px);
+    max-width: 30ch;
+    font-size: clamp(19px, 5.2vw, 22px);
   }
   .blog-index__item-excerpt {
     margin-top: 14px;

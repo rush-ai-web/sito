@@ -4,15 +4,9 @@ function formatDate(iso) {
   return new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-function Card({ post, hidden, keyPrefix }) {
+function Card({ post }) {
   return (
-    <a
-      className="blog-marquee__card"
-      href={`/blog/${post.slug}`}
-      tabIndex={hidden ? -1 : 0}
-      aria-hidden={hidden || undefined}
-      data-marquee-dup={hidden ? 'true' : undefined}
-    >
+    <a className="blog-marquee__card" href={`/blog/${post.slug}`}>
       <div className="blog-marquee__cover">
         {post.image ? <img src={post.image} alt={post.imageAlt || post.title} loading="lazy" /> : null}
       </div>
@@ -39,20 +33,12 @@ function Card({ post, hidden, keyPrefix }) {
   );
 }
 
-/* Anteprima degli altri articoli come marquee orizzontale: da desktop
-   scorre da sola a ciclo continuo (bordi sfumati via mask-image) e si
-   ferma in hover; il mazzo di card compare due volte di fila nello stesso
-   track, così l'animazione (-50% di traslazione) riparte senza scatti.
-   La seconda metà è marcata aria-hidden e esclusa dal tab, perché agli
-   occhi di chi naviga è lo stesso contenuto ripetuto. Da mobile
-   l'animazione è disattivata via CSS e il track diventa uno scroll
-   orizzontale normale: lì la metà duplicata resta nascosta (display:none),
-   non serve per lo scroll reale dell'utente. */
+/* Anteprima degli altri articoli: una riga sola con gli articoli che
+   esistono davvero, senza mazzo duplicato né loop infinito (si vedevano
+   gli stessi titoli più volte di fila). Le card restano centrate sotto al
+   titolo finché ci stanno, poi la riga scorre a mano. */
 export default function RelatedMarquee({ posts }) {
   if (!posts || posts.length === 0) return null;
-  const minCards = 6;
-  const repeats = Math.max(1, Math.ceil(minCards / posts.length));
-  const items = Array.from({ length: repeats }, () => posts).flat();
 
   return (
     <section className="blog-marquee" aria-labelledby="blog-more-title">
@@ -61,11 +47,8 @@ export default function RelatedMarquee({ posts }) {
       </div>
       <div className="blog-marquee__viewport">
         <div className="blog-marquee__track">
-          {items.map((post, i) => (
-            <Card key={`a-${post.slug}-${i}`} post={post} />
-          ))}
-          {items.map((post, i) => (
-            <Card key={`b-${post.slug}-${i}`} post={post} hidden />
+          {posts.map((post) => (
+            <Card key={post.slug} post={post} />
           ))}
         </div>
       </div>

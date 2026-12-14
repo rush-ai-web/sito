@@ -77,7 +77,9 @@ export default function BlogPost({ post }) {
 
             {post.image ? (
               <div className="blog-article__cover">
-                <img src={post.image} alt={post.imageAlt || post.title} loading="eager" />
+                {/* data-cover-vt: è questa la copertina che "continua"
+                    dalla card dell'articolo (vedi lib/cover-transition.js) */}
+                <img src={post.image} alt={post.imageAlt || post.title} loading="eager" data-cover-vt="" />
                 {post.imageCredit ? (
                   <p className="blog-article__cover-credit">
                     Foto:{' '}

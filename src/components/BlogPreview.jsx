@@ -6,15 +6,9 @@ function formatDate(iso) {
   return new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-function Card({ post, hidden }) {
+function Card({ post }) {
   return (
-    <a
-      className="blog-marquee__card"
-      href={`/blog/${post.slug}`}
-      tabIndex={hidden ? -1 : 0}
-      aria-hidden={hidden || undefined}
-      data-marquee-dup={hidden ? 'true' : undefined}
-    >
+    <a className="blog-marquee__card" href={`/blog/${post.slug}`}>
       <div className="blog-marquee__cover">
         {post.image ? <img src={post.image} alt={post.imageAlt || post.title} loading="lazy" /> : null}
       </div>
@@ -41,20 +35,16 @@ function Card({ post, hidden }) {
   );
 }
 
-/* Stesso linguaggio visivo del carosello "Potrebbe interessarti anche" del
-   blog (stesse classi .blog-marquee__*, stesso loop CSS a due copie del
-   mazzo), ma con testata a bordo sezione come il nastro dei settori:
-   titolo a sx e CTA a dx dentro .wrap, poi il track fuori da .wrap per
-   scorrere a piena larghezza. Pausa in hover/focus e disattivazione sotto
-   gli 860px sono gestite in CSS, non qui (vedi .home-blog__track in
-   global.css), esattamente come in RelatedMarquee. */
+/* Stesse card del blocco "Potrebbe interessarti anche" del blog
+   (.blog-marquee__*), con testata a bordo sezione come il nastro dei
+   settori: titolo a sx e CTA a dx dentro .wrap, poi la riga di card fuori
+   da .wrap. Niente loop infinito e niente mazzo duplicato: si vedono solo
+   gli articoli pubblicati, e quando superano la larghezza la riga scorre
+   a mano (la prima card resta allineata al titolo, vedi global.css). */
 export default function BlogPreview() {
   const theme = useThemeValue();
 
   if (!recentPosts || recentPosts.length === 0) return null;
-  const minCards = 6;
-  const repeats = Math.max(1, Math.ceil(minCards / recentPosts.length));
-  const items = Array.from({ length: repeats }, () => recentPosts).flat();
 
   return (
     <section data-tone={theme === 'dark' ? 'dark' : 'light'} className="section section--blog-home">
@@ -72,11 +62,8 @@ export default function BlogPreview() {
 
       <div className="home-blog__viewport">
         <div className="home-blog__track">
-          {items.map((post, i) => (
-            <Card key={`a-${post.slug}-${i}`} post={post} />
-          ))}
-          {items.map((post, i) => (
-            <Card key={`b-${post.slug}-${i}`} post={post} hidden />
+          {recentPosts.map((post) => (
+            <Card key={post.slug} post={post} />
           ))}
         </div>
       </div>

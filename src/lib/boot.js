@@ -1,6 +1,7 @@
 import { startTransition } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { MotionGlobalConfig } from 'framer-motion';
+import { setupCoverTransition } from './cover-transition';
 
 /* La build prerenderizza la pagina dentro #root. Idratarla riusa quel DOM
    invece di distruggerlo e ricostruirlo: niente ricalcolo di stile e layout
@@ -18,6 +19,7 @@ let released = true;
 const releaseListeners = new Set();
 
 export function mount(element) {
+  setupCoverTransition();
   const root = document.getElementById('root');
   if (!root.hasAttribute('data-prerender')) {
     createRoot(root).render(element);
