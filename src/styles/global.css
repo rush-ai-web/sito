@@ -2229,6 +2229,13 @@ a.chip {
   margin: 0;
   max-width: 480px;
 }
+.home-blog__cta-row {
+  display: none;
+}
+.home-blog__cta-row--mobile {
+  justify-content: center;
+  margin-top: 36px;
+}
 .home-blog__viewport {
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
@@ -2256,8 +2263,17 @@ a.chip {
 }
 @media (max-width: 860px), (hover: none) {
   .home-blog__head {
-    flex-direction: column;
-    align-items: flex-start;
+    justify-content: center;
+    text-align: center;
+  }
+  .home-blog__head .t-sec {
+    max-width: none;
+  }
+  .home-blog__head .home-blog__cta {
+    display: none;
+  }
+  .home-blog__cta-row--mobile {
+    display: flex;
   }
   .home-blog__viewport {
     overflow-x: auto;

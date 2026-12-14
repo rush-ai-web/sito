@@ -61,10 +61,10 @@ export default function BlogPreview() {
       <div className="wrap">
         <div className="home-blog__head">
           <h2 className="t-sec">Dal blog di Rush</h2>
-          <a className="btn btn--primary home-blog__cta" href="/blog/">
+          <a className="btn btn--primary btn--hero home-blog__cta" href="/blog/">
             Scopri il blog
             <span className="btn__badge" aria-hidden="true">
-              <ArrowRight size={16} strokeWidth={2} />
+              <ArrowRight size={18} strokeWidth={2} />
             </span>
           </a>
         </div>
@@ -79,6 +79,19 @@ export default function BlogPreview() {
             <Card key={`b-${post.slug}-${i}`} post={post} hidden />
           ))}
         </div>
+      </div>
+
+      {/* Stessa CTA dell'header, spostata qui sotto: a mobile l'header mostra
+          solo il titolo centrato e questa versione prende il suo posto sotto
+          al carosello (vedi la regola mobile in global.css che le nasconde
+          a vicenda). */}
+      <div className="wrap home-blog__cta-row home-blog__cta-row--mobile">
+        <a className="btn btn--primary btn--hero home-blog__cta" href="/blog/">
+          Scopri il blog
+          <span className="btn__badge" aria-hidden="true">
+            <ArrowRight size={18} strokeWidth={2} />
+          </span>
+        </a>
       </div>
     </section>
   );
