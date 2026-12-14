@@ -1335,9 +1335,48 @@ a.chip {
   object-fit: cover;
   overflow: clip;
 }
+/* Il resto della pagina sfuma piano: l'occhio resta sulla foto che viaggia. */
+::view-transition-old(root) {
+  animation: rush-vt-fade-out 220ms var(--e-out) both;
+}
+::view-transition-new(root) {
+  animation: rush-vt-fade-in 420ms var(--e-lift) 200ms both;
+}
+@keyframes rush-vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes rush-vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+/* La copertina parte dalla card, a meta' strada si apre piu' grande al
+   centro e poi si posa dove sta nell'articolo. */
 ::view-transition-group(blog-cover) {
-  animation-duration: 380ms;
-  animation-timing-function: var(--e-lift);
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(0.66, 0, 0.26, 1);
+  z-index: 2;
+}
+::view-transition-image-pair(blog-cover) {
+  animation: rush-cover-swell 620ms cubic-bezier(0.66, 0, 0.26, 1) both;
+  border-radius: var(--r-card);
+  overflow: clip;
+}
+@keyframes rush-cover-swell {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  45% {
+    transform: scale(1.16);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.3);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
 }
 /* chi ha chiesto meno animazioni naviga come sempre */
 @media (prefers-reduced-motion: reduce) {
@@ -2245,6 +2284,12 @@ a.chip {
 .home-blog__viewport {
   overflow-x: auto;
   scrollbar-width: none;
+  /* lo scorrimento si ferma sul bordo di una card, mai a meta' */
+  scroll-snap-type: x proximity;
+  scroll-padding-left: max(24px, calc((100% - var(--maxw)) / 2 + 24px));
+}
+.home-blog__track > .blog-marquee__card {
+  scroll-snap-align: start;
 }
 .home-blog__viewport::-webkit-scrollbar {
   display: none;
@@ -2254,8 +2299,9 @@ a.chip {
   gap: 20px;
   width: max-content;
   /* la prima card parte dove parte il titolo (bordo interno di .wrap),
-     non dal bordo del viewport */
-  padding: 4px max(24px, calc((100% - var(--maxw)) / 2 + 24px)) 8px;
+     non dal bordo del viewport; a destra invece solo un respiro, cosi'
+     lo scorrimento finisce sull'ultimo articolo e non su un vuoto */
+  padding: 4px 24px 8px max(24px, calc((100% - var(--maxw)) / 2 + 24px));
 }
 @media (max-width: 860px), (hover: none) {
   .home-blog__head {
@@ -2273,6 +2319,9 @@ a.chip {
   }
   .home-blog__viewport {
     -webkit-overflow-scrolling: touch;
+  }
+  .home-blog__viewport {
+    scroll-padding-left: 24px;
   }
   .home-blog__track {
     padding-inline: 24px;
@@ -2354,7 +2403,7 @@ a.chip {
    lunghi del blog stanno su due righe, senza scalini da card a card. */
 .blog-index__item-title {
   max-width: 30ch;
-  font-size: clamp(18px, 1.5vw, 21px);
+  font-size: 23px;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -2391,7 +2440,7 @@ a.chip {
   }
   .blog-index__item-title {
     max-width: 30ch;
-    font-size: clamp(19px, 5.2vw, 22px);
+    font-size: clamp(20px, 5.6vw, 23px);
   }
   .blog-index__item-excerpt {
     margin-top: 14px;
