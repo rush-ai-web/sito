@@ -1337,10 +1337,10 @@ a.chip {
 }
 /* Il resto della pagina sfuma piano: l'occhio resta sulla foto che viaggia. */
 ::view-transition-old(root) {
-  animation: rush-vt-fade-out 220ms var(--e-out) both;
+  animation: rush-vt-fade-out 180ms var(--e-out) both;
 }
 ::view-transition-new(root) {
-  animation: rush-vt-fade-in 420ms var(--e-lift) 200ms both;
+  animation: rush-vt-fade-in 360ms var(--e-lift) 160ms both;
 }
 @keyframes rush-vt-fade-out {
   to {
@@ -1352,30 +1352,37 @@ a.chip {
     opacity: 0;
   }
 }
-/* La copertina parte dalla card, a meta' strada si apre piu' grande al
-   centro e poi si posa dove sta nell'articolo. */
+/* La copertina parte dalla card, si apre piu' grande per strada e poi si
+   posa dove sta nell'articolo. */
 ::view-transition-group(blog-cover) {
-  animation-duration: 620ms;
+  animation-duration: 560ms;
   animation-timing-function: cubic-bezier(0.66, 0, 0.26, 1);
   z-index: 2;
 }
+/* Si anima SOLO transform: ombre, bordi e ritagli animati costringono il
+   browser a ridisegnare ogni fotogramma ed e' li' che scattava.
+   L'ingrandimento tocca il massimo presto e torna a 1 prima della fine,
+   cosi' la foto non sborda mai dallo schermo (da mobile la copertina e'
+   gia' larga quanto la pagina: anche pochi punti percentuali la
+   taglierebbero ai lati). */
 ::view-transition-image-pair(blog-cover) {
-  animation: rush-cover-swell 620ms cubic-bezier(0.66, 0, 0.26, 1) both;
+  animation: rush-cover-swell 560ms ease-in-out both;
+  /* raggio fisso (non animato): gli angoli restano arrotondati per tutto
+     il viaggio invece di squadrarsi mentre la foto si ingrandisce */
   border-radius: var(--r-card);
   overflow: clip;
+  will-change: transform;
 }
 @keyframes rush-cover-swell {
   0% {
     transform: scale(1);
-    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   }
-  45% {
-    transform: scale(1.16);
-    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.3);
+  38% {
+    transform: scale(1.07);
   }
+  78%,
   100% {
     transform: scale(1);
-    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   }
 }
 /* chi ha chiesto meno animazioni naviga come sempre */
