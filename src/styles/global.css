@@ -4923,9 +4923,12 @@ html.mobile-keyboard-open .tsw {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: color-mix(in srgb, #000 38%, transparent);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  /* Niente backdrop-filter: sfocare tutto lo schermo dietro al riquadro
+     costava, da computer, l'apertura a ~18 fotogrammi al secondo invece di
+     ~55, e il prezzo si paga a ogni fotogramma finche' il riquadro resta
+     aperto, non solo durante l'entrata. Al posto della sfocatura un velo
+     piu' fitto: separa il riquadro dalla pagina allo stesso modo. */
+  background: color-mix(in srgb, #000 56%, transparent);
   display: grid;
   place-items: start center;
   padding-top: 14vh;
@@ -4978,13 +4981,11 @@ html.mobile-keyboard-open .tsw {
   position: fixed;
   inset: 0;
   z-index: 90;
-  /* effetto "vetro smerigliato": il sito dietro resta riconoscibile, solo
-     sfocato. Il velo usa --bg (quindi chiaro in light, scuro in dark) ed è
-     leggero: prima un 38% di nero spegneva tutto, facendo sembrare che gli
-     elementi fossero spariti invece che sfocati. */
-  background: color-mix(in srgb, var(--bg) 40%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(120%);
-  backdrop-filter: blur(16px) saturate(120%);
+  /* Il velo usa --bg (quindi chiaro in light, scuro in dark) cosi' il sito
+     dietro resta riconoscibile invece di sembrare sparito. Niente
+     backdrop-filter: sfocare tutto lo schermo costava quanto spiegato in
+     .palette__scrim, quindi il velo e' piu' fitto e la sfocatura non c'e'. */
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
 }
 
 .chat-panel {
