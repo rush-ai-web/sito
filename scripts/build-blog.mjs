@@ -90,6 +90,13 @@ async function renderPage({ data, title, description, canonical, image, outPath,
   });
   document = document.replace(css, purged.css);
   document = document.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`);
+  // La copertina e' la prima cosa che si vede ed e' anche il punto di
+  // arrivo del volo dall'anteprima: va chiesta subito, non quando il
+  // browser arriva a leggere il tag <img> in fondo all'HTML.
+  const cover = data.type === 'post' ? data.post?.image : null;
+  if (cover) {
+    document = document.replace('</head>', `<link rel="preload" as="image" href="${cover}" fetchpriority="high"></head>`);
+  }
   // Il viaggio della copertina va scritto prima del primo disegno
   // della pagina: script classico, in fondo al body (vedi il file).
   document = document.replace('</body>', `${COVER_DETOUR_TAG}</body>`);

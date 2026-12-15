@@ -23,14 +23,17 @@ const releaseListeners = new Set();
    dimensione della foto a ogni fotogramma, e se React sta idratando la
    pagina nello stesso istante si vedono gli scatti. L'idratazione aspetta
    la fine del volo, o il primo tocco se il visitatore non vuole aspettare.
-   Il momento di partenza lo segna lo script inline che disegna il volo
-   (scripts/cover-detour-inline.mjs); se non c'è, non si aspetta niente. */
-const COVER_FLY_MS = 760;
+   Il momento di partenza e la durata li segna lo script inline che disegna
+   il volo (scripts/cover-detour-inline.mjs); se non c'è, non si aspetta
+   niente. La durata non è fissa: sui dispositivi deboli il volo è più
+   corto, e l'attesa si accorcia con lui. */
+const COVER_FLY_FALLBACK_MS = 760;
 
 function afterCoverFly() {
   const started = window.__rushCoverFly;
   if (typeof started !== 'number') return null;
-  const left = COVER_FLY_MS - (performance.now() - started);
+  const total = window.__rushCoverFlyMs || COVER_FLY_FALLBACK_MS;
+  const left = total + 40 - (performance.now() - started);
   if (left <= 0) return null;
 
   return new Promise((resolve) => {
