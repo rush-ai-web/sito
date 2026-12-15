@@ -1,53 +1,77 @@
-/* Script inline da mettere nel <head> di ogni pagina costruita.
+/* Script inline da mettere in fondo al <body> di ogni pagina costruita.
 
-   Perche' qui e non dentro il bundle: l'evento `pagereveal` scatta appena
-   la pagina di arrivo e' pronta a disegnare, cioe' quasi sempre PRIMA che
-   il browser abbia finito di scaricare ed eseguire il JS. Un ascoltatore
-   registrato dal bundle arriva tardi, la View Transition parte senza di
-   lui e la copertina vola in linea retta. Con il prefetch degli articoli
-   la pagina arriva ancora prima, quindi il problema peggiora.
+   Perche' inline e perche' li': disegna il viaggio della copertina
+   dall'anteprima cliccata al suo posto nell'articolo, e deve averlo
+   scritto PRIMA che il browser disegni la pagina per la prima volta. Uno
+   script classico dentro l'HTML viene eseguito mentre la pagina si legge,
+   quindi e' sempre in tempo; il JS del sito (type="module") no, perche'
+   il browser puo' disegnare senza aspettarlo. In fondo al body perche'
+   serve misurare la copertina, che a quel punto c'e' gia'.
 
-   Fa una cosa sola: dare alla copertina una deviazione dal centro dello
-   schermo mentre viaggia dalla card alla testata. Da dove parte lo ha
-   scritto in sessionStorage la pagina precedente (src/lib/cover-transition.js,
-   che tiene la stessa logica come rete di sicurezza in sviluppo, dove
-   questo script non c'e'). */
+   Niente evento pagereveal: non tutti i browser ce l'hanno (Safari lo ha
+   aggiunto tardi) e dove manca la copertina volerebbe in linea retta.
+   Qui si riscrivono direttamente i fotogrammi dell'animazione, che e' una
+   cosa che tutti i browser con le View Transition sanno leggere.
+
+   Il viaggio ha tre tempi:
+     1. dall'anteprima al centro dello schermo, ingrandendosi;
+     2. una pausa breve al centro, perche' si veda;
+     3. dal centro al suo posto nella pagina.
+   L'ultimo fotogramma non e' scritto apposta: senza valori il browser usa
+   quelli veri della copertina, quindi l'atterraggio e' esatto al pixel
+   qualunque cosa abbia calcolato questo script.
+
+   Da dove parte lo ha scritto in sessionStorage la pagina precedente
+   (src/lib/cover-transition.js). */
 const SOURCE = `(function () {
-  if (!('onpagereveal' in window)) return;
   var KEY = 'rush-cover-from';
-  addEventListener('pagereveal', function (event) {
-    if (!event.viewTransition) return;
-    var from = null;
-    try {
-      var raw = sessionStorage.getItem(KEY);
-      sessionStorage.removeItem(KEY);
-      from = raw ? JSON.parse(raw) : null;
-    } catch (e) {}
-    if (!from || !from.w || !from.h) return;
-    event.viewTransition.ready.then(function () {
-      var cover = document.querySelector('[data-cover-vt]');
-      if (!cover) return;
-      var to = cover.getBoundingClientRect();
-      if (!to.width || !to.height) return;
-      var vw = window.innerWidth, vh = window.innerHeight;
-      var midW = (from.w + to.width) / 2, midH = (from.h + to.height) / 2;
-      var zoom = Math.min(1.5, (vw * 0.86) / midW, (vh * 0.74) / midH);
-      if (zoom <= 1.02) return;
-      var dx = Math.round(vw / 2 - (from.x + from.w / 2 + to.left + to.width / 2) / 2);
-      var dy = Math.round(vh / 2 - (from.y + from.h / 2 + to.top + to.height / 2) / 2);
-      try {
-        document.documentElement.animate([
-          { transform: 'translate(0px, 0px) scale(1)' },
-          { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + zoom.toFixed(3) + ')', offset: 0.5 },
-          { transform: 'translate(0px, 0px) scale(1)' }
-        ], {
-          duration: 560,
-          easing: 'linear',
-          pseudoElement: '::view-transition-image-pair(blog-cover)'
-        });
-      } catch (e) {}
-    }, function () {});
-  });
+  var from = null;
+  try {
+    var raw = sessionStorage.getItem(KEY);
+    sessionStorage.removeItem(KEY);
+    from = raw ? JSON.parse(raw) : null;
+  } catch (e) {}
+  if (!from || !from.w || !from.h) return;
+  if (!document.startViewTransition) return;
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  } catch (e) {}
+
+  var cover = document.querySelector('[data-cover-vt]');
+  if (!cover) return;
+  var to = cover.getBoundingClientRect();
+  if (!to.width || !to.height) return;
+
+  var vw = document.documentElement.clientWidth;
+  var vh = document.documentElement.clientHeight;
+
+  var ratio = to.width / to.height;
+  var cw = Math.min(vw * 0.9, Math.max(to.width, from.w) * 1.25);
+  var ch = cw / ratio;
+  if (ch > vh * 0.8) {
+    ch = vh * 0.8;
+    cw = ch * ratio;
+  }
+  cw = Math.round(cw);
+  ch = Math.round(ch);
+  var cx = Math.round((vw - cw) / 2);
+  var cy = Math.round((vh - ch) / 2);
+
+  var box = function (x, y, w, h, ease) {
+    return 'transform:translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px);width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px;animation-timing-function:' + ease;
+  };
+  var style = document.createElement('style');
+  style.setAttribute('data-rush-cover-fly', '');
+  style.textContent =
+    '@keyframes rush-cover-fly{' +
+      '0%{' + box(from.x, from.y, from.w, from.h, 'cubic-bezier(.2,.8,.2,1)') + '}' +
+      '44%{' + box(cx, cy, cw, ch, 'linear') + '}' +
+      '56%{' + box(cx, cy, cw, ch, 'cubic-bezier(.6,0,.3,1)') + '}' +
+    '}' +
+    '::view-transition-group(blog-cover){animation:rush-cover-fly 720ms both;z-index:2}' +
+    '::view-transition-image-pair(blog-cover){animation:none}';
+  document.head.appendChild(style);
+  window.__rushCoverFly = performance.now();
 })();`;
 
-export const COVER_DETOUR_TAG = `<script data-rush-cover-detour>${SOURCE}</script>`;
+export const COVER_DETOUR_TAG = `<script data-rush-cover-fly>${SOURCE}</script>`;

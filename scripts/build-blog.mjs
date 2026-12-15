@@ -89,7 +89,10 @@ async function renderPage({ data, title, description, canonical, image, outPath,
     safelist: { standard: [/^is-/, 'page-hidden', 'nav-menu-open', 'mobile-keyboard-open'], greedy: [/data-/, /aria-/] },
   });
   document = document.replace(css, purged.css);
-  document = document.replace('</head>', `${COVER_DETOUR_TAG}<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`);
+  document = document.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`);
+  // Il viaggio della copertina va scritto prima del primo disegno
+  // della pagina: script classico, in fondo al body (vedi il file).
+  document = document.replace('</body>', `${COVER_DETOUR_TAG}</body>`);
 
   await mkdir(outPath.includes('/') ? outPath.slice(0, outPath.lastIndexOf('/')) : '.', { recursive: true });
   await writeFile(outPath, document);

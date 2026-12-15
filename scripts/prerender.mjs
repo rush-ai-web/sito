@@ -81,7 +81,10 @@ try {
     });
     document = document.replace(css, purged.css);
     console.log(`${file} CSS: ${css.length} -> ${purged.css.length} bytes`);
-    document = document.replace('</head>', `${COVER_DETOUR_TAG}<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script><style>#root[data-prerender] [style*="opacity:0"]{opacity:1!important}#root[data-prerender] [style*="transform:"]{transform:none!important}.faq-sec .t-body a{text-decoration:underline;text-underline-offset:3px}.faq-item summary h3{font-size:inherit;margin:0}</style></head>`);
+    document = document.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script><style>#root[data-prerender] [style*="opacity:0"]{opacity:1!important}#root[data-prerender] [style*="transform:"]{transform:none!important}.faq-sec .t-body a{text-decoration:underline;text-underline-offset:3px}.faq-item summary h3{font-size:inherit;margin:0}</style></head>`);
+    // Il viaggio della copertina va scritto prima del primo disegno
+    // della pagina: script classico, in fondo al body (vedi il file).
+    document = document.replace('</body>', `${COVER_DETOUR_TAG}</body>`);
     await writeFile(path, versionLogoUrls(document));
     console.log(`Prerendered ${file}: ${html.length} characters`);
   }

@@ -1313,13 +1313,19 @@ a.chip {
 /* ------------------------------------------------------------
    La copertina "continua" dalla card all'articolo.
    È la stessa immagine nei due posti: con le View Transition
-   cross-document il browser la porta dalla posizione nella card a
-   quella nella testata, invece di far sparire e ricomparire la
-   pagina. Il nome dev'essere unico nella pagina, quindi l'attributo
-   [data-cover-vt] viene spostato sulla card cliccata da
-   lib/cover-transition.js. Dove non è supportato (oggi Firefox) la
-   navigazione resta quella normale: non c'è nessun fallback da
-   caricare, e il peso aggiunto sono poche righe di CSS.
+   cross-document il browser la porta da dov'è nella card a dov'è nella
+   testata, invece di far sparire e ricomparire la pagina. Il nome
+   dev'essere unico nella pagina, quindi l'attributo [data-cover-vt]
+   viene spostato sulla card cliccata da lib/cover-transition.js.
+
+   Il percorso vero (anteprima -> centro dello schermo ingrandita ->
+   posto nell'articolo) lo scrive scripts/cover-detour-inline.mjs
+   direttamente nell'HTML della pagina, perché deve esserci prima del
+   primo disegno. Quello che sta qui è il ripiego per quando manca:
+   ingrandimento piccolo, percorso dritto.
+
+   Dove le View Transition non ci sono (oggi Firefox) la navigazione
+   resta quella normale: niente fallback da caricare.
    ------------------------------------------------------------ */
 @view-transition {
   navigation: auto;
@@ -1327,35 +1333,22 @@ a.chip {
 [data-cover-vt] {
   view-transition-name: blog-cover;
 }
-/* Nella card l'immagine è ritagliata 16/9, nella testata è alta 450px:
-   senza questo il browser la stira mentre cambia proporzioni. */
+/* Nella card l'immagine è ritagliata 16/9, nella testata è più larga che
+   alta: senza questo il browser la stira mentre cambia proporzioni.
+   La dissolvenza fra le due copie è corta perché sono la stessa foto:
+   tenerne due a schermo più a lungo è solo lavoro in più per il browser. */
 ::view-transition-old(blog-cover),
 ::view-transition-new(blog-cover) {
   height: 100%;
   object-fit: cover;
   overflow: clip;
+  animation-duration: 200ms;
 }
-/* Il resto della pagina usa la dissolvenza di serie del browser: e' piu'
-   corta e, soprattutto, e' una texture grande che non conviene tenere in
-   animazione piu' a lungo del necessario. Allungarla faceva scattare la
-   transizione sugli schermi grandi. */
-/* La copertina parte dalla card, passa ingrandita dal centro dello schermo
-   (la deviazione la calcola lib/cover-transition.js, che conosce le due
-   posizioni) e poi si posa dove sta nell'articolo. */
 ::view-transition-group(blog-cover) {
   animation-duration: 560ms;
   animation-timing-function: cubic-bezier(0.66, 0, 0.26, 1);
   z-index: 2;
 }
-/* Si anima SOLO transform: ombre, bordi e ritagli animati costringono il
-   browser a ridisegnare ogni fotogramma ed e' li' che scattava.
-   L'ingrandimento tocca il massimo presto e torna a 1 prima della fine,
-   cosi' la foto non sborda mai dallo schermo (da mobile la copertina e'
-   gia' larga quanto la pagina: anche pochi punti percentuali la
-   taglierebbero ai lati). */
-/* Ripiego quando il JS non fa in tempo (o il browser non ha pagereveal):
-   un ingrandimento piccolo, calcolato per non uscire mai dallo schermo.
-   Quando il JS c'e', la sua animazione ha la precedenza su questa. */
 ::view-transition-image-pair(blog-cover) {
   animation: rush-cover-swell 560ms ease-in-out both;
   /* raggio fisso (non animato): gli angoli restano arrotondati per tutto

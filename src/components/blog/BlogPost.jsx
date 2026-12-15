@@ -78,8 +78,17 @@ export default function BlogPost({ post }) {
             {post.image ? (
               <div className="blog-article__cover">
                 {/* data-cover-vt: è questa la copertina che "continua"
-                    dalla card dell'articolo (vedi lib/cover-transition.js) */}
-                <img src={post.image} alt={post.imageAlt || post.title} loading="eager" data-cover-vt="" />
+                    dalla card dell'articolo (vedi lib/cover-transition.js).
+                    width/height sono quelli veri del file: il browser
+                    riserva lo spazio giusto prima di scaricare la foto. */}
+                <img
+                  src={post.image}
+                  alt={post.imageAlt || post.title}
+                  width={post.imageWidth || undefined}
+                  height={post.imageHeight || undefined}
+                  loading="eager"
+                  data-cover-vt=""
+                />
                 {post.imageCredit ? (
                   <p className="blog-article__cover-credit">
                     Foto:{' '}

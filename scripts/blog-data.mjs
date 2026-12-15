@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
 import { validateArticleCopy, validateArticleLayout, validateArticleMetadata, validateFinalArticleCta } from './article-rules.mjs';
+import { imageSize } from './image-size.mjs';
 
 const CONTENT_DIR = 'content/blog';
 
@@ -105,6 +106,9 @@ export async function readAllPosts() {
       validateFinalArticleCta(content, file);
       validateArticleLayout(bodyHtml, headings, file);
       const words = wordCount(content);
+      /* Dimensioni vere della copertina: finiscono su width/height del tag
+         <img>, cosi' il riquadro e' noto prima che la foto si carichi. */
+      const cover = await imageSize(data.image || null);
       return {
         slug,
         sourcePath: `${CONTENT_DIR}/${file}`,
@@ -122,6 +126,8 @@ export async function readAllPosts() {
         imageCredit: data.imageCredit || null,
         imageCreditUrl: data.imageCreditUrl || null,
         imageLicense: data.imageLicense || 'CC BY 2.0',
+        imageWidth: cover?.width || null,
+        imageHeight: cover?.height || null,
         bodyHtml,
         headings,
         wordCount: words,

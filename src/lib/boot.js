@@ -18,6 +18,35 @@ import { setupCoverTransition } from './cover-transition';
 let released = true;
 const releaseListeners = new Set();
 
+/* Mentre la copertina vola dall'anteprima al suo posto nell'articolo, il
+   thread principale deve restare libero: l'animazione cambia posizione e
+   dimensione della foto a ogni fotogramma, e se React sta idratando la
+   pagina nello stesso istante si vedono gli scatti. L'idratazione aspetta
+   la fine del volo, o il primo tocco se il visitatore non vuole aspettare.
+   Il momento di partenza lo segna lo script inline che disegna il volo
+   (scripts/cover-detour-inline.mjs); se non c'è, non si aspetta niente. */
+const COVER_FLY_MS = 760;
+
+function afterCoverFly() {
+  const started = window.__rushCoverFly;
+  if (typeof started !== 'number') return null;
+  const left = COVER_FLY_MS - (performance.now() - started);
+  if (left <= 0) return null;
+
+  return new Promise((resolve) => {
+    let timer;
+    const done = () => {
+      clearTimeout(timer);
+      window.removeEventListener('pointerdown', done, true);
+      window.removeEventListener('keydown', done, true);
+      resolve();
+    };
+    timer = setTimeout(done, left);
+    window.addEventListener('pointerdown', done, true);
+    window.addEventListener('keydown', done, true);
+  });
+}
+
 export function mount(element) {
   setupCoverTransition();
   const root = document.getElementById('root');
@@ -28,11 +57,17 @@ export function mount(element) {
 
   released = false;
 
-  const painted = performance.getEntriesByName('first-contentful-paint').length > 0;
-  if (painted) MotionGlobalConfig.skipAnimations = true;
-  startTransition(() => {
-    hydrateRoot(root, element);
-  });
+  const hydrate = () => {
+    const painted = performance.getEntriesByName('first-contentful-paint').length > 0;
+    if (painted) MotionGlobalConfig.skipAnimations = true;
+    startTransition(() => {
+      hydrateRoot(root, element);
+    });
+  };
+
+  const flying = afterCoverFly();
+  if (flying) flying.then(hydrate);
+  else hydrate();
 }
 
 /* Chiamato dopo il commit dell'idratazione: aspetta che Motion abbia scritto
