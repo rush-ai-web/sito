@@ -5,6 +5,7 @@ import { pageSources } from './page-sources.mjs';
 import { readAllPosts } from './blog-data.mjs';
 import { versionLogoUrls } from './static-assets.mjs';
 import { SECTORS } from '../src/lib/sectors.js';
+import { COVER_DETOUR_TAG } from './cover-detour-inline.mjs';
 
 const TEMPLATE_PATH = 'docs/blog.html';
 const BASE = 'https://rush-ai.it';
@@ -88,7 +89,7 @@ async function renderPage({ data, title, description, canonical, image, outPath,
     safelist: { standard: [/^is-/, 'page-hidden', 'nav-menu-open', 'mobile-keyboard-open'], greedy: [/data-/, /aria-/] },
   });
   document = document.replace(css, purged.css);
-  document = document.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`);
+  document = document.replace('</head>', `${COVER_DETOUR_TAG}<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`);
 
   await mkdir(outPath.includes('/') ? outPath.slice(0, outPath.lastIndexOf('/')) : '.', { recursive: true });
   await writeFile(outPath, document);

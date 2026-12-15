@@ -1,5 +1,6 @@
 import { createServer } from 'vite';
 import { readFile, writeFile } from 'node:fs/promises';
+import { COVER_DETOUR_TAG } from './cover-detour-inline.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { PurgeCSS } from 'purgecss';
@@ -80,7 +81,7 @@ try {
     });
     document = document.replace(css, purged.css);
     console.log(`${file} CSS: ${css.length} -> ${purged.css.length} bytes`);
-    document = document.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script><style>#root[data-prerender] [style*="opacity:0"]{opacity:1!important}#root[data-prerender] [style*="transform:"]{transform:none!important}.faq-sec .t-body a{text-decoration:underline;text-underline-offset:3px}.faq-item summary h3{font-size:inherit;margin:0}</style></head>`);
+    document = document.replace('</head>', `${COVER_DETOUR_TAG}<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script><style>#root[data-prerender] [style*="opacity:0"]{opacity:1!important}#root[data-prerender] [style*="transform:"]{transform:none!important}.faq-sec .t-body a{text-decoration:underline;text-underline-offset:3px}.faq-item summary h3{font-size:inherit;margin:0}</style></head>`);
     await writeFile(path, versionLogoUrls(document));
     console.log(`Prerendered ${file}: ${html.length} characters`);
   }
