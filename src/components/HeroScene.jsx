@@ -329,11 +329,9 @@ export default function HeroScene() {
       <motion.div
         className="sat sat--l"
         initial={{ opacity: 0 }}
-        animate={reduce || !active ? { opacity: 1, y: 0 } : { opacity: 1, y: [-7, 7] }}
-        transition={{
-          opacity: { duration: 0.7, ease: EASE_MODAL, delay: 0.9 },
-          y: reduce || !active ? { duration: 0 } : { duration: 4.5, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror', delay: 0.9 },
-        }}
+        animate={{ opacity: 1 }}
+        transition={{ opacity: { duration: 0.7, ease: EASE_MODAL, delay: 0.9 } }}
+        data-float={reduce || !active ? undefined : ''}
         aria-hidden="true"
       >
         <span className="sat__ic is-ok"><FileCheck2 size={15} strokeWidth={2} /></span>
@@ -346,11 +344,9 @@ export default function HeroScene() {
       <motion.div
         className="sat sat--r"
         initial={{ opacity: 0 }}
-        animate={reduce || !active ? { opacity: 1, y: 0 } : { opacity: 1, y: [7, -7] }}
-        transition={{
-          opacity: { duration: 0.7, ease: EASE_MODAL, delay: 1.1 },
-          y: reduce || !active ? { duration: 0 } : { duration: 5.5, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror', delay: 1.1 },
-        }}
+        animate={{ opacity: 1 }}
+        transition={{ opacity: { duration: 0.7, ease: EASE_MODAL, delay: 1.1 } }}
+        data-float={reduce || !active ? undefined : ''}
         aria-hidden="true"
       >
         <span className="sat__ic is-accent"><Zap size={15} strokeWidth={2} /></span>
@@ -363,11 +359,9 @@ export default function HeroScene() {
       <motion.div
         className="sat sat--bl"
         initial={{ opacity: 0 }}
-        animate={reduce || !active ? { opacity: 1, y: 0 } : { opacity: 1, y: [5, -5] }}
-        transition={{
-          opacity: { duration: 0.7, ease: EASE_MODAL, delay: 1.3 },
-          y: reduce || !active ? { duration: 0 } : { duration: 5, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror', delay: 1.3 },
-        }}
+        animate={{ opacity: 1 }}
+        transition={{ opacity: { duration: 0.7, ease: EASE_MODAL, delay: 1.3 } }}
+        data-float={reduce || !active ? undefined : ''}
         aria-hidden="true"
       >
         <span className="sat__ic is-warn"><TrendingDown size={15} strokeWidth={2} /></span>

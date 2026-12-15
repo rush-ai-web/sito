@@ -67,8 +67,9 @@ export default function App() {
           <span className="glow bulb white l" style={{ top: '78%' }} />
           {/* FAQ: bulb neutro a destra */}
           <span className="glow bulb black r" style={{ top: '86%' }} />
-          {/* Blog: bulb accento a sinistra, leggero */}
-          <span className="glow bulb accent l" style={{ top: '91%' }} />
+          {/* Blog: bulb accento in alto a destra. A sinistra finiva accanto
+              alle card e sotto ci sono già i bulb della CTA finale. */}
+          <span className="glow bulb accent r" style={{ top: '89%' }} />
           {/* CTA: i bulb sono direttamente in Cta.jsx, clippati dalla sezione */}
         </div>
         {/* chiaro */}
