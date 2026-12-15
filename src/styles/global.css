@@ -1335,25 +1335,13 @@ a.chip {
   object-fit: cover;
   overflow: clip;
 }
-/* Il resto della pagina sfuma piano: l'occhio resta sulla foto che viaggia. */
-::view-transition-old(root) {
-  animation: rush-vt-fade-out 180ms var(--e-out) both;
-}
-::view-transition-new(root) {
-  animation: rush-vt-fade-in 360ms var(--e-lift) 160ms both;
-}
-@keyframes rush-vt-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes rush-vt-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-/* La copertina parte dalla card, si apre piu' grande per strada e poi si
-   posa dove sta nell'articolo. */
+/* Il resto della pagina usa la dissolvenza di serie del browser: e' piu'
+   corta e, soprattutto, e' una texture grande che non conviene tenere in
+   animazione piu' a lungo del necessario. Allungarla faceva scattare la
+   transizione sugli schermi grandi. */
+/* La copertina parte dalla card, passa ingrandita dal centro dello schermo
+   (la deviazione la calcola lib/cover-transition.js, che conosce le due
+   posizioni) e poi si posa dove sta nell'articolo. */
 ::view-transition-group(blog-cover) {
   animation-duration: 560ms;
   animation-timing-function: cubic-bezier(0.66, 0, 0.26, 1);
@@ -1365,13 +1353,15 @@ a.chip {
    cosi' la foto non sborda mai dallo schermo (da mobile la copertina e'
    gia' larga quanto la pagina: anche pochi punti percentuali la
    taglierebbero ai lati). */
+/* Ripiego quando il JS non fa in tempo (o il browser non ha pagereveal):
+   un ingrandimento piccolo, calcolato per non uscire mai dallo schermo.
+   Quando il JS c'e', la sua animazione ha la precedenza su questa. */
 ::view-transition-image-pair(blog-cover) {
   animation: rush-cover-swell 560ms ease-in-out both;
   /* raggio fisso (non animato): gli angoli restano arrotondati per tutto
      il viaggio invece di squadrarsi mentre la foto si ingrandisce */
   border-radius: var(--r-card);
   overflow: clip;
-  will-change: transform;
 }
 @keyframes rush-cover-swell {
   0% {
