@@ -51,6 +51,16 @@ prima di firmare.
 - Le prenotazioni sono entrate fra gli ambiti su indicazione dell'utente. Sono
   anche il dato che collega le sezioni vicine: i coperti previsti servono a
   decidere le quantita' da preparare e la copertura della sala.
+- Seconda stesura guidata dalle skill SEO: brief in
+  `content-plan/brief-gestionale-ristorante.md`, con l'analisi delle 5 pagine
+  che la SERP italiana restituisce, scaricate e lette il 2026-12-16. Da li'
+  sono nate le sezioni 6, 7 e 8 e la definizione in apertura.
+- Prezzi verificati sulle pagine pubbliche: qromo dichiara piani da 29 a 99
+  euro al mese piu' IVA con pagamento annuale; ristorantepro non pubblica
+  cifre e descrive le formule (canone contro licenza una tantum, postazioni,
+  sedi). Nell'articolo non compaiono nomi di concorrenti ne' cifre loro: resta
+  l'ordine di grandezza e l'indicazione di controllare i moduli inclusi.
+- Prezzo di Rush citato dalle fonti interne: PrezziRisto.jsx e faqRistoCopy.js.
 - Controllo editoriale: eseguito lo script della skill unslop-seo
   (.claude/skills/unslop-seo/SKILL.md), 0 hits, piu' la rilettura manuale per
   voce passiva, due punti fra frasi indipendenti e un H2 scritto come domanda
