@@ -46,7 +46,15 @@ prima di firmare.
 - Categoria: Ristorazione. Cluster: controllo-food-cost, insieme all'articolo
   sul food cost, così i due si collegano fra loro.
 - Percorso: cosa registra la cassa, poi magazzino e ricette, fatture e prezzi
-  di acquisto, ore e turni, costo e margine del piatto, confronto e verifiche.
+  di acquisto, prenotazioni e coperti previsti, ore e turni, costo e margine
+  del piatto, confronto e verifiche.
+- Le prenotazioni sono entrate fra gli ambiti su indicazione dell'utente. Sono
+  anche il dato che collega le sezioni vicine: i coperti previsti servono a
+  decidere le quantita' da preparare e la copertura della sala.
+- Controllo editoriale: eseguito lo script della skill unslop-seo
+  (.claude/skills/unslop-seo/SKILL.md), 0 hits, piu' la rilettura manuale per
+  voce passiva, due punti fra frasi indipendenti e un H2 scritto come domanda
+  del lettore.
 - Esempi dichiarati e coerenti fra loro:
   - 2 carbonare vendute, ricetta da 1 porzione con spaghetti 100 g, guanciale
     50 g, pecorino 20 g, 1 uovo. Uscita di magazzino: 200 g, 100 g, 40 g, 2 uova.

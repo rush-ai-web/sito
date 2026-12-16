@@ -2,8 +2,8 @@
 title: "Gestionale ristorante: cosa fa oltre alla cassa?"
 date: "2026-12-16"
 dateModified: "2026-12-16"
-excerpt: "Cosa deve fare un gestionale per ristorante oltre agli scontrini: magazzino e ricette, fatture, turni e margine dei piatti."
-intro: "La cassa registra le vendite. Vediamo cosa serve in più per collegare piatti, magazzino, fatture e ore del personale."
+excerpt: "Cosa deve fare un gestionale per ristorante oltre agli scontrini: magazzino, fatture, prenotazioni, turni e margine dei piatti."
+intro: "La cassa registra le vendite. Vediamo cosa serve in più per collegare magazzino, fatture, prenotazioni e ore del personale."
 ctas:
   - question: "La tua cassa può parlare con il magazzino?"
     text: "Raccontaci quale cassa usi e come registri gli acquisti. Verifichiamo insieme quali dati possono essere collegati, prima di definire il progetto."
@@ -14,18 +14,19 @@ cluster: "controllo-food-cost"
 keyword: "gestionale ristorante"
 ---
 
-Un gestionale per ristorante deve fare 4 cose che la cassa da sola non fa: collegare le vendite agli ingredienti, raccogliere le fatture dei fornitori, tenere il conto delle ore del personale e mostrare quanto resta da ogni piatto.
+Un gestionale per ristorante deve fare 5 cose che la cassa da sola non fa: collegare le vendite agli ingredienti, raccogliere le fatture dei fornitori, riunire le prenotazioni, contare le ore del personale e mostrare quanto resta da ogni piatto.
 
 La cassa fa bene il suo lavoro. Prende le comande, divide il conto, stampa lo scontrino e invia i corrispettivi. È lo strumento del servizio, pensato per chiudere un tavolo in fretta.
 
 A locale chiuso le domande cambiano. Quanto guanciale è uscito davvero questa settimana? Perché la fattura del pesce è più alta di quella di settembre? Quante ore ho pagato sabato sera?
 
-Per rispondere servono informazioni che la cassa non conserva. Vediamo i 4 ambiti da controllare prima di scegliere un programma:
+Per rispondere servono informazioni che la cassa non conserva. Vediamo i 5 ambiti da controllare prima di scegliere un programma:
 
 1. **Il magazzino collegato alle vendite**, per scaricare gli ingredienti dei piatti serviti.
 2. **Le fatture dei fornitori**, per accorgersi quando un prezzo di acquisto cambia.
-3. **Le ore e i turni del personale**, per sapere quanto costa coprire un servizio.
-4. **Il costo e il margine dei piatti**, per capire cosa resta dopo le materie prime.
+3. **Le prenotazioni e i coperti previsti**, per sapere cosa ti aspetta prima del servizio.
+4. **Le ore e i turni del personale**, per sapere quanto costa coprire una serata.
+5. **Il costo e il margine dei piatti**, per capire cosa resta dopo le materie prime.
 
 ## 1. Il magazzino collegato alle vendite
 
@@ -50,7 +51,7 @@ Qui si vede il limite da tenere presente. Le quantità calcolate dicono quanto <
 
 Un gestionale utile tiene separate le due cose e ti lascia registrare inventari, scarti e rettifiche con il loro motivo. Se invece pareggia da solo le differenze, perdi proprio l'informazione che stavi cercando. Il confronto fra quantità previste e contate è uno dei controlli spiegati nell'articolo sul [food cost del ristorante](/blog/food-cost-ristorante-conti-non-tornano).
 
-In una dimostrazione chiedi di vedere i casi che capitano ogni giorno: una carbonara senza pecorino, un piatto del giorno non ancora a menu, una mezza porzione. Chiedi anche come vengono trattate le varianti battute come "extra" in cassa.
+In una dimostrazione chiedi di vedere i casi che capitano ogni giorno: una carbonara senza pecorino, un piatto del giorno non ancora a menu, una mezza porzione. Chiedi anche come il programma tratta le varianti battute come "extra" in cassa.
 
 ## 2. Le fatture dei fornitori
 
@@ -66,11 +67,25 @@ Perché il confronto funzioni, ogni riga della fattura deve essere collegata all
 
 Vale la pena controllare anche le unità di misura. Una cassetta da 5 kg e un prezzo al chilo vanno riportati alla stessa base, altrimenti il confronto fra due consegne non significa nulla.
 
-In Italia le fatture elettroniche arrivano attraverso lo SDI, quindi un collegamento configurato può portarle nel programma senza ricopiature. Restano fuori i documenti di trasporto cartacei e le consegne del fornitore locale, che qualcuno deve comunque registrare. Chiedi come vengono gestiti, e cosa succede a un DDT senza prezzi seguito dalla fattura di fine mese.
+In Italia le fatture elettroniche arrivano attraverso lo SDI, quindi un collegamento configurato può portarle nel programma senza ricopiature. Restano fuori i documenti di trasporto cartacei e le consegne del fornitore locale, che qualcuno deve comunque registrare. Chiedi chi li inserisce, e cosa succede a un DDT senza prezzi seguito dalla fattura di fine mese.
 
 <!-- rush:cta:0 -->
 
-## 3. Le ore e i turni del personale
+## 3. Le prenotazioni e i coperti previsti
+
+Le prenotazioni arrivano prima di tutto il resto. Sono il primo dato che hai su una serata, e si usano in cucina e in sala ancora prima del servizio.
+
+Oggi entrano da più parti: il telefono, i messaggi, il modulo del sito, i portali. Finché ogni canale resta per conto suo, la somma la tiene qualcuno a mente. Capita così di vendere due volte lo stesso tavolo, o di rifiutare una richiesta mentre 2 posti restano liberi.
+
+Un gestionale utile raccoglie le prenotazioni dei vari canali in un'unica pianta dei tavoli, con orario, numero di persone e note. Da lì ricava il dato che conta: quanti coperti ti aspetti, e in quale fascia oraria.
+
+Quel numero tiene insieme le sezioni intorno a questa. Con 60 coperti previsti alle 20 sai quante porzioni preparare dei piatti che richiedono lavorazione, e capisci se la sala è coperta abbastanza.
+
+Chiedi come il programma registra i no-show e le disdette dell'ultimo minuto. Un programma che li registra ti lascia confrontare i coperti previsti con quelli serviti davvero, ed è l'unico modo per sapere quanto fidarti della previsione la volta dopo.
+
+In dimostrazione fai vedere l'intero giro: una prenotazione che arriva dal portale, una modifica fatta dal cliente, una conferma inviata. Chiedi anche chi consulta la pianta dei tavoli durante il servizio e da quale dispositivo.
+
+## 4. Le ore e i turni del personale
 
 Il personale è la seconda voce di spesa di quasi ogni locale, e si comporta in modo diverso dagli ingredienti. Una porzione in più consuma guanciale. Una porzione in più non allunga il turno di chi è già in sala.
 
@@ -82,11 +97,11 @@ Per deciderlo servono le presenze registrate e le vendite della stessa fascia or
 
 Le funzioni da cercare sono concrete: raccogliere le disponibilità del team, pubblicare il turno, registrare entrate e uscite, tenere il conto di ferie e permessi e preparare un export ordinato per chi elabora le paghe.
 
-Un avvertimento utile: il costo del personale non si somma al food cost. Sono due indicatori distinti, e mescolarli rende impossibile capire quale dei due sta cambiando. Il totale delle spese si guarda dopo, quando hai entrambi i numeri.
+C'è un punto da non confondere. Il costo del personale non si somma al food cost. Sono due indicatori distinti, e mescolarli rende impossibile capire quale dei due sta cambiando. Il totale delle spese si guarda dopo, quando hai entrambi i numeri.
 
-## 4. Il costo e il margine dei piatti
+## 5. Il costo e il margine dei piatti
 
-Arriviamo alla domanda che fa scattare l'acquisto di un gestionale: quanto resta da un piatto. La risposta si costruisce con i dati dei 3 punti precedenti, e va letta con attenzione.
+Arriviamo alla domanda che fa scattare l'acquisto di un gestionale: quanto resta da un piatto. La risposta si costruisce con i dati dei 4 punti precedenti, e va letta con attenzione.
 
 Il food cost è il costo degli ingredienti di una porzione, condimenti e guarnizioni compresi. Il prezzo di vendita meno il food cost dà il margine sulle materie prime, cioè quanto resta prima di personale, affitto e altre spese.
 
@@ -108,24 +123,25 @@ La differenza fra i due modi di calcolare non è piccola: sullo stesso piatto il
 
 Chiedi anche da dove arriva il costo degli ingredienti. Può essere l'ultimo prezzo pagato, una media del periodo oppure il costo dei lotti nell'ordine in cui sono entrati. Sono metodi legittimi che danno risultati diversi, e ti conviene sapere quale stai leggendo.
 
-## 5. Le 4 funzioni a confronto
+## 6. Le 5 funzioni a confronto
 
 | | Cosa fa la cassa | Cosa serve in più | Verifica da chiedere |
 |---|---|---|---|
 | **Magazzino** | Registra i piatti venduti | Ricette, dosi e scarico degli ingredienti | 2 carbonare scaricano le quantità giuste? |
 | **Fatture** | Emette scontrini e fatture di vendita | Registro degli acquisti collegato agli articoli | Un rincaro del guanciale si vede nello storico? |
+| **Prenotazioni** | Apre il conto quando il tavolo si siede | Canali riuniti, pianta dei tavoli e coperti previsti | Una prenotazione del portale arriva in sala? |
 | **Personale** | Riconosce l'operatore al banco | Disponibilità, turni, presenze ed export paghe | Le ore di un turno arrivano al conteggio mensile? |
 | **Margini** | Totale degli incassi | Costo ricetta, imponibile e margine sul piatto | Il margine è calcolato con o senza IVA? |
 
-Letto in orizzontale, lo schema mostra una cosa sola: la cassa produce il dato di partenza, ma qualcuno deve portarlo dove serve. Quel qualcuno può essere una persona che ricopia, oppure un collegamento configurato.
+Letto in orizzontale, lo schema dice sempre la stessa cosa. La cassa produce il dato di partenza, e qualcuno deve portarlo dove serve. Quel qualcuno può essere una persona che ricopia, oppure un collegamento configurato.
 
 [Rush per la ristorazione](/ristorazione) lavora sul secondo caso. Il pannello riunisce il magazzino, le fatture e i documenti di trasporto alimentano la merce in entrata, mentre le vendite della cassa e le ricette permettono di calcolare gli ingredienti usciti.
 
-Le fatture elettroniche arrivano dal collegamento configurato, quelle cartacee si fotografano e l'AI propone i dati letti, che tu controlli prima di confermare. Quali collegamenti siano possibili dipende però dalla cassa e dai programmi in uso: si verifica in analisi, prima della proposta.
+Le fatture elettroniche arrivano dal collegamento configurato, quelle cartacee si fotografano e l'AI propone i dati letti, che tu controlli prima di confermare. Quali collegamenti siano possibili dipende però dalla cassa e dai programmi in uso, e si verifica in analisi, prima della proposta.
 
-## 6. Come provare un gestionale prima di firmare
+## 7. Come si prova un gestionale prima di firmare?
 
-Una dimostrazione fatta sui dati del fornitore mostra sempre un locale che funziona. Per capire se un programma regge il tuo, porta materiale tuo. Bastano 3 cose:
+Si prova sui dati del tuo locale, non su quelli della dimostrazione. Una demo costruita dal fornitore mostra sempre un ristorante che funziona, quindi porta materiale tuo. Bastano 3 cose:
 
 1. **Una giornata di vendite reale**, compresa quella con le varianti e i piatti fuori menu.
 2. **Una fattura di un fornitore**, possibilmente con un prodotto che ha cambiato prezzo.
