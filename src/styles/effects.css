@@ -1371,11 +1371,44 @@
     transparent 70%
   );
   filter: blur(46px);
+  /* Questo alone e' l'unico dell'intero sito per cui il livello dedicato
+     conviene: misurato 755ms -> 520ms di CPU sulla sezione, cioe' il 31% in
+     meno. E' una sfocatura larga che si ingrandisce, quindi senza il livello
+     il browser la ridisegna da capo a ogni fotogramma; con il livello la
+     disegna una volta e poi la scala. Provato su tutte le altre pulsazioni
+     del sito: non cambiava niente, quindi li' non c'e'. */
+  will-change: opacity, transform;
   animation: ecoHalo 9s ease-in-out infinite;
 }
 @keyframes ecoHalo {
   0%, 100% { opacity: 0.65; transform: translate(-50%, -50%) scale(1); }
   50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* I puntini che scorrono lungo le linee: vedi il commento su PUNTINI in
+   Ecosistema.jsx. Ogni involucro e' grande quanto la scena e si sposta in
+   percentuale, cosi' le percentuali combaciano con le coordinate del
+   viewBox a qualsiasi larghezza. */
+.eco__dots {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.eco__dot-wrap {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.eco__dot {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  translate: -50% -50%;
 }
 
 .eco__svg {

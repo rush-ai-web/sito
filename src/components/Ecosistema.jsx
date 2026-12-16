@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Entrance } from './Entrance';
 import { useReducedMotion } from '../lib/preferences';
 import {
@@ -13,6 +14,7 @@ import {
 import { Section, Head, IconTile } from './ui';
 import { EASE_MODAL, scaleIn } from '../lib/motion';
 import { useIsMobile, useSceneEntrancePause } from '../lib/hooks';
+import { usePuntiniSuTracciato } from '../lib/pathDots';
 
 /* ------------------------------------------------------------
    Ecosistema - il diagramma "tutto in un unico posto".
@@ -56,10 +58,35 @@ function inPath(y) {
 /* tracciato di uscita: dal nodo alla card destinazione */
 const OUT_PATH = `M ${NODE_CX + NODE_R + 6},${NODE_CY} L ${DEST_L},${NODE_CY}`;
 
+/* I puntini che scorrono lungo i tracciati: non sono dentro l'SVG, sono
+   elementi HTML sopra la scena. Il perché e il come stanno in
+   src/lib/pathDots.js. Qui serve solo il punto di partenza di ogni
+   tracciato (gli stessi numeri da cui partono inPath e OUT_PATH) e i
+   tempi, che sono quelli di prima.  */
+const PUNTINI = [
+  ...MODULES.map((m, i) => ({
+    path: `eco-in-${i}`,
+    x0: ANCHOR_X,
+    y0: m.y,
+    r: 3,
+    dur: 2.6 + i * 0.25,
+    begin: 1 + i * 0.18,
+  })),
+  { path: 'eco-out', x0: NODE_CX + NODE_R + 6, y0: NODE_CY, r: 3.5, dur: 1.8, begin: 1.6 },
+];
+
 /* ---- Desktop: diagramma completo con linee animate ---- */
 function EcosistemaDesktop() {
   const reduce = useReducedMotion();
   const sceneRef = useSceneEntrancePause();
+  const dotsRef = useRef(null);
+
+  usePuntiniSuTracciato(dotsRef, PUNTINI, {
+    w: VB_W,
+    h: VB_H,
+    prefisso: 'ecoDot',
+    attiva: !reduce,
+  });
 
   return (
     <Section id="ecosistema" large>
@@ -145,32 +172,26 @@ function EcosistemaDesktop() {
             {/* plug tondo davanti alla card destinazione */}
             <circle cx={DEST_L - 20} cy={NODE_CY} r="4.5" fill="var(--accent)" />
 
-            {/* puntini che scorrono lungo i tracciati (off in reduced-motion) */}
-            {!reduce &&
-              MODULES.map((m, i) => (
-                <circle key={m.t} r="3" fill="var(--accent)" opacity="0">
-                  <set attributeName="opacity" to="1" begin={`${1 + i * 0.18}s`} fill="freeze" />
-                  <animateMotion
-                    dur={`${2.6 + i * 0.25}s`}
-                    begin={`${1 + i * 0.18}s`}
-                    repeatCount="indefinite"
-                    keyPoints="0;1"
-                    keyTimes="0;1"
-                    calcMode="linear"
-                  >
-                    <mpath href={`#eco-in-${i}`} />
-                  </animateMotion>
-                </circle>
-              ))}
-            {!reduce && (
-              <circle r="3.5" fill="var(--accent)" opacity="0">
-                <set attributeName="opacity" to="1" begin="1.6s" fill="freeze" />
-                <animateMotion dur="1.8s" begin="1.6s" repeatCount="indefinite">
-                  <mpath href="#eco-out" />
-                </animateMotion>
-              </circle>
-            )}
           </svg>
+
+          {/* I puntini che scorrono stanno FUORI dall'SVG: vedi PUNTINI. */}
+          {!reduce && (
+            <div className="eco__dots" ref={dotsRef} aria-hidden="true">
+              {PUNTINI.map((p) => (
+                <span
+                  key={p.path}
+                  className="eco__dot-wrap"
+                  data-dot-wrap=""
+                  style={{ animationDuration: `${p.dur}s`, animationDelay: `${p.begin}s` }}
+                >
+                  <span
+                    className="eco__dot"
+                    style={{ left: pct(p.x0, VB_W), top: pct(p.y0, VB_H), width: pct(p.r * 2, VB_W) }}
+                  />
+                </span>
+              ))}
+            </div>
+          )}
 
           {/* card modulo (sinistra) */}
           {MODULES.map((m, i) => {

@@ -1,10 +1,11 @@
 import { Entrance } from './Entrance';
-import { Fragment } from 'react';
+import { Fragment, useRef } from 'react';
 import { useCardGlow } from '../lib/useCardGlow';
 import { useReducedMotion } from '../lib/preferences';
 import { Layers, Blocks, BarChart3, CalendarClock, Sparkles, Plug, Wallet, Boxes, Users, Receipt } from 'lucide-react';
 import { Section, Head, IconTile } from './ui';
 import { EASE_MODAL } from '../lib/motion';
+import { usePuntiniSuTracciato } from '../lib/pathDots';
 
 const inViewOnce = { once: true, amount: 0.3 };
 
@@ -102,12 +103,27 @@ function VizModuli({ reduce }) {
   );
 }
 
-/* ── B · Dati reali: mini line-chart con dot che scorre ── */
+/* ── B · Dati reali: mini line-chart con dot che scorre ──
+   Il puntino sta FUORI dall'SVG: vedi src/lib/pathDots.js. */
+const DATI_VB_W = 302;
+const DATI_VB_H = 158;
+const DATI_PUNTINI = [{ path: 'datiLine', x0: 18, y0: 120 }];
+
 function VizDati({ reduce }) {
   const line =
     'M18,120 C40,110 52,96 72,98 C92,100 104,116 126,110 C150,103 160,58 184,58 C210,58 220,80 240,74 C262,67 270,40 284,30';
   const area = `${line} L284,150 L18,150 Z`;
+  const dotsRef = useRef(null);
+
+  usePuntiniSuTracciato(dotsRef, DATI_PUNTINI, {
+    w: DATI_VB_W,
+    h: DATI_VB_H,
+    prefisso: 'datiDot',
+    attiva: !reduce,
+  });
+
   return (
+    <div className="viz-wrap">
     <svg className="viz" viewBox="0 0 302 158" fill="none">
       <defs>
         <linearGradient id="datiFill" x1="0" y1="0" x2="0" y2="1">
@@ -130,16 +146,25 @@ function VizDati({ reduce }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* dot che scorre */}
-      {!reduce && (
-        <circle r="4" fill="var(--accent)" stroke="var(--surface-top)" strokeWidth="1.5" opacity="0">
-          <set attributeName="opacity" to="1" begin="1s" fill="freeze" />
-          <animateMotion dur="3.6s" begin="1s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
-            <mpath href="#datiLine" />
-          </animateMotion>
-        </circle>
-      )}
     </svg>
+      {/* dot che scorre: elemento HTML sopra il grafico, non SMIL */}
+      {!reduce && (
+        <div className="viz-dots" ref={dotsRef} aria-hidden="true">
+          <span
+            className="viz-dot-wrap"
+            data-dot-wrap=""
+            style={{ animationDuration: '3.6s', animationDelay: '1s' }}
+          >
+            <span
+              className="viz-dot"
+              style={{ left: `${(18 / DATI_VB_W) * 100}%`, top: `${(120 / DATI_VB_H) * 100}%`, width: `${(9.5 / DATI_VB_W) * 100}%` }}
+            >
+              <span className="viz-dot__in" />
+            </span>
+          </span>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -148,24 +173,28 @@ function VizAI({ reduce }) {
   const cx = 143, cy = 84;
   return (
     <svg className="viz viz--ai" viewBox="0 0 286 168" fill="none">
-      {/* anelli concentrici che pulsano */}
+      {/* anelli concentrici che pulsano.
+          Erano <animate> su r e opacity (SMIL): ogni fotogramma rifaceva il
+          layout dell'intero SVG, anche fuori schermo. Ora lo stesso respiro
+          e' una scala CSS, che la scheda grafica applica senza ridisegnare.
+          Misurato: anelli + orbita costavano 91ms di CPU ogni 3 secondi.
+          La scala non e' la stessa per i tre anelli perche' l'originale
+          aggiungeva 8 unita' a tutti: 42/34, 58/50, 74/66. */}
       {[34, 50, 66].map((r, i) => (
         <circle key={r} cx={cx} cy={cy} r={r} fill="none"
-          stroke="color-mix(in srgb, var(--accent) 40%, transparent)" strokeWidth="1">
-          {!reduce && (
-            <>
-              <animate attributeName="r" values={`${r};${r + 8};${r}`} dur="4s" begin={`${i * 0.5}s`} repeatCount="indefinite" />
-              <animate attributeName="opacity" values="0.5;0.1;0.5" dur="4s" begin={`${i * 0.5}s`} repeatCount="indefinite" />
-            </>
-          )}
-        </circle>
+          stroke="color-mix(in srgb, var(--accent) 40%, transparent)" strokeWidth="1"
+          className={reduce ? undefined : 'viz-ai__ring'}
+          opacity={reduce ? 0.5 : undefined}
+          style={reduce ? undefined : { '--ring-scale': (r + 8) / r, animationDelay: `${i * 0.5}s` }}
+        />
       ))}
-      {/* dot in orbita */}
+      {/* dot in orbita: elemento SVG, ma mosso da una rotazione CSS invece
+          che da <animateMotion>. Il puntino sta a 50 unita' sopra il centro
+          e l'anello intero gira: stesso giro, stesso tempo. */}
       {!reduce && (
-        <circle r="3.5" fill="var(--accent)">
-          <animateMotion dur="6s" repeatCount="indefinite"
-            path={`M ${cx} ${cy - 50} A 50 50 0 1 1 ${cx - 0.01} ${cy - 50}`} />
-        </circle>
+        <g className="viz-ai__orbit" style={{ transformOrigin: `${cx}px ${cy}px` }}>
+          <circle cx={cx} cy={cy - 50} r="3.5" fill="var(--accent)" />
+        </g>
       )}
       {/* alone + nodo centrale */}
       <circle cx={cx} cy={cy} r="30" fill="var(--accent-soft)" />
