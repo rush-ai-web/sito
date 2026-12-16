@@ -3032,26 +3032,32 @@ a.chip {
 .hero__beam {
   position: absolute;
   left: 50%;
-  top: -20px;
+  top: 50px;
   translate: -50% 0;
-  width: min(1320px, 108%);
-  height: 520px;
+  width: min(1200px, 98%);
+  height: 380px;
   pointer-events: none;
   border-radius: 50%;
-  /* Qui la morbidezza sta nel gradiente, non in filter: vedi la nota sopra
-     l'aurora. Provato anche a rimettere filter: blur(58px) animando solo
-     l'opacita', come fa l'alone della dashboard: sulla home era pari, ma
-     su /ristorazione l'hero scendeva da ~137 a ~118 fotogrammi su 180.
-     Questo fascio e' una luce larga e sfumata, senza un bordo da
-     rispettare, quindi il gradiente va bene e costa meno. */
+  /* Questo fascio deve restare un bagliore che abbraccia la dashboard, non
+     una cupola con un bordo suo: quindi la sfocatura vera resta, come per
+     l'alone della dashboard. Avevo provato a sostituirla con un gradiente a
+     piu' tappe, ma senza blur il gradiente disegna un contorno visibile e
+     l'effetto diventa una lampadina dietro allo schermo.
+     Quello che costa non e' la sfocatura: e' muoverla. Una sfocatura ferma
+     si disegna una volta sola, una che si ingrandisce va rifatta a ogni
+     fotogramma. Per questo l'animazione muove solo l'opacita', che il
+     compositore cambia senza ridisegnare nulla. */
   background: radial-gradient(
-    color-mix(in srgb, var(--accent) 40%, transparent) 0%,
-    color-mix(in srgb, var(--accent) 28%, transparent) 26%,
-    color-mix(in srgb, var(--accent) 16%, transparent) 48%,
-    color-mix(in srgb, var(--accent) 6.4%, transparent) 70%,
-    color-mix(in srgb, var(--accent) 2%, transparent) 86%,
-    transparent 100%
+    50% 50% at 50% 50%,
+    color-mix(in srgb, var(--accent) 52%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 22%, transparent) 45%,
+    transparent 72%
   );
+  filter: blur(58px);
+  /* Niente will-change qui, e nessun altro modo di forzare un livello
+     dedicato: su una sfocatura larga il livello va ri-rasterizzato e
+     peggiora, non migliora. Misurato su /ristorazione, fotogrammi su 180:
+     cosi' 123, con will-change:opacity 115, con translateZ(0) 63. */
   animation: heroBeam 11s ease-in-out infinite;
 }
 
@@ -3059,11 +3065,9 @@ a.chip {
   0%,
   100% {
     opacity: 0.75;
-    transform: scale(1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.06);
   }
 }
 
