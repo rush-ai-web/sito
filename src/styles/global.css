@@ -69,6 +69,10 @@ html.lenis body {
    verso il basso finisce dietro al footer (background opaco, sopra
    nell'ordine del DOM) quindi resta coperto senza aggiungere spazio
    vuoto in fondo alla pagina. */
+/* #home (l'hero) sta qui perche' le sue macchie d'aurora non vengono piu'
+   ritagliate dal loro contenitore: vedi .hero__aurora. Il taglio laterale
+   serve lo stesso per non creare scroll orizzontale. */
+#home,
 #problema,
 #soluzione,
 #prodotto,
@@ -2730,7 +2734,15 @@ a.chip {
   inset: -10% -5% 30%;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
+  /* Niente overflow: hidden. Questo riquadro finisce al 30% dal fondo
+     dell'hero, cioe' piu' o meno a meta' della dashboard, e il ritaglio
+     tagliava le due macchie di luce di netto: sul tema scuro si vedeva una
+     riga orizzontale che attraversava tutta la pagina dietro alla
+     dashboard (misurata: uno scalino di 3,5 su 255 di luminosita' media,
+     contro lo 1,4 del rumore della grana).
+     Le macchie ora sfumano per conto loro; il taglio laterale, che serve a
+     non creare scroll orizzontale, e' passato alla sezione #home insieme a
+     tutte le altre. */
 }
 
 /* Niente filter: blur() SU QUESTE DUE, e solo su queste. Il costo non e'
