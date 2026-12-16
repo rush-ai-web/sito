@@ -2733,12 +2733,16 @@ a.chip {
   overflow: hidden;
 }
 
-/* Niente filter: blur() su queste macchie. Sono grandi e hanno
-   un'animazione infinita: a ogni fotogramma il browser rifaceva la
-   sfocatura di mezzo schermo, e con la pagina ferma in cima scendeva
-   sotto i 10 fotogrammi al secondo. La morbidezza ora sta tutta nel
-   gradiente, come gia' si fa per .glow.haze: stessa resa (differenza
-   misurata sotto il 4% su un pixel, invisibile), costo quasi nullo. */
+/* Niente filter: blur() SU QUESTE DUE, e solo su queste. Il costo non e'
+   la sfocatura in se': e' muoverla. Una sfocatura ferma si disegna una
+   volta sola, una che si sposta o si ingrandisce va rifatta a ogni
+   fotogramma. Queste due macchie derivano di continuo per mezzo schermo,
+   quindi con filter la pagina ferma in cima scendeva sotto i 10
+   fotogrammi al secondo (misurato: 48 su 180, e toglierle lo zoom non
+   cambiava niente). La morbidezza sta percio' nel gradiente, come per
+   .glow.haze: differenza misurata 9/255 su un pixel, invisibile.
+   L'alone della dashboard e il fascio dell'hero invece NON si spostano:
+   la loro sfocatura vera e' rimasta, e pulsano solo di opacita'. */
 .hero__aurora::before,
 .hero__aurora::after {
   content: '';
@@ -3061,7 +3065,12 @@ a.chip {
   height: 520px;
   pointer-events: none;
   border-radius: 50%;
-  /* sfocatura nel gradiente, non in filter: vedi la nota sull'aurora */
+  /* Qui la morbidezza sta nel gradiente, non in filter: vedi la nota sopra
+     l'aurora. Provato anche a rimettere filter: blur(58px) animando solo
+     l'opacita', come fa l'alone della dashboard: sulla home era pari, ma
+     su /ristorazione l'hero scendeva da ~137 a ~118 fotogrammi su 180.
+     Questo fascio e' una luce larga e sfumata, senza un bordo da
+     rispettare, quindi il gradiente va bene e costa meno. */
   background: radial-gradient(
     color-mix(in srgb, var(--accent) 40%, transparent) 0%,
     color-mix(in srgb, var(--accent) 28%, transparent) 26%,
@@ -3332,20 +3341,26 @@ a.chip {
   content: '';
   position: absolute;
   left: 50%;
-  top: -160px;
+  top: -40px;
   translate: -50% 0;
-  width: 112%;
-  height: 480px;
+  width: 92%;
+  height: 240px;
   border-radius: 50%;
-  /* sfocatura nel gradiente, non in filter: vedi la nota sull'aurora */
   background: radial-gradient(
-    color-mix(in srgb, var(--accent) 31%, transparent) 0%,
-    color-mix(in srgb, var(--accent) 21.7%, transparent) 26%,
-    color-mix(in srgb, var(--accent) 12.4%, transparent) 48%,
-    color-mix(in srgb, var(--accent) 4.96%, transparent) 70%,
-    color-mix(in srgb, var(--accent) 1.55%, transparent) 86%,
-    transparent 100%
+    50% 50% at 50% 50%,
+    color-mix(in srgb, var(--accent) 50%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 20%, transparent) 45%,
+    transparent 72%
   );
+  /* Questo alone abbraccia la dashboard, quindi la sua forma deve restare
+     esatta: la sfocatura vera resta. Quello che costava non era la
+     sfocatura in se', ma ingrandirla o spostarla: ogni fotogramma la
+     costringeva a ridisegnarsi da capo. L'animazione quindi muove solo
+     l'opacita', che il compositore cambia senza ridisegnare nulla.
+     Provato: con la scala l'hero scende a 107 fotogrammi su 180, senza
+     risale a 143, e will-change non cambia niente. */
+  filter: blur(48px);
+  will-change: opacity;
   z-index: -1;
   pointer-events: none;
   animation: winAura 11s ease-in-out infinite;
@@ -3355,11 +3370,9 @@ a.chip {
   0%,
   100% {
     opacity: 0.7;
-    transform: translate3d(-50%, 0, 0) scale(1);
   }
   50% {
     opacity: 1;
-    transform: translate3d(-50%, 0, 0) scale(1.06);
   }
 }
 
@@ -6963,6 +6976,48 @@ textarea.input::-webkit-scrollbar {
   font-size: 12.5px;
   font-weight: 600;
   fill: var(--text-2);
+}
+
+/* I turni che si posano erano animazioni SMIL (tag <animate> dentro l'SVG).
+   SMIL ha un difetto: il browser la fa avanzare e invalida il layout
+   dell'intero SVG a ogni fotogramma anche quando l'SVG e' fuori schermo.
+   Misurato: questa sola griglia costava 270ms di CPU ogni 2 secondi mentre
+   si guardava la sezione successiva, 105ms una volta riscritta in CSS.
+   Tempi identici all'originale: scala 0,7 -> 1 nel primo 12%, visibile
+   fino all'82%, poi svanisce. A 0,04 la scala vale 0,8 perche' li' la
+   vecchia animazione era a un terzo del suo tratto. */
+.viz-turni__chip {
+  animation: vizTurnoIn 7s linear var(--chip-delay, 0s) infinite;
+}
+
+@keyframes vizTurnoIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  4% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viz-turni__chip {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 /* Card E - righe di integrazione */

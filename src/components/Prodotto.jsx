@@ -244,6 +244,7 @@ function VizTurni({ reduce }) {
               return (
                 <rect
                   key={`c${ci}`}
+                  className={reduce ? undefined : 'viz-turni__chip'}
                   x={T.gx + ci * T.colW + 5}
                   y={cy - T.chipH / 2}
                   width={T.colW - 10}
@@ -254,31 +255,12 @@ function VizTurni({ reduce }) {
                   stroke="color-mix(in srgb, var(--accent) 45%, transparent)"
                   strokeWidth="1"
                   opacity={reduce ? 1 : 0}
-                  style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-                >
-                  {!reduce && (
-                    <>
-                      <animate
-                        attributeName="opacity"
-                        values="0;0;1;1;0"
-                        keyTimes="0;0.04;0.12;0.82;1"
-                        dur="7s"
-                        begin={`${begin}s`}
-                        repeatCount="indefinite"
-                      />
-                      <animateTransform
-                        attributeName="transform"
-                        type="scale"
-                        values="0.7;1;1;1"
-                        keyTimes="0;0.12;0.82;1"
-                        dur="7s"
-                        begin={`${begin}s`}
-                        repeatCount="indefinite"
-                        additive="sum"
-                      />
-                    </>
-                  )}
-                </rect>
+                  style={{
+                    transformBox: 'fill-box',
+                    transformOrigin: 'center',
+                    '--chip-delay': `${begin}s`,
+                  }}
+                />
               );
             })}
           </Fragment>
