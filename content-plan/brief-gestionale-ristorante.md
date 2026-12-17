@@ -70,6 +70,21 @@ Nota: la skill chiede 50-60 per il title e 130-150 per la description, mentre
 il controllo di build del sito chiede 50-60 e 50-135. I valori scelti stanno
 nella sovrapposizione dei due intervalli.
 
+## Prezzi citati e loro verifica
+
+Citati solo i listini pubblici con cifra certa, letti il 2026-12-16:
+
+| Fornitore | Cifra pubblicata | Stato |
+|---|---|---|
+| Qromo | 29 / 49 / 99 euro al mese, pagamento annuale, IVA esclusa | citato |
+| Rush | 300 euro al mese annuale, 350 trimestrale | citato, fonte interna |
+| TeamSystem Cassa in Cloud | nessuna: la pagina carica i prezzi via JavaScript | citato come "da richiedere" |
+| RistorantePRO | dichiara di non avere un listino fisso | citato come tale |
+| Passepartout, Zucchetti, Syrve | non verificati | non citati |
+
+Trappola evitata: nell'articolo del magazine TeamSystem compare "€ 24", che e'
+il capitale sociale della societa', non un prezzo. Non va usato come listino.
+
 ## Valore aggiunto rispetto alla SERP
 
 Gli esempi numerici verificabili e coerenti fra loro: 2 carbonare che

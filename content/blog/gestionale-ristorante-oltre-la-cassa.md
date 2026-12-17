@@ -47,7 +47,7 @@ Qui si vede il limite da tenere presente. Le quantità calcolate dicono quanto <
 
 Un gestionale utile tiene separate le due cose e ti lascia registrare inventari, scarti e rettifiche con il loro motivo. Se invece pareggia da solo le differenze, perdi proprio l'informazione che stavi cercando. Il confronto fra quantità previste e contate è uno dei controlli spiegati nell'articolo sul [food cost del ristorante](/blog/food-cost-ristorante-conti-non-tornano).
 
-Le scorte che restano ferme tengono fermo anche il denaro speso per comprarle, un effetto spiegato nell'[indice di rotazione del magazzino](/blog/indice-rotazione-magazzino-retail).
+Le scorte ferme bloccano anche il denaro speso per comprarle, come spiega l'[indice di rotazione del magazzino](/blog/indice-rotazione-magazzino-retail).
 
 In una dimostrazione chiedi di vedere i casi che capitano ogni giorno: una carbonara senza pecorino, un piatto del giorno non ancora a menu, una mezza porzione.
 
@@ -59,7 +59,7 @@ Prendiamo un esempio. Il guanciale passa da 12,50 € al chilo a 14,20 €. Con 
 
 Perché il confronto funzioni, ogni riga della fattura deve essere collegata all'articolo giusto di magazzino, con la stessa unità di misura. È il lavoro meno visibile e il primo da verificare. Se lo stesso guanciale entra con 3 nomi diversi, lo storico dei prezzi non si forma. Vale anche per una cassetta da 5 kg che nessuno riporta al prezzo al chilo.
 
-In Italia le fatture elettroniche arrivano attraverso lo SDI, quindi un collegamento configurato può portarle nel programma senza ricopiature. Restano fuori i documenti di trasporto cartacei e le consegne del fornitore locale. Chiedi chi li inserisce, e cosa succede a un DDT senza prezzi seguito dalla fattura di fine mese.
+In Italia le fatture elettroniche arrivano dallo SDI, quindi un collegamento configurato può portarle nel programma senza ricopiature. Restano fuori i documenti di trasporto cartacei e le consegne del fornitore locale. Chiedi chi li inserisce, e cosa succede a un DDT senza prezzi seguito dalla fattura di fine mese.
 
 <!-- rush:cta:0 -->
 
@@ -79,7 +79,7 @@ Il personale è la seconda voce di spesa di quasi ogni locale, e si comporta in 
 
 Facciamo un esempio con un costo inventato, utile solo a spiegare il meccanismo: 12 € l'ora per il locale, tutto compreso. Un cameriere in turno dalle 18 alle 24 lavora 6 ore e costa 72 €, che la sera porti 40 o 90 coperti. Quello che puoi decidere è **quante persone mettere in turno e per quante ore**, prima del servizio.
 
-Le funzioni da cercare sono concrete: raccogliere le disponibilità del team, pubblicare il turno, registrare entrate e uscite. Servono anche il conto di ferie e permessi e un export ordinato per chi elabora le paghe.
+Le funzioni da cercare sono concrete: disponibilità del team, pubblicazione del turno, entrate e uscite registrate, conto di ferie e permessi, export ordinato per chi elabora le paghe.
 
 C'è un punto da non confondere. Il costo del personale non si somma al food cost. Sono due indicatori distinti, e mescolarli rende impossibile capire quale dei due sta cambiando.
 
@@ -117,19 +117,23 @@ La cassa registra la vendita e assolve gli obblighi fiscali. Il gestionale prend
 | **Personale** | Riconosce l'operatore al banco | Disponibilità, turni, presenze ed export paghe | Le ore di un turno arrivano al conteggio mensile? |
 | **Margini** | Totale degli incassi | Costo ricetta, imponibile e margine sul piatto | Il margine è calcolato con o senza IVA? |
 
-[Rush per la ristorazione](/ristorazione) lavora sulla colonna di destra. Il pannello riunisce il magazzino. Fatture e documenti di trasporto alimentano la merce in entrata, mentre vendite della cassa e ricette permettono di calcolare gli ingredienti usciti. Quali collegamenti siano possibili dipende dalla cassa e dai programmi in uso, e si verifica in analisi.
+[Rush per la ristorazione](/ristorazione) lavora sulla colonna di destra. Fatture e documenti di trasporto alimentano la merce in entrata, mentre vendite della cassa e ricette permettono di calcolare gli ingredienti usciti. Quali collegamenti siano possibili dipende dalla cassa in uso, e si verifica in analisi.
 
 ## 7. Quanto costa un gestionale per ristorante?
 
-I fornitori italiani usano 3 formule di prezzo, e confrontarle a canone mensile è il modo più rapido per capire cosa stai pagando:
+I fornitori usano 3 formule di prezzo, e riportarle tutte a canone mensile è il modo più rapido per confrontarle:
 
 1. **Licenza una tantum più canone di assistenza**, tipica dei programmi installati sui tuoi computer.
 2. **Canone mensile per postazione**, che cresce con i dispositivi in sala e in cucina.
 3. **Canone unico per locale**, con i moduli aggiuntivi quotati a parte.
 
-Il canone però è solo una parte. Chiedi un preventivo che comprenda anche l'hardware, la configurazione iniziale, il caricamento di anagrafiche e ricette e la formazione. Sono voci che si pagano una volta e che cambiano parecchio il totale del primo anno, e tornano anche quando valuti un ERP o un collegamento fra programmi, come nel confronto sulle [alternative a Excel](/blog/excel-gestionale-centralizzatore-pmi).
+Il canone però è solo una parte. Chiedi un preventivo che comprenda anche l'hardware, la configurazione iniziale, il caricamento di anagrafiche e ricette e la formazione. Sono voci che si pagano una volta e cambiano parecchio il totale del primo anno. Tornano anche se valuti un ERP o un collegamento fra programmi, come nel confronto sulle [alternative a Excel](/blog/excel-gestionale-centralizzatore-pmi).
 
-Gli ordini di grandezza sono distanti fra loro. Sul mercato italiano si trovano piani cloud pubblicati a partire da poche decine di euro al mese. A quella cifra guarda quali moduli sono compresi. Spesso coprono comande, sala e cassa, mentre magazzino, ricette e margini arrivano con i livelli superiori. Rush per la ristorazione parte da 300 € al mese con fatturazione annuale e minimo 12 mesi, oppure 350 € al mese con fatturazione trimestrale. Moduli, integrazioni personalizzate e servizi aggiuntivi vengono quotati a preventivo.
+Pochi fornitori pubblicano il listino, e chi lo fa mostra scaglioni molto distanti. Qromo espone 29 € al mese per il piano base, 49 € per quello intermedio e 99 € per quello completo, con pagamento annuale e IVA esclusa. Il piano da 29 € è indicato dal fornitore per piccoli locali e negozi, quello da 99 € per i ristoratori.
+
+Altri non mostrano cifre in pagina: il listino di Cassa in Cloud di TeamSystem va richiesto, e RistorantePRO scrive che un prezzo unico non esiste. Rush per la ristorazione parte da 300 € al mese con fatturazione annuale e minimo 12 mesi, oppure 350 € con fatturazione trimestrale. Moduli e integrazioni sono a preventivo.
+
+Sono prezzi pubblici letti a dicembre 2026, da riaprire sulle pagine dei fornitori prima di un confronto.
 
 Per confrontarli davvero, chiedi a ciascuno il costo totale dei primi 12 mesi, avvio e formazione compresi. Chiedi anche cosa cambia nel prezzo quando aggiungi una postazione o una sede.
 
@@ -145,6 +149,6 @@ Chiedi di seguire ogni passaggio fino in fondo, schermata dopo schermata. Dopo l
 
 Chiedi anche cosa resta da fare a mano, perché qualcosa resta sempre. Un inventario da contare, una rettifica da motivare, un documento da controllare: va bene, purché tu sappia chi se ne occupa e ogni quanto.
 
-Prima di firmare, metti nero su bianco i tempi di avvio e il lavoro di configurazione. Ricette, anagrafiche degli articoli, unità di misura e giacenze iniziali vanno preparati, e la qualità di quel lavoro decide quanto saranno affidabili i numeri che leggerai dopo.
+Prima di firmare, fissa per iscritto i tempi di avvio. Ricette, anagrafiche, unità di misura e giacenze iniziali vanno preparate, e la cura di quel lavoro decide quanto saranno affidabili i numeri che leggerai dopo.
 
 <!-- rush:cta:1 -->

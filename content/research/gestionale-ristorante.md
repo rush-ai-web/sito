@@ -55,11 +55,24 @@ prima di firmare.
   `content-plan/brief-gestionale-ristorante.md`, con l'analisi delle 5 pagine
   che la SERP italiana restituisce, scaricate e lette il 2026-12-16. Da li'
   sono nate le sezioni 6, 7 e 8 e la definizione in apertura.
-- Prezzi verificati sulle pagine pubbliche: qromo dichiara piani da 29 a 99
-  euro al mese piu' IVA con pagamento annuale; ristorantepro non pubblica
-  cifre e descrive le formule (canone contro licenza una tantum, postazioni,
-  sedi). Nell'articolo non compaiono nomi di concorrenti ne' cifre loro: resta
-  l'ordine di grandezza e l'indicazione di controllare i moduli inclusi.
+- Prezzi dei concorrenti, letti sulle pagine pubbliche il 2026-12-16 e citati
+  nell'articolo solo dove la cifra e' certa:
+  - qromo.it/prezzi: piano Basic 29 euro al mese, Pro 49, All in one 99, con
+    pagamento annuale e IVA esclusa (39 / 59 / 119 con pagamento mensile).
+    Il fornitore indica il Basic per piccoli locali e negozi retail e
+    l'All in one per i ristoratori. Esiste anche un piano gratuito.
+  - teamsystem.com/horeca/cassa-in-cloud/prezzi: nessun prezzo nell'HTML
+    servito, la pagina li carica via JavaScript. L'unica cifra in euro
+    presente e' il capitale sociale, 24.000.000: non e' un listino e non e'
+    stata usata. Nell'articolo si dice che il prezzo va richiesto.
+  - ristorantepro.it: dichiara esplicitamente di non pubblicare un listino,
+    perche' dipende da funzioni, postazioni e sedi.
+  - Non verificati e quindi non citati: Passepartout, Zucchetti, Syrve e gli
+    altri fornitori che compaiono nella SERP.
+  - Non e' stato possibile stabilire con certezza quali moduli comprenda
+    ciascun piano Qromo, quindi l'articolo non afferma che il piano base
+    escluda il magazzino.
+- L'articolo riporta la data di lettura dei prezzi e invita a riverificarli.
 - Prezzo di Rush citato dalle fonti interne: PrezziRisto.jsx e faqRistoCopy.js.
 - Controllo editoriale: eseguito lo script della skill unslop-seo
   (.claude/skills/unslop-seo/SKILL.md), 0 hits, piu' la rilettura manuale per
