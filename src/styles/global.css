@@ -2251,37 +2251,36 @@ a.chip {
     -webkit-overflow-scrolling: touch;
   }
 }
-/* Sui telefoni le card non scorrono: si impilano.
-   Perche': su WebKit (il motore di TUTTI i browser di iPhone, Chrome
-   compreso) questa striscia restava vuota. Non era un problema di colori
-   o di posizione - lo spazio era riservato, alto esattamente quanto le
-   card, ma dentro non veniva disegnato niente. Succedeva solo qui e non
-   al nastro in home: la differenza e' che questo blocco esce a tutta
-   larghezza dalla colonna di lettura (width: 100vw) e DENTRO ci sta una
-   seconda area che scorre per conto suo. Quell'incastro, su WebKit, a
-   volte non viene dipinto.
-   Sotto i 600px quindi l'area che scorre non esiste proprio: impaginazione
-   a blocchi, una card sotto l'altra, niente flex, niente overflow, niente
-   larghezze intrinseche. E' il modo piu' vecchio e piu' sicuro che ci sia
-   di mettere delle schede in colonna, e su un telefono si legge meglio
-   comunque. Sopra i 600px resta il nastro di prima. */
+/* Sui telefoni la striscia scorre, ma senza l'incastro che la faceva
+   sparire. Cronaca, perche' non si ripeta: su WebKit (il motore di TUTTI
+   i browser di iPhone, Chrome compreso) qui non si vedeva niente. Non
+   colori sbagliati, non posizioni sbagliate: lo spazio era riservato,
+   alto esattamente quanto le card, e dentro non veniva disegnato nulla.
+   Il nastro in home invece si vedeva. L'unica differenza era che QUESTO
+   blocco esce a tutta larghezza dalla colonna di lettura (width: 100vw,
+   piu' margini negativi) e dentro ha un'area che scorre per conto suo.
+   Quell'incastro, su WebKit, a volte non viene dipinto.
+   Sotto i 600px quindi il blocco non esce piu' a tutta larghezza. Non si
+   perde niente: qui .blog-article e' gia' largo quanto lo schermo, quindi
+   "width: 100vw" non stava allargando proprio nulla, era solo il
+   dettaglio che rompeva il disegno. Il resto e' copiato dal nastro in
+   home, che su iPhone funziona: larghezza pari al contenuto, nessun
+   justify-content, e lo scorrimento che si ferma sul bordo di una card. */
 @media (max-width: 600px) {
-  .blog-marquee__viewport {
-    overflow: visible;
-  }
-  .blog-marquee__track {
-    display: block;
+  .blog-marquee {
     width: auto;
     margin-inline: 0;
-    padding: 4px 24px 0;
+  }
+  .blog-marquee__viewport {
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 24px;
+  }
+  .blog-marquee__track {
+    width: max-content;
+    margin-inline: 0;
   }
   .blog-marquee__card {
-    width: auto;
-    max-width: 420px;
-    margin: 0 auto 16px;
-  }
-  .blog-marquee__card:last-child {
-    margin-bottom: 0;
+    scroll-snap-align: start;
   }
 }
 
