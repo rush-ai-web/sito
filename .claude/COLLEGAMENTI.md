@@ -1,42 +1,50 @@
 # Piattaforme già collegate a Claude
 
-Serve a non riscoprire ogni volta cosa c'è: questi collegamenti vivono
-sull'**account Claude**, non nel repository. Valgono quindi in ogni chat e in
-ogni sessione aperta con lo stesso account, senza rifare niente e senza
-chiavi API da inserire.
+Serve a non riscoprire ogni volta cosa c'è. Questi collegamenti **non stanno
+nel repository**: vivono sull'account Claude e sull'ambiente cloud della
+sessione. Valgono quindi in ogni chat e in ogni sessione aperta con lo stesso
+account, senza rifare niente e senza chiavi da inserire a mano.
 
 Nel repository non c'è e non deve finire nessuna chiave: in git resterebbe
 per sempre nello storico.
 
-## Immagini: Canva
+## Immagini: Pollinations
 
-**Canva è la piattaforma collegata per generare e modificare immagini.**
-È l'unica collegata che genera immagini.
+**Le immagini (copertine degli articoli comprese) si generano con
+Pollinations**, non con Canva. La chiave API è salvata come *network secret*
+sull'ambiente cloud della sessione: il proxy la mette da solo
+nell'intestazione `Authorization`, quindi basta chiamare l'indirizzo.
 
-Cosa si può fare, senza alcuna configurazione:
+Indirizzo che funziona, verificato:
 
-| Serve a | Strumento |
-|---|---|
-| Generare un'immagine da una descrizione | `generate-image` |
-| Creare un progetto grafico (post, presentazione, grafica) | `create-design` |
-| Aprire e leggere un progetto esistente | `read-design`, `search-designs` |
-| Modificare un progetto | `edit-design-v2` |
-| Scaricare il risultato come PNG, JPG o PDF | `export-design` |
-| Caricare un'immagine presa da un indirizzo web | `upload-asset-from-url` |
-| Scontornare un soggetto | `remove-background` |
+```
+https://gen.pollinations.ai/image/<descrizione-in-urlencode>?width=1600&height=900
+```
 
-Uso tipico per questo sito: le copertine degli articoli del blog. Le regole
-su come devono essere (scena, distinzione dalle altre, alt, misure) stanno in
+Risponde `200` con un `image/jpeg` da salvare direttamente su file.
+
+Due cose da sapere, imparate sbagliando:
+
+- **`image.pollinations.ai/prompt/...` non va usato**: su quell'indirizzo la
+  chiave non viene applicata e risponde `402 FREE_LIMIT` ("1 immagine ogni 45
+  secondi"). L'indirizzo buono è `gen.pollinations.ai/image/...`.
+- La chiave è salvata **solo sull'ambiente "Default"**. L'altro ambiente
+  (`rush-ai-sito`) non ha nessun secret e lascia passare solo Unsplash: una
+  sessione aperta lì **non** riesce a generare immagini. Se serve, la chiave
+  va aggiunta anche a quell'ambiente dalle impostazioni.
+
+Le regole su come devono essere le copertine (scena, distinzione dalle altre,
+testo alternativo, misure) stanno in
 [`content/BLOG-STYLE.md`](../content/BLOG-STYLE.md).
 
-Nota: il plugin SEO installato contiene anche una skill `seo-image-gen`, che
-però usa Gemini e **non** è collegata, per scelta (vedi `SEO-API-SETUP.md`).
-Per le immagini si usa Canva.
+Nota: il plugin SEO installato contiene una skill `seo-image-gen` che usa
+Gemini e **non** è collegata, per scelta (vedi `SEO-API-SETUP.md`).
 
 ## Le altre piattaforme collegate
 
 | Piattaforma | Serve a |
 |---|---|
+| Canva | progetti grafici, montaggi ed export (PNG/JPG/PDF) — **non** per generare le immagini |
 | Cloudflare | DNS, Worker e configurazione del dominio |
 | Vercel | progetti e deploy |
 | Supabase | database, autenticazione, storage |
@@ -51,9 +59,12 @@ ricollegare.
 
 ## Come verificarlo da una sessione nuova
 
-Lo strumento `ListConnectors` elenca tutto con lo stato aggiornato. Se una
-piattaforma risulta `connected: true` e `enabledInChat: true`, è pronta
-all'uso in quella sessione.
+- Per i connettori (Canva, Drive, Gmail…): lo strumento `ListConnectors` li
+  elenca con lo stato aggiornato. Se risulta `connected: true` e
+  `enabledInChat: true`, è pronto all'uso.
+- Per le chiavi tipo Pollinations: `get_environment` mostra l'ambiente della
+  sessione, gli indirizzi permessi e i *nomi* dei secret salvati (mai i
+  valori).
 
-Le piattaforme si aggiungono, si ricollegano o si tolgono dalle impostazioni
-dei connettori su claude.ai, non da qui.
+I connettori si aggiungono o si tolgono dalle impostazioni su claude.ai; le
+chiavi si aggiungono all'ambiente cloud, non qui dentro.
