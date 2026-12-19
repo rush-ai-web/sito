@@ -2148,10 +2148,20 @@ a.chip {
 .blog-marquee__track {
   display: flex;
   gap: 20px;
-  /* centrate sotto al titolo finché ci stanno; "safe" evita che in
-     overflow la prima card finisca fuori dallo scroll */
-  justify-content: safe center;
-  min-width: max-content;
+  /* Centrate sotto al titolo finché ci stanno, poi si scorre da sinistra.
+     Qui c'era "justify-content: safe center" + "min-width: max-content":
+     su WebKit (cioe' su OGNI browser di iPhone, Chrome compreso, perche'
+     usano tutti il motore di Safari) quella coppia non reggeva e la
+     striscia restava vuota: si vedeva il titolo "Potrebbe interessarti
+     anche" e sotto il nulla.
+     Questa invece e' la stessa impostazione del nastro in home, che su
+     iPhone si vede: la riga e' larga quanto il suo contenuto e si centra
+     con i margini automatici. Quando il contenuto e' piu' largo dello
+     schermo i margini automatici valgono zero, quindi la riga parte da
+     sinistra e si scorre col dito, senza che nessuna card finisca in un
+     punto irraggiungibile. */
+  width: max-content;
+  margin-inline: auto;
   padding: 8px 24px 16px;
 }
 .blog-marquee__card {
@@ -2239,6 +2249,25 @@ a.chip {
 @media (max-width: 860px), (hover: none) {
   .blog-marquee__viewport {
     -webkit-overflow-scrolling: touch;
+  }
+}
+/* Rete di sicurezza per i telefoni: sotto i 600px una card da 272px piu'
+   i margini non ci sta comunque mai centrata, quindi qui la riga puo'
+   fare a meno anche di "width: max-content". Resta il flexbox piu' banale
+   che esista - riga larga quanto lo schermo, card che sbordano a destra e
+   si scorrono col dito - cosi' nessuna regola recente puo' farle sparire.
+   Sopra i 600px vale la regola normale, e le card restano centrate.
+   Lo spazio finale lo mette un distanziatore invece del padding, che in
+   una striscia scorrevole non si riesce a raggiungere in fondo. */
+@media (max-width: 600px) {
+  .blog-marquee__track {
+    width: auto;
+    margin-inline: 0;
+    padding-right: 0;
+  }
+  .blog-marquee__track::after {
+    content: '';
+    flex: 0 0 24px;
   }
 }
 
