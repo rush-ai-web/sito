@@ -2251,23 +2251,37 @@ a.chip {
     -webkit-overflow-scrolling: touch;
   }
 }
-/* Rete di sicurezza per i telefoni: sotto i 600px una card da 272px piu'
-   i margini non ci sta comunque mai centrata, quindi qui la riga puo'
-   fare a meno anche di "width: max-content". Resta il flexbox piu' banale
-   che esista - riga larga quanto lo schermo, card che sbordano a destra e
-   si scorrono col dito - cosi' nessuna regola recente puo' farle sparire.
-   Sopra i 600px vale la regola normale, e le card restano centrate.
-   Lo spazio finale lo mette un distanziatore invece del padding, che in
-   una striscia scorrevole non si riesce a raggiungere in fondo. */
+/* Sui telefoni le card non scorrono: si impilano.
+   Perche': su WebKit (il motore di TUTTI i browser di iPhone, Chrome
+   compreso) questa striscia restava vuota. Non era un problema di colori
+   o di posizione - lo spazio era riservato, alto esattamente quanto le
+   card, ma dentro non veniva disegnato niente. Succedeva solo qui e non
+   al nastro in home: la differenza e' che questo blocco esce a tutta
+   larghezza dalla colonna di lettura (width: 100vw) e DENTRO ci sta una
+   seconda area che scorre per conto suo. Quell'incastro, su WebKit, a
+   volte non viene dipinto.
+   Sotto i 600px quindi l'area che scorre non esiste proprio: impaginazione
+   a blocchi, una card sotto l'altra, niente flex, niente overflow, niente
+   larghezze intrinseche. E' il modo piu' vecchio e piu' sicuro che ci sia
+   di mettere delle schede in colonna, e su un telefono si legge meglio
+   comunque. Sopra i 600px resta il nastro di prima. */
 @media (max-width: 600px) {
+  .blog-marquee__viewport {
+    overflow: visible;
+  }
   .blog-marquee__track {
+    display: block;
     width: auto;
     margin-inline: 0;
-    padding-right: 0;
+    padding: 4px 24px 0;
   }
-  .blog-marquee__track::after {
-    content: '';
-    flex: 0 0 24px;
+  .blog-marquee__card {
+    width: auto;
+    max-width: 420px;
+    margin: 0 auto 16px;
+  }
+  .blog-marquee__card:last-child {
+    margin-bottom: 0;
   }
 }
 
