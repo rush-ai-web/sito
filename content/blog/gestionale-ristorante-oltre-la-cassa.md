@@ -31,9 +31,9 @@ Per rispondere servono informazioni che la cassa non conserva. Vediamo i 5 ambit
 
 ## 1. Il magazzino collegato alle vendite
 
-Il magazzino si muove a grammi, litri e pezzi, mentre la cassa ragiona in piatti. Per far incontrare le due cose serve la ricetta: l'elenco degli ingredienti di un piatto con le dosi previste per una porzione. La ricetta si imposta all'avvio e viene riusata a ogni vendita, finché non cambi ingredienti o quantità.
+Il magazzino si muove a grammi, litri e pezzi, mentre la cassa ragiona in piatti. Per farli incontrare serve la ricetta: gli ingredienti di un piatto con le dosi previste per una porzione. Si imposta all'avvio e vale per ogni vendita, finché non cambi ingredienti o quantità.
 
-Da quel momento una vendita diventa un'uscita di magazzino. Il programma prende il piatto registrato in cassa, moltiplica le dosi della ricetta per le porzioni vendute e toglie le quantità dalle giacenze.
+Da quel momento una vendita diventa un'uscita di magazzino: il programma moltiplica le dosi della ricetta per le porzioni vendute e toglie le quantità dalle giacenze.
 
 <figure class="article-concept recipe-dispatch" aria-labelledby="recipe-dispatch-title">
 <figcaption id="recipe-dispatch-title">Da 2 carbonare a 4 scarichi di magazzino</figcaption>
@@ -48,17 +48,16 @@ Da quel momento una vendita diventa un'uscita di magazzino. Il programma prende 
 
 Qui si vede il limite da tenere presente. Le quantità calcolate dicono quanto <u>sarebbe dovuto uscire</u> se ogni porzione avesse rispettato la ricetta. Quello che c'è davvero sullo scaffale si sa contandolo.
 
-Un gestionale utile tiene separate le due cose e ti lascia registrare inventari, scarti e rettifiche con il loro motivo. Se invece pareggia da solo le differenze, perdi proprio l'informazione che stavi cercando. Il confronto fra quantità previste e contate è uno dei controlli spiegati nell'articolo sul [food cost del ristorante](/blog/food-cost-ristorante-conti-non-tornano).
+Un gestionale utile tiene separate le due cose e ti lascia registrare inventari, scarti e rettifiche con il loro motivo. Se pareggia da solo le differenze, perdi proprio l'informazione che cercavi. Il confronto fra quantità previste e contate è uno dei controlli spiegati nell'articolo sul [food cost del ristorante](/blog/food-cost-ristorante-conti-non-tornano).
 
 Le scorte ferme bloccano anche il denaro speso per comprarle, come spiega l'[indice di rotazione del magazzino](/blog/indice-rotazione-magazzino-retail).
 
-In una dimostrazione chiedi di vedere i casi che capitano ogni giorno: una carbonara senza pecorino, un piatto del giorno non ancora a menu, una mezza porzione.
 
 ## 2. Le fatture dei fornitori
 
-I prezzi di acquisto cambiano durante l'anno, e quasi mai con un avviso. Il listino concordato a inizio stagione e il prezzo scritto sulla fattura di novembre possono essere diversi, anche con lo stesso fornitore e lo stesso prodotto. Un gestionale che registra le fatture ti lascia vedere il prezzo di ogni articolo nel tempo, documento per documento.
+I prezzi di acquisto cambiano durante l'anno, e quasi mai con un avviso. Il listino concordato a inizio stagione e la fattura di novembre possono dire cifre diverse, con lo stesso fornitore e lo stesso prodotto. Un gestionale che registra le fatture ti mostra il prezzo di ogni articolo nel tempo, documento per documento.
 
-Prendiamo un esempio. Il guanciale passa da 12,50 € al chilo a 14,20 €. Con 50 g a porzione, gli ingredienti di una carbonara costano circa 9 centesimi in più. Su 120 carbonare al mese sono poco più di 10 €, e **lo stesso rincaro tocca ogni piatto che usa quel guanciale**.
+Un esempio. Il guanciale passa da 12,50 € al chilo a 14,20 €. Con 50 g a porzione, gli ingredienti di una carbonara costano circa 9 centesimi in più. Su 120 carbonare al mese sono poco più di 10 €, e **lo stesso rincaro tocca ogni piatto che usa quel guanciale**.
 
 <div class="blog-split">
 <div class="blog-split__text">
@@ -81,11 +80,11 @@ In Italia le fatture elettroniche arrivano dallo SDI, quindi un collegamento con
 
 Le prenotazioni arrivano prima di tutto il resto. Sono il primo dato che hai su una serata, e si usano in cucina e in sala ancora prima del servizio.
 
-Oggi entrano da più parti: il telefono, i messaggi, il modulo del sito, i portali. Finché ogni canale resta per conto suo, la somma la tiene qualcuno a mente. Capita così di vendere due volte lo stesso tavolo, o di rifiutare una richiesta mentre 2 posti restano liberi.
+Entrano da più parti: telefono, messaggi, modulo del sito, portali. Finché ogni canale resta per conto suo, la somma la tiene qualcuno a mente. Capita così di vendere due volte lo stesso tavolo, o di rifiutare una richiesta mentre 2 posti restano liberi.
 
 Un gestionale utile raccoglie le prenotazioni dei vari canali in un'unica pianta dei tavoli, con orario, numero di persone e note. Da lì ricava il dato che conta: quanti coperti ti aspetti, e in quale fascia oraria. Con 60 coperti previsti alle 20 sai quante porzioni preparare dei piatti che richiedono lavorazione, e capisci se la sala è coperta abbastanza.
 
-Chiedi come il programma registra i no-show e le disdette dell'ultimo minuto. Un programma che li registra ti lascia confrontare i coperti previsti con quelli serviti davvero, ed è l'unico modo per sapere quanto fidarti della previsione la volta dopo.
+Chiedi come il programma registra i no-show e le disdette dell'ultimo minuto. Se li registra puoi confrontare i coperti previsti con quelli serviti davvero, ed è l'unico modo per sapere quanto fidarti della previsione la volta dopo.
 
 ## 4. Le ore e i turni del personale
 
@@ -96,7 +95,7 @@ Facciamo un esempio con un costo inventato, utile solo a spiegare il meccanismo:
 <div class="blog-split blog-split--reverse">
 <div class="blog-split__text">
 
-Le funzioni da cercare sono concrete: disponibilità del team, pubblicazione del turno, entrate e uscite registrate, conto di ferie e permessi, export ordinato per chi elabora le paghe.
+Le funzioni da cercare sono concrete: disponibilità del team, pubblicazione del turno, entrate e uscite registrate, ferie e permessi, export per chi elabora le paghe.
 
 <u>Il turno si decide prima del servizio</u>, quando i coperti sono ancora una previsione. Per questo le prenotazioni e le ore si leggono insieme.
 
@@ -106,13 +105,13 @@ Le funzioni da cercare sono concrete: disponibilità del team, pubblicazione del
 </div>
 </div>
 
-C'è un punto da non confondere. Il costo del personale non si somma al food cost. Sono due indicatori distinti, e mescolarli rende impossibile capire quale dei due sta cambiando.
+C'è un punto da non confondere: il costo del personale non si somma al food cost. Sono due indicatori distinti, e mescolarli rende impossibile capire quale dei due sta cambiando.
 
 ## 5. Il costo e il margine dei piatti
 
 Il food cost è il costo degli ingredienti di una porzione, condimenti e guarnizioni compresi. Il prezzo di vendita meno il food cost dà il margine sulle materie prime, cioè quanto resta prima di personale, affitto e altre spese.
 
-C'è un passaggio che molti programmi trattano in modo diverso. I prezzi del menu comprendono l'IVA, mentre i costi di acquisto sono al netto. Per confrontare le due cifre bisogna partire dall'imponibile.
+C'è un passaggio che molti programmi trattano in modo diverso. I prezzi del menu comprendono l'IVA, i costi di acquisto no. Per confrontare le due cifre bisogna partire dall'imponibile.
 
 <figure class="article-concept margin-stack" aria-labelledby="margin-stack-title">
 <figcaption id="margin-stack-title">Dal prezzo di menu al margine sugli ingredienti</figcaption>
@@ -128,11 +127,11 @@ C'è un passaggio che molti programmi trattano in modo diverso. I prezzi del men
 
 La differenza fra i due modi di calcolare non è piccola: sullo stesso piatto il margine passa da 9,80 € a 8,53 €. Quando confronti due offerte, chiedi quale dei due numeri ti stanno mostrando.
 
-Chiedi anche da dove arriva il costo degli ingredienti. Può essere l'ultimo prezzo pagato, una media del periodo oppure il costo dei lotti nell'ordine in cui sono entrati. Sono metodi legittimi che danno risultati diversi, e ti conviene sapere quale stai leggendo.
+Chiedi anche da dove arriva il costo degli ingredienti: l'ultimo prezzo pagato, una media del periodo oppure il costo dei lotti nell'ordine in cui sono entrati. Sono metodi legittimi che danno risultati diversi, e ti conviene sapere quale stai leggendo.
 
 ## 6. Gestionale o cassa: che differenza c'è?
 
-La cassa registra la vendita e assolve gli obblighi fiscali. Il gestionale prende quella vendita e la collega al resto: ricette, giacenze, acquisti, turni e margini. Molti programmi comprendono entrambe le parti, quindi la domanda utile riguarda cosa fa il tuo con i dati, non come si chiama.
+La cassa registra la vendita e assolve gli obblighi fiscali. Il gestionale la collega al resto: ricette, giacenze, acquisti, turni e margini. Molti programmi comprendono entrambe le parti, quindi la domanda utile riguarda cosa fa il tuo con i dati, non come si chiama.
 
 | | Cosa fa la cassa | Cosa serve in più | Verifica da chiedere |
 |---|---|---|---|
@@ -152,7 +151,7 @@ I fornitori usano 3 formule di prezzo, e riportarle tutte a canone mensile è il
 2. **Canone mensile per postazione**, che cresce con i dispositivi in sala e in cucina.
 3. **Canone unico per locale**, con i moduli aggiuntivi quotati a parte.
 
-Il canone però è solo una parte. Chiedi un preventivo che comprenda anche l'hardware, la configurazione iniziale, il caricamento di anagrafiche e ricette e la formazione. Sono voci che si pagano una volta e cambiano parecchio il totale del primo anno. Tornano anche se valuti un ERP o un collegamento fra programmi, come nel confronto sulle [alternative a Excel](/blog/excel-gestionale-centralizzatore-pmi).
+Il canone però è solo una parte. Chiedi un preventivo che comprenda anche l'hardware, la configurazione iniziale, il caricamento di anagrafiche e ricette e la formazione. Sono voci che si pagano una volta e cambiano parecchio il totale del primo anno, anche se valuti un ERP o un collegamento fra programmi, come nel confronto sulle [alternative a Excel](/blog/excel-gestionale-centralizzatore-pmi).
 
 Pochi fornitori pubblicano il listino, e chi lo fa mostra scaglioni molto distanti. Qromo espone 29 € al mese per il piano base, 49 € per quello intermedio e 99 € per quello completo, con pagamento annuale e IVA esclusa. Il piano da 29 € è indicato dal fornitore per piccoli locali e negozi, quello da 99 € per i ristoratori.
 
@@ -160,7 +159,7 @@ Altri non mostrano cifre in pagina: il listino di Cassa in Cloud di TeamSystem v
 
 Sono prezzi pubblici letti a dicembre 2026, da riaprire sulle pagine dei fornitori prima di un confronto.
 
-Per confrontarli davvero, chiedi a ciascuno il costo totale dei primi 12 mesi, avvio e formazione compresi. Chiedi anche cosa cambia nel prezzo quando aggiungi una postazione o una sede.
+Per confrontarli, chiedi a ciascuno il costo totale dei primi 12 mesi, avvio e formazione compresi, e cosa cambia nel prezzo quando aggiungi una postazione o una sede.
 
 ## 8. Come si prova un gestionale prima di firmare?
 
@@ -170,10 +169,10 @@ Si prova sui dati del tuo locale, non su quelli della dimostrazione. Una demo co
 2. **Una fattura di un fornitore**, possibilmente con un prodotto che ha cambiato prezzo.
 3. **Un turno completo**, con un cambio dell'ultimo minuto o un'ora in più da registrare.
 
-Chiedi di seguire ogni passaggio fino in fondo, schermata dopo schermata. Dopo la vendita, dove sono finiti i grammi? Dopo la fattura, quale articolo ha cambiato prezzo? Dopo il turno, quante ore risultano a quella persona?
+Chiedi di seguire ogni passaggio schermata dopo schermata. Dopo la vendita, dove sono finiti i grammi? Dopo la fattura, quale articolo ha cambiato prezzo? Dopo il turno, quante ore risultano a quella persona?
 
 Chiedi anche cosa resta da fare a mano, perché qualcosa resta sempre. Un inventario da contare, una rettifica da motivare, un documento da controllare: va bene, purché tu sappia chi se ne occupa e ogni quanto.
 
-Prima di firmare, fissa per iscritto i tempi di avvio. Ricette, anagrafiche, unità di misura e giacenze iniziali vanno preparate, e la cura di quel lavoro decide quanto saranno affidabili i numeri che leggerai dopo.
+Prima di firmare, fissa per iscritto i tempi di avvio. Ricette, anagrafiche, unità di misura e giacenze iniziali vanno preparate, e la cura di quel lavoro decide quanto saranno affidabili i numeri che leggerai.
 
 <!-- rush:cta:1 -->
