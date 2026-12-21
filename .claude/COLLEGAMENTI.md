@@ -37,6 +37,27 @@ Le regole su come devono essere le copertine (scena, distinzione dalle altre,
 testo alternativo, misure) stanno in
 [`content/BLOG-STYLE.md`](../content/BLOG-STYLE.md).
 
+## Indicizzazione nuovi articoli: IndexNow
+
+**Non è un collegamento con chiave**: la "chiave" IndexNow non è un segreto,
+è un file pubblico che dimostra che chi invia la segnalazione è lo stesso
+sito (`public/f08ef46e92e0d7c63bbb686d2d9660f4.txt`, committato, pubblicato
+anche come `https://rush-ai.it/f08ef46e92e0d7c63bbb686d2d9660f4.txt`). Sta
+già nel repo, non serve ricollegare né chiedere credenziali.
+
+Dopo aver pubblicato e verificato dal vivo un articolo nuovo o modificato:
+
+```
+node scripts/indexnow.mjs --post <slug-articolo>
+```
+
+Avvisa **Bing, Yandex e gli altri motori IndexNow** (non Google, che non
+partecipa al protocollo) che quella pagina è cambiata, invece di aspettare
+che la trovino da soli. Per Google l'unico canale resta la sitemap, che la
+build rigenera già da sola: l'indicizzazione effettiva (diversa dalla sola
+scoperta dell'URL) resta sempre una decisione di Google, richiesta a mano
+da Search Console quando serve dare una spinta.
+
 Nota: il plugin SEO installato contiene una skill `seo-image-gen` che usa
 Gemini e **non** è collegata, per scelta (vedi `SEO-API-SETUP.md`).
 
