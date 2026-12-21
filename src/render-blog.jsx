@@ -78,6 +78,9 @@ function collectionSchema(posts, sector) {
 
 export function renderBlog(data) {
   const html = renderToString(React.createElement(BlogApp, { data }));
-  const schema = data.type === 'post' ? postSchema(data.post) : collectionSchema(data.posts, data.sector);
+  // Le pagine elenco ricevono tutti i post (il filtro per categoria avviene
+  // nel componente): nello schema va solo quello che la pagina mostra.
+  const listed = data.sector ? data.posts.filter((post) => post.sector === data.sector) : data.posts;
+  const schema = data.type === 'post' ? postSchema(data.post) : collectionSchema(listed, data.sector);
   return { html, schema };
 }

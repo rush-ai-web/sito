@@ -2523,6 +2523,40 @@ a.chip {
   justify-content: center;
   margin-bottom: var(--s-sec);
 }
+
+/* Il filtro per categoria cambia solo la lista, senza ricaricare la pagina.
+   La pastiglia accento è un elemento solo per tutta la barra: scivola da una
+   categoria all'altra (layoutId in BlogIndex.jsx) invece di spegnersi e
+   riaccendersi altrove, quindi la chip attiva tiene sotto il suo stesso
+   fondo di superficie e il colore del testo si accende in dissolvenza. */
+.blog-index__filter {
+  position: relative;
+  transition: color 220ms var(--e-out);
+}
+.blog-index__filter.is-active {
+  background: var(--btn-fill);
+  border-color: var(--btn-fill);
+}
+.blog-index__filter-fill {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+/* Senza z-index contano l'ordine nel DOM: la pastiglia è il primo figlio,
+   l'etichetta posizionata resta sopra. */
+.blog-index__filter-label {
+  position: relative;
+}
+.blog-index__crumb-tail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-index__filter { transition: none; }
+}
+
 .blog-index__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

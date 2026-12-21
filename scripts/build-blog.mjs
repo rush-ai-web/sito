@@ -5,6 +5,7 @@ import { pageSources } from './page-sources.mjs';
 import { readAllPosts } from './blog-data.mjs';
 import { versionLogoUrls } from './static-assets.mjs';
 import { SECTORS } from '../src/lib/sectors.js';
+import { blogListTitle } from '../src/lib/blog-meta.js';
 import { COVER_DETOUR_TAG } from './cover-detour-inline.mjs';
 
 const TEMPLATE_PATH = 'docs/blog.html';
@@ -128,18 +129,21 @@ try {
 
     await renderPage({
       data: { type: 'index', posts, sectorSlugs: sectorsUsed.map((sector) => sector.slug) },
-      title: 'Blog Rush AI | Centralizzazione dati e AI per le PMI',
+      title: blogListTitle(null),
       description: 'Guide pratiche su centralizzazione dati, automazione e AI per le PMI italiane, con un verticale dedicato alla ristorazione.',
       canonical: `${BASE}/blog/`,
       outPath: 'docs/blog/index.html',
       server,
     });
 
+    // Le pagine categoria ricevono tutti i post, come l'indice: il filtro vive
+    // nel componente, così cliccare una categoria la mostra senza ricaricare.
+    // Il primo render usa comunque `sector`, quindi l'HTML prerenderizzato di
+    // ogni pagina categoria contiene solo i suoi articoli.
     for (const sector of sectorsUsed) {
-      const filtered = posts.filter((p) => p.sector === sector.slug);
       await renderPage({
-        data: { type: 'category', posts: filtered, sector: sector.slug, sectorSlugs: sectorsUsed.map((item) => item.slug) },
-        title: `${sector.label} | Blog Rush AI`,
+        data: { type: 'category', posts, sector: sector.slug, sectorSlugs: sectorsUsed.map((item) => item.slug) },
+        title: blogListTitle(sector.slug),
         description: `Articoli del blog Rush AI sul settore ${sector.label.toLowerCase()}.`,
         canonical: `${BASE}/blog/categoria/${sector.slug}/`,
         outPath: `docs/blog/categoria/${sector.slug}/index.html`,
