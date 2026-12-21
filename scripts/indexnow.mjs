@@ -16,6 +16,21 @@
 // Le URL non cambiate non vanno rinviate ad ogni esecuzione: IndexNow serve
 // per segnalare novità, non come un ping periodico.
 
+import { spawnSync } from 'node:child_process';
+
+// Il fetch nativo di Node non legge da solo HTTPS_PROXY: serve avviarlo già
+// con NODE_USE_ENV_PROXY=1, e impostarla dopo che il processo è partito non
+// basta. Dietro al proxy delle sessioni Claude in cloud (HTTPS_PROXY è
+// impostata) il processo si rilancia da solo una volta con quella variabile;
+// da un computer senza quel proxy questo blocco non fa nulla.
+if (!process.env.NODE_USE_ENV_PROXY && (process.env.HTTPS_PROXY || process.env.https_proxy)) {
+  const result = spawnSync(process.execPath, process.argv.slice(1), {
+    stdio: 'inherit',
+    env: { ...process.env, NODE_USE_ENV_PROXY: '1' },
+  });
+  process.exit(result.status ?? 1);
+}
+
 import { readFile } from 'node:fs/promises';
 import { readAllPosts } from './blog-data.mjs';
 import { INDEXNOW_KEY, INDEXNOW_KEY_LOCATION } from './indexnow-key.mjs';
