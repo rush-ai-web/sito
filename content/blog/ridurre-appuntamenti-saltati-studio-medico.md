@@ -4,8 +4,8 @@ date: "2026-12-22"
 dateModified: "2026-12-22"
 excerpt: "Come ridurre gli appuntamenti saltati in uno studio medico: conta le assenze, imposta i promemoria, gestisci disdette e privacy."
 intro: "Una mezz'ora vuota non si recupera. Vediamo come contare le assenze, ricordare le visite e riempire i buchi."
-image: "/blog/studio-medico-agenda-cover.jpg"
-imageAlt: "Illustrazione di una sala d'attesa con sedie colorate, una rimasta vuota, e un grande orologio alla parete"
+image: "/blog/studio-medico-sala-attesa-cover.jpg"
+imageAlt: "Sala d'attesa di uno studio medico con una sedia vuota in primo piano e 3 persone sedute sullo sfondo"
 imageLicense: "Immagine generata con IA"
 ctas:
   - question: "Vuoi vedere come vanno gli incassi dello studio?"
@@ -73,7 +73,7 @@ Poi segna la risposta in una colonna dell'agenda. Bastano poche voci: **dimentic
 
 </div>
 <div class="blog-split__media">
-<img src="/blog/illustrations/studio-medico-richiamata.jpg" alt="Illustrazione di un'addetta alla reception che telefona e prende nota su un'agenda" loading="lazy" width="900" height="900">
+<img src="/blog/illustrations/studio-medico-reception.jpg" alt="Addetta alla reception che telefona e scrive un appunto al banco" loading="lazy" width="900" height="900">
 </div>
 </div>
 
@@ -148,7 +148,7 @@ Stabilisci prima chi chiami per primo, seguendo anche l'urgenza indicata dal med
 
 </div>
 <div class="blog-split__media">
-<img src="/blog/illustrations/studio-medico-lista-attesa.jpg" alt="Illustrazione di un paziente che riceve un messaggio sul telefono alla fermata dell'autobus" loading="lazy" width="900" height="900">
+<img src="/blog/illustrations/studio-medico-fermata.jpg" alt="Persona che legge un messaggio sul telefono alla fermata dell'autobus" loading="lazy" width="900" height="900">
 </div>
 </div>
 

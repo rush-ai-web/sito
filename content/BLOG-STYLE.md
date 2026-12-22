@@ -247,8 +247,12 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 
 ## Sequenza di foto e testo
 
+- Copertine e foto nel testo hanno lo stile degli altri articoli: **fotografie
+  realistiche**, luce naturale, soggetti veri nel loro ambiente. Non usare
+  disegni piatti o illustrazioni vettoriali. Confrontare le immagini nuove con
+  quelle già pubblicate prima di inserirle.
 - Ogni nuova copertina deve distinguersi da tutte quelle già pubblicate per
-  stile visivo, ambientazione e riferimenti o soggetti. Prima di generarla,
+  ambientazione, composizione e riferimenti o soggetti. Prima di generarla,
   confrontare le copertine esistenti: non riusare la stessa scena con prodotti
   diversi, lo stesso computer sul banco o una composizione equivalente.
   Il soggetto deve restare pertinente al problema trattato nell'articolo.
