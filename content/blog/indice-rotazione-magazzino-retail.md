@@ -1,7 +1,7 @@
 ---
 title: "Indice di rotazione del magazzino: la merce ferma costa"
 date: "2026-12-13"
-dateModified: "2026-12-13"
+dateModified: "2026-12-22"
 excerpt: "Cos'è l'indice di rotazione del magazzino, come calcolarlo e perché la merce che non si vende blocca capitale, anche senza sconti."
 intro: "2 prodotti possono valere uguale in magazzino e costarti in modo molto diverso: dipende da quanto restano fermi."
 ctas:
@@ -80,7 +80,12 @@ Per un prodotto appena arrivato non hai ancora un anno di storico. In questo cas
 <div class="blog-split">
 <div class="blog-split__text">
 
-Per calcolare la giacenza media servono 2 numeri soli: quanto avevi a inizio periodo e quanto hai a fine periodo. Non serve un conteggio continuo, basta un controllo periodico, per esempio a fine mese.
+Per calcolare la giacenza media servono 2 numeri soli:
+
+1. Quanto avevi a inizio periodo.
+2. Quanto hai a fine periodo.
+
+Non serve un conteggio continuo, basta un controllo periodico, per esempio a fine mese.
 
 **Tieni traccia anche dei riordini.** Se riordini spesso un prodotto perché pensi che si venda, ma la giacenza resta alta, il problema potrebbe essere nella quantità ordinata, non nel prodotto stesso.
 
@@ -123,7 +128,12 @@ Decidere per tempo quando scontare un prodotto fermo costa meno che deciderlo qu
 
 Calcolare l'indice una volta l'anno serve a poco: il momento utile per intervenire è mentre il magazzino si accumula, non dopo il bilancio.
 
-Per farlo servono 2 dati aggiornati: le vendite reali registrate in cassa e il valore del magazzino per categoria o per prodotto. Se questi dati vivono in programmi separati, il confronto richiede un lavoro manuale, spesso rimandato.
+Per farlo servono 2 dati aggiornati:
+
+1. Le vendite reali registrate in cassa.
+2. Il valore del magazzino per categoria o per prodotto.
+
+Se questi dati vivono in programmi separati, il confronto richiede un lavoro manuale, spesso rimandato.
 
 **Rush collega le vendite della cassa, gli acquisti e il magazzino**, così la giacenza si aggiorna da sola a ogni vendita o arrivo merce. Puoi controllare quali prodotti girano e quali restano fermi senza ricostruire i numeri da fogli diversi ogni volta.
 

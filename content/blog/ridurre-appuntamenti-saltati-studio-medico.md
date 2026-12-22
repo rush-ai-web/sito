@@ -17,7 +17,12 @@ cluster: "appuntamenti-studio-medico"
 keyword: "ridurre appuntamenti saltati studio medico"
 ---
 
-Per ridurre gli appuntamenti saltati in uno studio medico servono 4 cose. Conta le assenze e ricorda la visita. Rendi facile la disdetta. Tieni pronto qualcuno da chiamare se si libera un posto.
+Per ridurre gli appuntamenti saltati in uno studio medico servono 4 cose:
+
+1. **Contare le assenze**, per sapere quanto pesa il problema.
+2. **Ricordare la visita** al paziente prima della data.
+3. **Rendere facile la disdetta**, con un modo semplice per avvisare.
+4. **Tenere una lista d'attesa**, per riempire un posto che si libera.
 
 Un paziente che non arriva lascia un tempo che non puoi vendere di nuovo. Il medico è in studio, la segreteria è al suo posto, la stanza è pronta. Intanto un'altra persona magari aspetta da settimane una visita.
 
@@ -133,7 +138,13 @@ Offri un modo semplice per avvisare: una risposta al messaggio, un link o un num
 
 Poi prepara una **lista d'attesa**. Sono i pazienti che vorrebbero una visita prima della data assegnata e possono arrivare con poco preavviso.
 
-Per ognuno segna 3 cose: fasce orarie libere, preavviso minimo e modo per contattarlo. Stabilisci prima chi chiami per primo, seguendo anche l'urgenza indicata dal medico.
+Per ognuno segna 3 cose:
+
+1. Le fasce orarie in cui è libero.
+2. Il preavviso minimo che gli serve.
+3. Il modo per contattarlo.
+
+Stabilisci prima chi chiami per primo, seguendo anche l'urgenza indicata dal medico.
 
 </div>
 <div class="blog-split__media">

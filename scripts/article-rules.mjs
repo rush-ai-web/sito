@@ -24,6 +24,23 @@ export function validateArticleCopy(source, label = 'articolo') {
   }
 }
 
+// "Servono 4 cose" deve essere seguito da un elenco numerato di 4 voci: in una
+// frase di seguito il lettore ne conta facilmente di meno.
+const COUNT_ANNOUNCEMENT = /\b(?:servono|bastano|segna|prepara|controlla|ecco|vediamo)\b[^.?!:\n]{0,40}?\b([2-9])\s+(?:cose|passi|modi|mosse|numeri|dati|informazioni|controlli|verifiche|criteri|motivi|ambiti|domande|passaggi|regole|opzioni|strumenti)\b/i;
+
+export function validateCountedLists(markdown, label = 'articolo') {
+  const blocks = markdown.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
+  blocks.forEach((block, index) => {
+    if (/^(?:<|#|\||\d+\. )/.test(block)) return;
+    const count = block.match(COUNT_ANNOUNCEMENT)?.[1];
+    if (!count) return;
+    const items = blocks[index + 1]?.match(/^\d+\. /gm)?.length || 0;
+    if (items !== Number(count)) {
+      throw new Error(`${label}: annunciate ${count} voci ma l'elenco numerato che segue ne ha ${items} ("${block.slice(0, 70)}")`);
+    }
+  });
+}
+
 // Inspect complete top-level blocks, so nested paragraphs inside a split
 // cannot accidentally count as editorial separation between two visuals.
 export function articleBlocks(html) {

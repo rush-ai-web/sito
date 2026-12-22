@@ -56,7 +56,11 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
   altri articoli e footer; tornando sopra il 40% si nasconde. Ricalcolare la
   soglia quando cambiano dimensioni o impaginazione. Il clic torna alla testata.
 - Se si annunciano un numero preciso di alternative, passi o criteri, mostrarli
-  in un elenco numerato. Non comprimerli in una frase separata da virgole.
+  in un elenco numerato. Non comprimerli in una frase separata da virgole, né
+  in più frasi di seguito. Le voci devono essere tante quante annunciate, una
+  azione per voce: due azioni nella stessa riga fanno sembrare il conto
+  sbagliato. La build controlla le formule più comuni (`servono 4 cose`,
+  `bastano 3 passi`); le altre vanno rilette a mano.
 - Numerare gli H2 in ordine (`1.`, `2.`, ecc.). Quando l'articolo confronta tre
   alternative, i primi tre H2 devono corrispondere alle tre voci dell'elenco.
   Confronto finale e conclusioni proseguono la numerazione.

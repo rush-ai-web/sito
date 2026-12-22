@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
-import { validateArticleCopy, validateArticleLayout, validateArticleMetadata, validateFinalArticleCta } from './article-rules.mjs';
+import { validateArticleCopy, validateArticleLayout, validateCountedLists, validateArticleMetadata, validateFinalArticleCta } from './article-rules.mjs';
 import { imageSize } from './image-size.mjs';
 
 const CONTENT_DIR = 'content/blog';
@@ -104,6 +104,7 @@ export async function readAllPosts() {
       }
       const { bodyHtml, headings } = parseMarkdown(content);
       validateFinalArticleCta(content, file);
+      validateCountedLists(content, file);
       validateArticleLayout(bodyHtml, headings, file);
       const words = wordCount(content);
       /* Dimensioni vere della copertina: finiscono su width/height del tag

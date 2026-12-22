@@ -1,12 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readAllPosts, parseMarkdown } from '../scripts/blog-data.mjs';
-import { validateArticleCopy, validateArticleLayout, validateArticleMetadata, validateFinalArticleCta } from '../scripts/article-rules.mjs';
+import { validateArticleCopy, validateArticleLayout, validateCountedLists, validateArticleMetadata, validateFinalArticleCta } from '../scripts/article-rules.mjs';
 
 test('articles end with a CTA, including after any publication notes', () => {
   assert.doesNotThrow(() => validateFinalArticleCta('Testo.\n\n*Nota sulle immagini.*\n\n<!-- rush:cta:1 -->\n'));
   assert.throws(() => validateFinalArticleCta('Testo.\n\n<!-- rush:cta:1 -->\n\nAltro testo.'), /ultimo blocco/);
   assert.throws(() => validateFinalArticleCta('Solo testo.'), /ultimo blocco/);
+});
+
+test('an announced count is followed by a numbered list with that many items', () => {
+  assert.doesNotThrow(() => validateCountedLists('Servono 2 cose:\n\n1. Uno.\n2. Due.\n'));
+  assert.throws(() => validateCountedLists('Servono 4 cose. Conta e ricorda. Avvisa. Richiama.'), /annunciate 4/);
+  assert.throws(() => validateCountedLists('Segna 3 cose: orari, preavviso e telefono.'), /annunciate 3/);
+  assert.throws(() => validateCountedLists('Bastano 3 cose:\n\n1. Uno.\n2. Due.\n'), /ne ha 2/);
 });
 
 test('article title limit accepts the reference title and rejects one additional character', () => {
