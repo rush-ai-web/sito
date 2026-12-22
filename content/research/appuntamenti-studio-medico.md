@@ -46,10 +46,10 @@ Cosa aggiunge l'articolo:
 
 ## Limiti su Rush
 
-Il sito non presenta un'agenda medica né un servizio di promemoria per i
-pazienti. L'articolo non li promette. Sono confermati dal sito i collegamenti
-con POS, banca, fatture e programmi che espongono API o file, con integrazioni
-su preventivo.
+Confermato dal proprietario il 22 dicembre 2026: oggi Rush per gli studi
+medici non esiste come servizio, ma si potrebbe realizzare. L'articolo lo
+presenta solo come progetto su misura, da valutare con un preventivo. Il sito
+conferma i collegamenti con POS, banca, fatture e programmi con API o file.
 
 Le fatture per prestazioni sanitarie ai pazienti seguono regole diverse dallo
 SDI: l'articolo cita solo fatture dei fornitori.

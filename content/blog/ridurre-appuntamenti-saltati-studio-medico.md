@@ -9,9 +9,9 @@ imageAlt: "Illustrazione di una sala d'attesa con sedie colorate, una rimasta vu
 imageLicense: "Immagine generata con IA"
 ctas:
   - question: "Vuoi vedere come vanno gli incassi dello studio?"
-    text: "Con Rush puoi riunire incassi, banca e fatture dei fornitori e fare domande sui tuoi numeri. Partiamo dai programmi che usi già."
+    text: "Rush non ha ancora un servizio pronto per gli studi medici. Possiamo valutare un progetto su misura, partendo dai programmi che usi già."
   - question: "Usi già un programma per l'agenda?"
-    text: "Raccontaci quale e se permette di esportare i dati. Valutiamo cosa si può collegare, con un preventivo chiaro prima di iniziare."
+    text: "Raccontaci quale e come gestisci i promemoria. Valutiamo cosa si può costruire per il tuo studio, con un preventivo prima di iniziare."
 sector: "studi-medici"
 cluster: "appuntamenti-studio-medico"
 keyword: "ridurre appuntamenti saltati studio medico"
@@ -174,11 +174,11 @@ Se l'agenda è su carta o su un foglio di calcolo, puoi fare la prova lo stesso.
 
 ## 8. Dove può aiutare Rush
 
-Rush non è un'agenda medica. Prenotazioni e promemoria ai pazienti vanno gestiti con un programma adatto a quel lavoro.
+Oggi Rush non ha un servizio pronto per gli studi medici, e non è un'agenda medica. Se ti serve subito un sistema di prenotazioni, scegli un programma nato per quello.
 
-Rush può aiutare sul lato dei numeri: incassi del POS, movimenti in banca e fatture dei fornitori riuniti in un pannello. Puoi fare domande e confrontare i mesi, per capire quanto pesa un calo delle visite.
+Si può però costruire un progetto su misura. Per esempio promemoria, conferme e lista d'attesa collegati alla tua agenda, insieme a incassi e fatture dei fornitori.
 
-Se il programma dell'agenda permette di esportare i dati, si può valutare un collegamento. Va verificato caso per caso e le integrazioni sono a preventivo. Trattandosi di uno studio medico, prima si decide anche quali dati lasciare fuori: per contare le assenze non servono diagnosi o referti.
+Prima va verificato cosa permette di fare il programma che usi, per esempio se esporta i dati. Trattandosi di uno studio medico, si decide anche quali dati lasciare fuori. Funzioni, tempi e costo si definiscono in un preventivo.
 
 Puoi iniziare oggi senza alcun nuovo strumento. Apri l'agenda del mese scorso, conta le assenze e calcola il tuo tasso. È il numero con cui confronterai tutto il resto.
 
