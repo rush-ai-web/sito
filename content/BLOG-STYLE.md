@@ -46,9 +46,11 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - Inserire `intro` nel frontmatter: testo specifico dell'articolo, tra titolo e
   copertina, con font, peso, stile e dimensione del corpo (17px / 1.5).
   Massimo due righe su desktop, senza troncamento; verificare nel browser.
-- Su desktop (oltre 760px), sia il titolo H1 sia il paragrafo introduttivo
-  devono andare a capo dopo ogni `?` o `:` se segue altro testo. Vale per
-  entrambi i segni in entrambi gli elementi. Su mobile il testo scorre
+- Su desktop (oltre 760px), sia il titolo H1 sia il paragrafo sotto il titolo
+  devono andare a capo dopo ogni `.`, `?`, `!` o `:` se segue altro testo: ogni
+  frase sta sotto la precedente. Vale per gli articoli, per la pagina del blog
+  e per le categorie (`ArticleHeadlineText.jsx`). Scrivere frasi che stiano in
+  una riga sola. Su mobile il testo scorre
   normalmente. Questi a capo obbligatori prevalgono sul limite di due righe.
 - Il pulsante "Torna su" compare al 40% della lettura del corpo dell'articolo,
   con la stessa progressione della barra di lettura, su tutti i dispositivi.

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { headlineLines } from '../src/lib/headline-lines.js';
 import assert from 'node:assert/strict';
 import { readAllPosts, parseMarkdown } from '../scripts/blog-data.mjs';
 import { validateArticleCopy, validateArticleLayout, validateCountedLists, validateArticleMetadata, validateFinalArticleCta } from '../scripts/article-rules.mjs';
@@ -14,6 +15,11 @@ test('an announced count is followed by a numbered list with that many items', (
   assert.throws(() => validateCountedLists('Servono 4 cose. Conta e ricorda. Avvisa. Richiama.'), /annunciate 4/);
   assert.throws(() => validateCountedLists('Segna 3 cose: orari, preavviso e telefono.'), /annunciate 3/);
   assert.throws(() => validateCountedLists('Bastano 3 cose:\n\n1. Uno.\n2. Due.\n'), /ne ha 2/);
+});
+
+test('each sentence of a title or intro gets its own desktop line', () => {
+  assert.deepEqual(headlineLines('Primo punto. Secondo? Terzo: quarto.'), ['Primo punto.', ' Secondo?', ' Terzo:', ' quarto.']);
+  assert.deepEqual(headlineLines('Alle 10:30 costa 1.320 euro su rush-ai.it'), ['Alle 10:30 costa 1.320 euro su rush-ai.it']);
 });
 
 test('article title limit accepts the reference title and rejects one additional character', () => {

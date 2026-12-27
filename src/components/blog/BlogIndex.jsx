@@ -4,6 +4,7 @@ import BlogChrome from './BlogChrome';
 import { SECTORS, sectorBySlug } from '../../lib/sectors';
 import { blogListTitle } from '../../lib/blog-meta.js';
 import { ArrowRight, Calendar } from 'lucide-react';
+import ArticleHeadlineText from './ArticleHeadlineText';
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -109,7 +110,7 @@ export default function BlogIndex({ posts, activeSector, sectorSlugs = [] }) {
         </h1>
 
         <p className="blog-index__intro enter" style={{ '--enter-y': '18px', '--enter-dur': '0.68s', '--enter-delay': '0.16s' }}>
-          Guide pratiche per collegare dati, strumenti e attività. Idee concrete per scegliere meglio e lavorare con più controllo.
+          <ArticleHeadlineText>Guide pratiche per collegare dati, strumenti e attività. Idee concrete per scegliere meglio e lavorare con più controllo.</ArticleHeadlineText>
         </p>
 
         <div className="blog-index__filters enter" role="navigation" aria-label="Filtra per categoria" style={{ '--enter-y': '14px', '--enter-dur': '0.62s', '--enter-delay': '0.22s' }}>
