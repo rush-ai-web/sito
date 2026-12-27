@@ -2192,6 +2192,43 @@ a.chip {
   .message-compare__grid { grid-template-columns: 1fr; }
 }
 
+/* Budget: importi a 6 cifre, serve una colonna dei valori piu' larga. */
+.budget-breakdown .margin-stack__row { grid-template-columns: 200px minmax(0, 1fr) 110px; }
+@media (max-width: 760px) {
+  .budget-breakdown .margin-stack__row { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* Fattura, IVA e incasso in ordine di data: mostra lo scarto di cassa. */
+.blog-article__body .cash-timeline__list {
+  display: grid;
+  gap: 8px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.blog-article__body .cash-timeline__step {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.blog-article__body .cash-timeline__step.is-out { border: 2px dashed var(--accent); }
+.blog-article__body .cash-timeline__step.is-in { border-color: var(--accent); background: var(--accent-soft); }
+.cash-timeline__date,
+.cash-timeline__amount { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cash-timeline__what small { display: block; font-size: 13px; opacity: 0.75; }
+@media (max-width: 480px) {
+  .blog-article__body .cash-timeline__step { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .cash-timeline__what { grid-column: 1 / -1; grid-row: 2; }
+}
+
 .article-cta {
   position: relative;
   isolation: isolate;
