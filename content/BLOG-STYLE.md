@@ -114,6 +114,9 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
   collegati e piccoli esempi nei punti in cui chiariscono un concetto.
 - Usare parole comuni e frasi semplici, collegando i paragrafi con un filo
   logico facile da seguire. Spiegare i termini tecnici quando servono.
+- Seguire un solo filo. Ogni sezione riparte da dove finisce la precedente.
+  Se l'articolo spiega dei passi, i titoli H2 li seguono nello stesso ordine
+  (titolo 1 = passo 1) e lo stesso esempio accompagna dall'inizio alla fine.
 - Scrivere per chi gestisce un'attività e può non conoscere il tema. Il testo
   deve scorrere alla prima lettura, senza costringere a rileggere una frase
   per capire a cosa si riferisce o quale passaggio manca.
@@ -274,6 +277,11 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - Nel markup scrivere sempre `.blog-split__text` prima di `.blog-split__media`.
   Per la foto a sinistra aggiungere `.blog-split--reverse`; non invertire anche
   il markup, altrimenti si annulla il risultato.
+- Niente spazio vuoto accanto alle foto: il testo di un blocco affiancato deve
+  essere alto circa quanto la foto (280px su desktop), in pratica 75-95 parole.
+  Se è corto, allungare quel paragrafo con un esempio o un'indicazione utile,
+  senza riempitivi. La build blocca i testi troppo corti; verificare comunque a
+  schermo che le 2 altezze si somiglino.
 - Una foto a tutta larghezza (`.blog-widemedia`) non deve mai precedere o seguire
   da vicino un blocco affiancato. Spostarla nel punto in cui aiuta il racconto.
 - Fra due blocchi visivi (affiancato, foto larga, infografica) servono almeno due

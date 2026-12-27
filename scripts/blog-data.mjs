@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
-import { validateArticleCopy, validateArticleLayout, validateCountedLists, validateArticleMetadata, validateFinalArticleCta } from './article-rules.mjs';
+import { validateArticleCopy, validateArticleLayout, validateCountedLists, validateArticleMetadata, validateFinalArticleCta, validateSplitTextLength } from './article-rules.mjs';
 import { imageSize } from './image-size.mjs';
 
 const CONTENT_DIR = 'content/blog';
@@ -106,6 +106,7 @@ export async function readAllPosts() {
       validateFinalArticleCta(content, file);
       validateCountedLists(content, file);
       validateArticleLayout(bodyHtml, headings, file);
+      validateSplitTextLength(bodyHtml, file);
       const words = wordCount(content);
       /* Dimensioni vere della copertina: finiscono su width/height del tag
          <img>, cosi' il riquadro e' noto prima che la foto si carichi. */

@@ -1,7 +1,7 @@
 ---
 title: "Gestionale ristorante: cosa deve fare oltre alla cassa?"
 date: "2026-12-16"
-dateModified: "2026-12-16"
+dateModified: "2026-12-27"
 excerpt: "Cosa deve fare un gestionale per ristorante oltre alla cassa: magazzino, fatture, prenotazioni, turni, margini e quanto costa davvero."
 intro: "La cassa registra le vendite. Vediamo cosa serve in più per collegare magazzino, fatture, prenotazioni e ore del personale."
 image: "/blog/gestionale-ristorante-cassa-cover.jpg"
@@ -64,7 +64,7 @@ Un esempio. Il guanciale passa da 12,50 € al chilo a 14,20 €. Con 50 g a por
 
 Perché il confronto funzioni, ogni riga della fattura deve essere collegata all'articolo giusto di magazzino, con la stessa unità di misura. È il lavoro meno visibile e il primo da verificare.
 
-**Se lo stesso guanciale entra con 3 nomi diversi, lo storico dei prezzi non si forma.** Vale anche per una cassetta da 5 kg che nessuno riporta al prezzo al chilo.
+**Se lo stesso guanciale entra con 3 nomi diversi, lo storico dei prezzi non si forma.** Vale anche per una cassetta da 5 kg che nessuno riporta al prezzo al chilo. Parti dagli ingredienti che compri più spesso. Controlla che ognuno abbia un solo nome e una sola unità di misura.
 
 </div>
 <div class="blog-split__media">
@@ -97,7 +97,7 @@ Facciamo un esempio con un costo inventato, utile solo a spiegare il meccanismo:
 
 Le funzioni da cercare sono concrete: disponibilità del team, pubblicazione del turno, entrate e uscite registrate, ferie e permessi, export per chi elabora le paghe.
 
-<u>Il turno si decide prima del servizio</u>, quando i coperti sono ancora una previsione. Per questo le prenotazioni e le ore si leggono insieme.
+<u>Il turno si decide prima del servizio</u>, quando i coperti sono ancora una previsione. Per questo le prenotazioni e le ore si leggono insieme. Prima di scegliere, fai una prova con la tua squadra: crea il turno di una settimana, cambia un orario e guarda chi riceve l'avviso. Controlla che si usi bene dal telefono.
 
 </div>
 <div class="blog-split__media">
@@ -153,13 +153,11 @@ I fornitori usano 3 formule di prezzo, e riportarle tutte a canone mensile è il
 
 Il canone però è solo una parte. Chiedi un preventivo che comprenda anche l'hardware, la configurazione iniziale, il caricamento di anagrafiche e ricette e la formazione. Sono voci che si pagano una volta e cambiano parecchio il totale del primo anno, anche se valuti un ERP o un collegamento fra programmi, come nel confronto sulle [alternative a Excel](/blog/excel-gestionale-centralizzatore-pmi).
 
-Pochi fornitori pubblicano il listino, e chi lo fa mostra scaglioni molto distanti. Qromo espone 29 € al mese per il piano base, 49 € per quello intermedio e 99 € per quello completo, con pagamento annuale e IVA esclusa. Il piano da 29 € è indicato dal fornitore per piccoli locali e negozi, quello da 99 € per i ristoratori.
+Pochi fornitori pubblicano il listino, e chi lo fa mostra scaglioni molto distanti. Qromo espone 29 € al mese per il piano base, 49 € per quello intermedio e 99 € per quello completo, con pagamento annuale e IVA esclusa.
 
 Altri non mostrano cifre in pagina: il listino di Cassa in Cloud di TeamSystem va richiesto, e RistorantePRO scrive che un prezzo unico non esiste. Rush per la ristorazione parte da 300 € al mese con fatturazione annuale e minimo 12 mesi, oppure 350 € con fatturazione trimestrale. Moduli e integrazioni sono a preventivo.
 
 Sono prezzi pubblici letti a dicembre 2026, da riaprire sulle pagine dei fornitori prima di un confronto.
-
-Per confrontarli, chiedi a ciascuno il costo totale dei primi 12 mesi, avvio e formazione compresi, e cosa cambia nel prezzo quando aggiungi una postazione o una sede.
 
 ## 8. Come si prova un gestionale prima di firmare?
 

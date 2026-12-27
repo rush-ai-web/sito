@@ -1,7 +1,7 @@
 ---
 title: "Food cost ristorante: perché i conti non tornano?"
 date: "2026-12-10"
-dateModified: "2026-12-10"
+dateModified: "2026-12-27"
 excerpt: "Food cost ristorante: come controllare ingredienti, porzioni e sprechi, capire i margini e collegare cucina e magazzino con Rush."
 intro: "Il food cost aumenta? Partiamo dal costo dei piatti e vediamo cosa controllare tra cucina e magazzino."
 ctas:
@@ -54,7 +54,7 @@ Lo stesso vale per le dosi. Una manciata di formaggio o un giro d'olio sono gest
 
 **Controlla una porzione durante il servizio.** Guarda quanta materia prima viene presa e cosa finisce nel piatto, compresi condimenti e guarnizioni. Confronta quelle quantità con la ricetta salvata.
 
-Se le dosi sono diverse, decidete quale porzione volete servire e aggiornate la scheda. Chi cucina deve avere un riferimento comune, anche quando cambia la persona al banco.
+Se le dosi sono diverse, decidete quale porzione volete servire e aggiornate la scheda. Chi cucina deve avere un riferimento comune, anche quando cambia la persona al banco. Ripeti la prova in momenti diversi, per esempio a pranzo e a cena. Nelle ore piene è facile servire a occhio.
 
 </div>
 <div class="blog-split__media">
@@ -120,7 +120,7 @@ Il pannello ti aiuta così a confrontare vendite, costo delle ricette e quantit�
 
 **Anche la quantità ricevuta deve essere corretta.** Quando arriva la merce, confronta i prodotti con il documento di consegna. Se manca qualcosa, annotalo prima di aggiornare il magazzino.
 
-Poi il programma può usare quel dato come punto di partenza. Se la quantità iniziale è sbagliata, anche il confronto successivo con le vendite partirà da un numero da correggere.
+Poi il programma può usare quel dato come punto di partenza. Se la quantità iniziale è sbagliata, anche il confronto successivo con le vendite partirà da un numero da correggere. Controlla anche il prezzo sul documento. Se è cambiato, aggiorna i piatti che usano quell'ingrediente.
 
 </div>
 <div class="blog-split__media">

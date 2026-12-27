@@ -1,7 +1,7 @@
 ---
 title: "Indice di rotazione del magazzino: la merce ferma costa"
 date: "2026-12-13"
-dateModified: "2026-12-22"
+dateModified: "2026-12-27"
 excerpt: "Cos'è l'indice di rotazione del magazzino, come calcolarlo e perché la merce che non si vende blocca capitale, anche senza sconti."
 intro: "2 prodotti possono valere uguale in magazzino e costarti in modo molto diverso: dipende da quanto restano fermi."
 ctas:
@@ -112,7 +112,7 @@ Nessuno di questi 3 costi compare come voce a sé in bilancio. Per questo è fac
 
 Un segnale da controllare: se un prodotto resta tra le scorte da oltre 6 mesi senza muoversi, chiediti se continuerà a vendersi al prezzo pieno o se, prima o poi, dovrai abbassarlo per farlo uscire.
 
-<u>Questo non riguarda solo i prodotti stagionali</u>: capita anche con articoli "normali" ordinati in quantità troppo alta rispetto a quanto il negozio riesce a venderne in un periodo ragionevole.
+<u>Questo non riguarda solo i prodotti stagionali</u>: capita anche con articoli "normali" ordinati in quantità troppo alta rispetto a quanto il negozio riesce a venderne in un periodo ragionevole. Per ognuno di questi prodotti scrivi una data entro cui decidere. Puoi spostarlo in un punto più visibile, abbassare il prezzo o fermare i riordini.
 
 </div>
 <div class="blog-split__media">

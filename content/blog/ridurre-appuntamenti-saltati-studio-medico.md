@@ -1,7 +1,7 @@
 ---
 title: "Studio medico: come ridurre gli appuntamenti saltati"
 date: "2026-12-22"
-dateModified: "2026-12-22"
+dateModified: "2026-12-27"
 excerpt: "Come ridurre gli appuntamenti saltati in uno studio medico: conta le assenze, imposta i promemoria, gestisci disdette e privacy."
 intro: "Una mezz'ora vuota non si recupera. Vediamo come contare le assenze, ricordare le visite e riempire i buchi."
 image: "/blog/studio-medico-sala-attesa-cover.jpg"
@@ -67,9 +67,9 @@ Ci sono l'imprevisto dell'ultimo minuto, il turno di lavoro cambiato, il bambino
 <div class="blog-split">
 <div class="blog-split__text">
 
-Il modo più diretto per capirlo è chiedere. Quando richiami chi è mancato, usa un tono tranquillo: "Ci è dispiaciuto non vederla. È successo qualcosa?".
+Il modo più diretto per capirlo è chiedere. Quando richiami chi è mancato, usa un tono tranquillo: "Ci è dispiaciuto non vederla. È successo qualcosa?". Se il paziente non vuole spiegare, non insistere. Ringrazia e proponi una nuova data.
 
-Poi segna la risposta in una colonna dell'agenda. Bastano poche voci: **dimenticanza, imprevisto, orario scomodo, non riusciva a disdire, altro**. Scrivi solo il motivo pratico, senza note sulla salute.
+Poi segna la risposta in una colonna dell'agenda. Bastano poche voci: **dimenticanza, imprevisto, orario scomodo, non riusciva a disdire, altro**. Scrivi solo il motivo pratico, senza note sulla salute. Chiama entro pochi giorni, finché il motivo è fresco.
 
 </div>
 <div class="blog-split__media">

@@ -1738,6 +1738,10 @@ a.chip {
 .blog-split__text p {
   margin: 0;
 }
+/* Stacco tra paragrafi ed elenchi accanto a una foto: senza, si incollano. */
+.blog-split__text p + p,
+.blog-split__text p + ol,
+.blog-split__text ol + p { margin-top: 16px; }
 .blog-split__media {
   flex: 1 1 38%;
   min-width: 0;

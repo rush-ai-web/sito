@@ -2,7 +2,7 @@ import test from 'node:test';
 import { headlineLines } from '../src/lib/headline-lines.js';
 import assert from 'node:assert/strict';
 import { readAllPosts, parseMarkdown } from '../scripts/blog-data.mjs';
-import { validateArticleCopy, validateArticleLayout, validateCountedLists, validateArticleMetadata, validateFinalArticleCta } from '../scripts/article-rules.mjs';
+import { validateArticleCopy, validateArticleLayout, validateCountedLists, validateArticleMetadata, validateFinalArticleCta, validateSplitTextLength } from '../scripts/article-rules.mjs';
 
 test('articles end with a CTA, including after any publication notes', () => {
   assert.doesNotThrow(() => validateFinalArticleCta('Testo.\n\n*Nota sulle immagini.*\n\n<!-- rush:cta:1 -->\n'));
@@ -20,6 +20,12 @@ test('an announced count is followed by a numbered list with that many items', (
 test('each sentence of a title or intro gets its own desktop line', () => {
   assert.deepEqual(headlineLines('Primo punto. Secondo? Terzo: quarto.'), ['Primo punto.', ' Secondo?', ' Terzo:', ' quarto.']);
   assert.deepEqual(headlineLines('Alle 10:30 costa 1.320 euro su rush-ai.it'), ['Alle 10:30 costa 1.320 euro su rush-ai.it']);
+});
+
+test('text beside a photo must be long enough to fill its height', () => {
+  const split = (words) => `<div class="blog-split"><div class="blog-split__text"><p>${'parola '.repeat(words)}</p></div><div class="blog-split__media"><img src="a.jpg"></div></div>`;
+  assert.doesNotThrow(() => validateSplitTextLength(split(75)));
+  assert.throws(() => validateSplitTextLength(split(40)), /troppo corto/);
 });
 
 test('article title limit accepts the reference title and rejects one additional character', () => {

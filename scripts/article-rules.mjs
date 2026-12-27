@@ -41,6 +41,21 @@ export function validateCountedLists(markdown, label = 'articolo') {
   });
 }
 
+// La foto accanto e' alta circa 280px: un testo piu' corto lascia un buco.
+// Una voce di elenco va a capo presto, quindi vale 6 parole in piu'.
+export const MIN_SPLIT_TEXT_WEIGHT = 70;
+
+export function validateSplitTextLength(html, label = 'articolo') {
+  for (const block of articleBlocks(html).filter((item) => item.kind === 'split')) {
+    const text = block.source.split(/class="blog-split__media"/)[0];
+    const words = text.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length - 1;
+    const weight = words + 6 * (text.match(/<li\b/g)?.length || 0);
+    if (weight < MIN_SPLIT_TEXT_WEIGHT) {
+      throw new Error(`${label}: testo troppo corto accanto alla foto (${weight}, minimo ${MIN_SPLIT_TEXT_WEIGHT}): allungare il paragrafo per non lasciare spazio vuoto`);
+    }
+  }
+}
+
 // Inspect complete top-level blocks, so nested paragraphs inside a split
 // cannot accidentally count as editorial separation between two visuals.
 export function articleBlocks(html) {

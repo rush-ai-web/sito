@@ -1,7 +1,7 @@
 ---
 title: "Alternative a Excel per la tua PMI: 3 opzioni a confronto"
 date: "2026-12-05"
-dateModified: "2026-12-10"
+dateModified: "2026-12-27"
 excerpt: "Excel, ERP o programmi collegati: scopri cosa cambia nel lavoro di ogni giorno e come scegliere."
 intro: "Excel funziona ancora per la tua attività? Vediamo 3 modi per gestire dati e operazioni quando i fogli iniziano a stare stretti."
 ctas:
@@ -60,9 +60,9 @@ Il limite emerge quando gli aggiornamenti dipendono da messaggi, scontrini e app
 <div class="blog-split">
 <div class="blog-split__text">
 
-Una colonna con la data dell'ultimo aggiornamento aiuta a capire quanto è recente una giacenza. È utile indicare anche chi ha eseguito il controllo, soprattutto quando più persone intervengono sul file.
+Una colonna con la data dell'ultimo aggiornamento aiuta a capire quanto è recente una giacenza. È utile indicare anche chi ha eseguito il controllo, soprattutto quando più persone intervengono sul file. Prima di ordinare, guarda quella data. Se è vecchia di qualche giorno, conta la merce sullo scaffale e poi aggiorna il file.
 
-**Mantieni separati vendite, resi e rettifiche.** Cancellare una quantità e sostituirla con quella contata sullo scaffale rende difficile ricostruire l'errore.
+**Mantieni separati vendite, resi e rettifiche.** Cancellare una quantità e sostituirla con quella contata sullo scaffale rende difficile ricostruire l'errore. Usa una riga per ogni movimento e scrivi accanto il motivo.
 
 </div>
 <div class="blog-split__media">
@@ -115,7 +115,7 @@ Le automazioni complesse, le integrazioni personalizzate e l'AI avanzata vengono
 
 Prima di approvare il progetto, chiedi quali programmi possono essere collegati e quali dati richiedono ancora un inserimento manuale. Un elenco dei movimenti coperti ti aiuta a capire cosa aspettarti e a verificare il lavoro alla consegna.
 
-Se invece vuoi trasferire tutte le attività in un nuovo gestionale, valuta prima i suoi moduli. Aggiungere collegamenti a programmi che intendi dismettere comporterebbe lavoro da rifare.
+Se invece vuoi trasferire tutte le attività in un nuovo gestionale, valuta prima i suoi moduli. Aggiungere collegamenti a programmi che intendi dismettere comporterebbe lavoro da rifare. Chiedi anche cosa succede se un collegamento si ferma: chi se ne accorge e come si recuperano i dati mancanti.
 
 </div>
 <div class="blog-split__media">
