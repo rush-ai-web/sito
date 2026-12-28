@@ -1701,6 +1701,9 @@ a.chip {
   border-collapse: collapse;
   font-size: 15px;
 }
+/* Con 2 colonne la tabella sta anche sul telefono: niente scorrimento che
+   nasconde proprio gli importi. */
+.blog-article__body table:not(:has(th:nth-child(3))) { min-width: 0; }
 .blog-article__body thead th {
   background: var(--accent);
   color: #fff;
@@ -2232,6 +2235,23 @@ a.chip {
   .blog-article__body .cash-timeline__step { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
   .cash-timeline__what { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Esempio di sollecito: un foglio con le parti da personalizzare evidenziate. */
+.reminder-mail__sheet {
+  margin-top: 24px;
+  padding: 22px 24px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  color: var(--text);
+}
+.blog-article__body .reminder-mail__sheet p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
+.blog-article__body .reminder-mail__sheet p:last-child { margin-bottom: 0; }
+.blog-article__body .reminder-mail__sheet .reminder-mail__subject {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+  font-weight: 650;
+}
+.reminder-mail__sheet mark { padding: 0 4px; border-radius: 4px; background: var(--accent-soft); color: inherit; }
 
 .article-cta {
   position: relative;

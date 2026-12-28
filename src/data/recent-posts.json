@@ -1,5 +1,13 @@
 [
   {
+    "slug": "cliente-non-paga-fattura-cosa-fare",
+    "title": "Cliente non paga la fattura: cosa fare, passo per passo",
+    "image": "/blog/fattura-non-pagata-tipografia-cover.jpg",
+    "imageAlt": "Tipografo con grembiule che controlla il telefono accanto a una macchina da stampa e ai fogli appena stampati",
+    "date": "2026-12-28",
+    "readingMinutes": 7
+  },
+  {
     "slug": "budget-aziendale-2027-come-farlo",
     "title": "Budget aziendale 2027: come farlo, con un esempio",
     "image": "/blog/budget-aziendale-laboratorio-cover.jpg",
@@ -38,13 +46,5 @@
     "imageAlt": "Collage editoriale visto dall'alto con un piatto di pasta, ingredienti, scarti di preparazione e comande sul pass di cucina",
     "date": "2026-12-10",
     "readingMinutes": 8
-  },
-  {
-    "slug": "excel-gestionale-centralizzatore-pmi",
-    "title": "Alternative a Excel per la tua PMI: 3 opzioni a confronto",
-    "image": "/blog/excel-gestionale-caffe-v6.jpg",
-    "imageAlt": "Computer sul banco di una caffetteria con un foglio Excel di scorte per caffè, latte, tè, zucchero e cornetti, barra multifunzione, formula e schede visibili",
-    "date": "2026-12-05",
-    "readingMinutes": 9
   }
 ]

@@ -1,7 +1,7 @@
 ---
 title: "Budget aziendale 2027: come farlo, con un esempio"
 date: "2026-12-27"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 excerpt: "Come fare un budget aziendale 2027 in 5 passi semplici, con un esempio: vendite, costi e soldi in banca."
 intro: "Per fare il budget 2027 non serve la sfera di cristallo. Servono i numeri del 2026 e un po' di ordine."
 image: "/blog/budget-aziendale-laboratorio-cover.jpg"
@@ -173,7 +173,7 @@ Metti vicino quello che avevi previsto e quello che è successo davvero. Se la d
 2. Ho speso di più, o ho solo pagato prima?
 3. I clienti mi stanno pagando più tardi?
 
-Ogni risposta porta a una mossa diversa. Se vendi meno, abbassa le vendite dei prossimi mesi. Se i clienti pagano tardi, sollecita le fatture scadute.
+Ogni risposta porta a una mossa diversa. Se vendi meno, abbassa le vendite dei prossimi mesi. Se i clienti pagano tardi, [sollecita le fatture scadute](/blog/cliente-non-paga-fattura-cosa-fare).
 
 </div>
 <div class="blog-split__media">
