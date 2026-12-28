@@ -1,7 +1,7 @@
 ---
 title: "Alternative a Excel per la tua PMI: 3 opzioni a confronto"
 date: "2026-12-05"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 excerpt: "Excel, ERP o programmi collegati: scopri cosa cambia nel lavoro di ogni giorno e come scegliere."
 intro: "Excel funziona ancora per la tua attività? Vediamo 3 modi per gestire dati e operazioni quando i fogli iniziano a stare stretti."
 ctas:
@@ -139,6 +139,29 @@ Per collegare gli strumenti che già usi, occorre invece verificare quali inform
 Per confrontare le offerte, annota **cosa comprende ciascuna soluzione e quali attività restano manuali**. Una rettifica da inserire a mano o un'importazione da preparare possono andare bene, purché tu sappia chi se ne occuperà.
 
 Una dimostrazione sul riordino chiarisce più di una lista di moduli. Al termine dovresti sapere chi registra la vendita, quando cambia la giacenza e come controllare un errore.
+
+### Quanto costa ciascuna strada?
+
+Ecco i punti di partenza, letti a dicembre 2026:
+
+| Strada | Quanto si paga |
+|---|---|
+| **Fogli Google** | 0 € con un account personale |
+| **Excel con Microsoft 365** | Circa 11-12 € al mese a persona, con [piano annuale Business Standard](https://www.microsoft.com/it-it/microsoft-365/business/microsoft-365-business-standard), IVA esclusa |
+| **ERP** | Licenze, avvio e formazione: chiedi il preventivo |
+| **Rush** | Da 300 € al mese, minimo 12 mesi |
+
+Per 3 persone, Microsoft 365 costa circa 400 euro l'anno. Rush parte da 3.600 euro l'anno. Sono cose diverse, quindi guarda quanto tempo ti fanno risparmiare.
+
+### Conviene spendere di più?
+
+Fai questo conto, con numeri inventati. Oggi ricopiare dati ti porta via 5 ore a settimana, a 20 euro l'ora. In 48 settimane sono 4.800 euro.
+
+Se una soluzione da 3.600 euro ti toglie tutte quelle ore, conviene. Se ne toglie solo 2 a settimana, risparmi 1.920 euro e non si ripaga.
+
+### Si può fare da soli, e in quanto tempo?
+
+Riordinare Excel, sì: puoi partire in un pomeriggio decidendo chi scrive, dove e quando. Per un ERP o per collegare i programmi di solito serve un tecnico. Fatti scrivere nel preventivo la data di avvio e cosa devi preparare tu.
 
 <div class="blog-widemedia">
 <img src="/blog/illustrations/excel-warehouse-wide.jpg" alt="Illustrazione di un addetto che confronta la merce a scaffale con un elenco di giacenze" loading="lazy" width="1400" height="600">

@@ -118,3 +118,8 @@ Use case: illustration-story. Asset: square editorial illustration for an Italia
   al servizio, hover, CTA finale, assenza di overflow e movimento ridotto.
 - Clic verificato sulla pagina del servizio; controllo separato della guida
   Excel, che mantiene le CTA blu con destinazione ai contatti.
+
+## Domande pratiche (28 dicembre 2026)
+
+- Food cost medio circa 30%: risultato di ricerca, pagina non letta. https://www.gamberorosso.it/notizie/che-cose-il-food-cost-di-un-piatto-e-come-si-calcola
+- Prezzo = costo ingredienti / food cost voluto; IVA somministrazione 10%. Esempio inventato.

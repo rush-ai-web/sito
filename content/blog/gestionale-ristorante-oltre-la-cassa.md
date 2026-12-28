@@ -1,7 +1,7 @@
 ---
 title: "Gestionale ristorante: cosa deve fare oltre alla cassa?"
 date: "2026-12-16"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 excerpt: "Cosa deve fare un gestionale per ristorante oltre alla cassa: magazzino, fatture, prenotazioni, turni, margini e quanto costa davvero."
 intro: "La cassa registra le vendite. Vediamo cosa serve in più per collegare magazzino, fatture, prenotazioni e ore del personale."
 image: "/blog/gestionale-ristorante-cassa-cover.jpg"
@@ -19,7 +19,7 @@ keyword: "gestionale ristorante"
 
 Un gestionale per ristorante è il programma che tiene insieme i dati del locale: magazzino, acquisti, prenotazioni, personale e margini. La cassa registra le vendite e invia i corrispettivi. Il gestionale usa quelle vendite per aggiornare le giacenze, seguire i prezzi dei fornitori e mostrare quanto resta da ogni piatto.
 
-A locale chiuso le domande cambiano. Quanto guanciale è uscito davvero questa settimana? Perché la fattura del pesce è più alta di quella di settembre? Quante ore ho pagato sabato sera?
+A locale chiuso le domande cambiano. Quanto guanciale è uscito davvero? Perché la fattura del pesce è salita? Quante ore ho pagato sabato?
 
 Per rispondere servono informazioni che la cassa non conserva. Vediamo i 5 ambiti da controllare prima di scegliere un programma, poi i costi e le verifiche da chiedere in dimostrazione:
 
@@ -78,7 +78,7 @@ In Italia le fatture elettroniche arrivano dallo SDI, quindi un collegamento con
 
 ## 3. Le prenotazioni e i coperti previsti
 
-Le prenotazioni arrivano prima di tutto il resto. Sono il primo dato che hai su una serata, e si usano in cucina e in sala ancora prima del servizio.
+Le prenotazioni sono il primo dato che hai su una serata.
 
 Entrano da più parti: telefono, messaggi, modulo del sito, portali. Finché ogni canale resta per conto suo, la somma la tiene qualcuno a mente. Capita così di vendere due volte lo stesso tavolo, o di rifiutare una richiesta mentre 2 posti restano liberi.
 
@@ -125,13 +125,13 @@ C'è un passaggio che molti programmi trattano in modo diverso. I prezzi del men
 <p class="article-concept__note">Gli 8,53 € non sono il guadagno del piatto. Da quella cifra devono ancora uscire personale, affitto, utenze e tutte le altre spese del locale.</p>
 </figure>
 
-La differenza fra i due modi di calcolare non è piccola: sullo stesso piatto il margine passa da 9,80 € a 8,53 €. Quando confronti due offerte, chiedi quale dei due numeri ti stanno mostrando.
+Sullo stesso piatto il margine passa da 9,80 € a 8,53 €. Quando confronti due offerte, chiedi quale dei due numeri ti stanno mostrando.
 
-Chiedi anche da dove arriva il costo degli ingredienti: l'ultimo prezzo pagato, una media del periodo oppure il costo dei lotti nell'ordine in cui sono entrati. Sono metodi legittimi che danno risultati diversi, e ti conviene sapere quale stai leggendo.
+Chiedi anche quale costo usa: ultimo prezzo pagato o media del periodo.
 
 ## 6. Gestionale o cassa: che differenza c'è?
 
-La cassa registra la vendita e assolve gli obblighi fiscali. Il gestionale la collega al resto: ricette, giacenze, acquisti, turni e margini. Molti programmi comprendono entrambe le parti, quindi la domanda utile riguarda cosa fa il tuo con i dati, non come si chiama.
+La cassa registra la vendita e assolve gli obblighi fiscali. Il gestionale la collega al resto: ricette, giacenze, acquisti, turni e margini. Molti programmi fanno entrambe le cose: guarda cosa fa il tuo con i dati.
 
 | | Cosa fa la cassa | Cosa serve in più | Verifica da chiedere |
 |---|---|---|---|
@@ -157,7 +157,13 @@ Pochi fornitori pubblicano il listino, e chi lo fa mostra scaglioni molto distan
 
 Altri non mostrano cifre in pagina: il listino di Cassa in Cloud di TeamSystem va richiesto, e RistorantePRO scrive che un prezzo unico non esiste. Rush per la ristorazione parte da 300 € al mese con fatturazione annuale e minimo 12 mesi, oppure 350 € con fatturazione trimestrale. Moduli e integrazioni sono a preventivo.
 
-Sono prezzi pubblici letti a dicembre 2026, da riaprire sulle pagine dei fornitori prima di un confronto.
+Sono prezzi letti a dicembre 2026: ricontrollali prima di scegliere.
+
+### Conviene, e si può impostare da soli?
+
+Con il costo inventato di 12 euro l'ora visto sopra, 300 euro al mese valgono 25 ore di lavoro. Un canone da 29 euro ne vale meno di 3. Il programma conviene se ti fa risparmiare quelle ore o ti fa scoprire sprechi.
+
+Prima di pagare, chiedi se puoi impostarlo da solo. Il tempo va soprattutto in ricette, articoli e giacenze iniziali. Con collegamenti su misura serve un tecnico: fatti scrivere la data di avvio.
 
 ## 8. Come si prova un gestionale prima di firmare?
 
@@ -169,7 +175,7 @@ Si prova sui dati del tuo locale, non su quelli della dimostrazione. Una demo co
 
 Chiedi di seguire ogni passaggio schermata dopo schermata. Dopo la vendita, dove sono finiti i grammi? Dopo la fattura, quale articolo ha cambiato prezzo? Dopo il turno, quante ore risultano a quella persona?
 
-Chiedi anche cosa resta da fare a mano, perché qualcosa resta sempre. Un inventario da contare, una rettifica da motivare, un documento da controllare: va bene, purché tu sappia chi se ne occupa e ogni quanto.
+Chiedi anche cosa resta da fare a mano, chi se ne occupa e ogni quanto.
 
 Prima di firmare, fissa per iscritto i tempi di avvio. Ricette, anagrafiche, unità di misura e giacenze iniziali vanno preparate, e la cura di quel lavoro decide quanto saranno affidabili i numeri che leggerai.
 

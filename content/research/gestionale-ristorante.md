@@ -97,3 +97,7 @@ prima di firmare.
 - https://www.teamsystem.com/magazine/horeca/gestione-magazzino-ristorante/
 - https://www.odoo.com/it_IT/industries/restaurant
 - Componenti del sito Rush: src/components/ristorazione/funzioniRistoCopy.jsx e faqRistoCopy.js
+
+## Domande pratiche (28 dicembre 2026)
+
+- Convenienza: 300 / 12 = 25 ore; 29 / 12 = 2,4 ore. 12 euro l'ora e il costo inventato gia usato nell'articolo.

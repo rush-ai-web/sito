@@ -1,7 +1,7 @@
 ---
 title: "Indice di rotazione del magazzino: la merce ferma costa"
 date: "2026-12-13"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 excerpt: "Cos'è l'indice di rotazione del magazzino, come calcolarlo e perché la merce che non si vende blocca capitale, anche senza sconti."
 intro: "2 prodotti possono valere uguale in magazzino e costarti in modo molto diverso: dipende da quanto restano fermi."
 ctas:
@@ -37,6 +37,12 @@ In un negozio di abbigliamento, la nuova collezione gira diversamente dagli acce
 
 L'indice non ti dice perché un prodotto gira lento, solo che lo fa. Prezzo troppo alto, posizione scomoda a scaffale o una stagione ormai finita sono cause diverse e richiedono soluzioni diverse.
 
+### Qual è un buon indice di rotazione?
+
+Non esiste un numero buono per tutti i negozi. Confronta il prodotto con se stesso l'anno prima e con articoli simili.
+
+Guarda anche quando paghi il fornitore. Se paghi a 60 giorni e la merce esce in 32, di solito incassi prima di pagare. Se esce in 126 giorni, anticipi tu i soldi per circa 2 mesi.
+
 ## 2. Come si calcola: la formula con un esempio reale
 
 La formula è semplice: costo del venduto nel periodo, diviso il valore medio di magazzino nello stesso periodo.
@@ -66,6 +72,16 @@ Prendiamo 2 prodotti dello stesso negozio, con lo stesso valore di magazzino: 18
 </figure>
 
 Il valore a bilancio è identico. Quello che cambia è quanto tempo quei 540€ restano bloccati a scaffale, invece di tornare in cassa e poter essere usati per il prossimo acquisto.
+
+### Si può calcolare da soli con Excel?
+
+Sì. Fai una riga per ogni prodotto e scrivi 3 numeri:
+
+1. Il costo di ciò che hai venduto in un anno.
+2. Il valore in magazzino a inizio anno.
+3. Il valore in magazzino a fine anno.
+
+Il foglio fa il resto: venduto diviso la media dei 2 valori. Per il Prodotto A, che costa 30 euro al pezzo, sono 6.150 diviso 540. Fa circa 11 giri, cioè 32 giorni. Parti dai 20 prodotti su cui hai speso di più.
 
 ## 3. Giorni di giacenza: quanto resta ferma la merce prima di vendersi
 
@@ -123,6 +139,17 @@ Un segnale da controllare: se un prodotto resta tra le scorte da oltre 6 mesi se
 Un controllo utile da fare ogni mese, non solo a inventario: quanti prodotti restano sopra la soglia di giacenza che consideri normale per quella categoria.
 
 Decidere per tempo quando scontare un prodotto fermo costa meno che deciderlo quando ormai occupa spazio da un anno. Alcuni negozi fissano una soglia, per esempio 90 giorni di giacenza: superata quella soglia, il prodotto entra in una lista da valutare, prima che il problema si aggravi da solo.
+
+### Si può vendere sotto costo per svuotare il magazzino?
+
+Uno sconto che resta sopra il costo è una cosa. Scendere sotto il costo di fattura, con IVA e tolti gli sconti ricevuti, è una **vendita sottocosto** e ha [regole precise](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2001-04-06;218~art1). Di norma:
+
+1. Va comunicata al Comune almeno 10 giorni prima.
+2. Si può fare 3 volte l'anno.
+3. Dura al massimo 10 giorni.
+4. Riguarda al massimo 50 prodotti.
+
+Ci sono [eccezioni](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2001-04-06;218~art2), per esempio per alimenti vicini alla scadenza o merce difettata. Valgono anche altri limiti, quindi chiedi al Comune o alla tua associazione prima di esporre il cartello.
 
 ## 5. Come tenere sotto controllo la rotazione, reparto per reparto
 

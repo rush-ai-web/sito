@@ -43,3 +43,10 @@ di incassare e un controllo mensile con 3 domande.
 Il sito conferma i collegamenti con banca, POS, fatturazione e CRM e una vista
 con incassi, costi, scorte e scadenze. Non presenta una funzione di budget:
 l'articolo non la promette.
+
+## Domande pratiche (28 dicembre 2026)
+
+- DL 1/2012 art. 9 (letto su Normattiva): tariffe abolite, preventivo scritto con tutte le voci. https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2012-01-24;1~art9
+- D.Lgs 14/2019 art. 3 (letto): misure e assetti per rilevare la crisi, debiti sostenibili nei 12 mesi. https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art3
+- Costo business plan 500-3.000 euro: solo risultato di ricerca da sito commerciale, pagina non letta. https://www.softwarebusinessplan.it/costo-business-plan/
+- Tempi (3 sessioni da 2 ore, 1 ora al mese): proposta nostra, non un dato misurato.

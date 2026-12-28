@@ -1,7 +1,7 @@
 ---
 title: "Studio medico: come ridurre gli appuntamenti saltati"
 date: "2026-12-22"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 excerpt: "Come ridurre gli appuntamenti saltati in uno studio medico: conta le assenze, imposta i promemoria, gestisci disdette e privacy."
 intro: "Una mezz'ora vuota non si recupera. Vediamo come contare le assenze, ricordare le visite e riempire i buchi."
 image: "/blog/studio-medico-sala-attesa-cover.jpg"
@@ -94,6 +94,16 @@ Una [revisione Cochrane del 2013](https://pubmed.ncbi.nlm.nih.gov/24310741/) va 
 Questi numeri hanno dei limiti. Gli studi vengono da Paesi, reparti e pazienti diversi. Gli autori Cochrane giudicano la qualità delle prove da bassa a moderata. Nel tuo studio l'effetto può essere più grande, più piccolo o quasi nullo.
 
 Quando mandarlo? Un punto di partenza da provare è un primo avviso 3 giorni prima e un secondo il giorno prima. Il primo lascia il tempo di spostare. Il secondo serve a chi dimentica. Poi controlla il tuo tasso di assenze e correggi.
+
+### Quanto costano i promemoria?
+
+Puoi iniziare con poco. L'app [WhatsApp Business è gratuita](https://faq.whatsapp.com/641572844337957/?locale=it_IT), ma i messaggi li prepara la segreteria. Gli SMS a pacchetto costano [circa 8-10 centesimi l'uno](https://www.skebby.it/prezzi/pacchetti-invio-sms/), IVA esclusa.
+
+Con 200 appuntamenti al mese e 2 avvisi a testa sono 400 SMS, cioè circa 30-40 euro. Nell'esempio di prima una visita vale 90 euro: basta recuperarne 1 al mese per coprire i messaggi. Un programma di agenda con invio automatico ha anche un canone mensile.
+
+### Si possono mandare da soli?
+
+Sì. Metti che ogni messaggio a mano richieda 1 minuto: 400 messaggi sono quasi 7 ore al mese. Se la segreteria non le ha, conviene l'invio automatico.
 
 <!-- rush:cta:0 -->
 

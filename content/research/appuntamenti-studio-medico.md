@@ -53,3 +53,9 @@ conferma i collegamenti con POS, banca, fatture e programmi con API o file.
 
 Le fatture per prestazioni sanitarie ai pazienti seguono regole diverse dallo
 SDI: l'articolo cita solo fatture dei fornitori.
+
+## Domande pratiche (28 dicembre 2026)
+
+- SMS a pacchetto 0,075-0,098 euro IVA esclusa: risultato di ricerca, pagina non letta. https://www.skebby.it/prezzi/pacchetti-invio-sms/
+- WhatsApp Business app gratuita: risultato di ricerca, pagina non letta. https://faq.whatsapp.com/641572844337957/?locale=it_IT
+- 1 minuto per messaggio manuale: ipotesi dichiarata nel testo.

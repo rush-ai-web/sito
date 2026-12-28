@@ -197,6 +197,36 @@ Per iniziare sì. Fai un foglio con una colonna per ogni mese. Nelle righe metti
 
 Il problema arriva dopo. Ogni mese devi ricopiare i numeri veri da banca, cassa e fatture. Lì nascono gli errori e il controllo viene rimandato. Ne parliamo nell'articolo sulle [alternative a Excel](/blog/excel-gestionale-centralizzatore-pmi).
 
+### Si può fare senza commercialista?
+
+Sì, il primo budget puoi farlo da solo. I numeri sono tuoi e li conosci meglio di chiunque. Il commercialista serve soprattutto per 3 controlli:
+
+1. Le date e gli importi delle tasse.
+2. I costi del personale, contributi compresi.
+3. La versione da portare in banca.
+
+### Quanto costa un budget aziendale?
+
+Se lo fai tu, non paghi un consulente e con Fogli Google non paghi il programma. Ci metti il tuo tempo.
+
+Se lo affidi a qualcuno, non esiste una tariffa fissa. Il professionista deve darti [un preventivo scritto con tutte le voci](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2012-01-24;1~art9). Per avere un'idea, alcuni siti del settore indicano [da circa 500 a 3.000 euro per un business plan](https://www.softwarebusinessplan.it/costo-business-plan/) di una piccola impresa. È un documento più lungo del budget, e non è un listino ufficiale.
+
+### Quanto tempo serve?
+
+Con banca e fatture già in ordine, dividi il lavoro in 3 appuntamenti con te stesso, di circa 2 ore:
+
+1. I numeri del 2026.
+2. Vendite e costi del 2027.
+3. Il budget di cassa.
+
+È un'indicazione di partenza, non una media misurata. Se i documenti sono sparsi, serve di più. Poi blocca 1 ora al mese per il confronto.
+
+### Il budget è obbligatorio?
+
+La legge non impone un documento chiamato budget. Chiede però alle imprese di [accorgersi in tempo di una crisi](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art3). Tra le altre cose, bisogna poter controllare se si riusciranno a pagare i debiti nei 12 mesi successivi.
+
+Vale per le società e, con misure proporzionate, per le ditte individuali. Un budget di cassa è un modo pratico per farlo.
+
 ## 7. Dove può aiutare Rush
 
 Il budget resta una tua decisione. Rush non sceglie quanto venderai e non sostituisce il commercialista.

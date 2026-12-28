@@ -1,7 +1,7 @@
 ---
 title: "Food cost ristorante: perché i conti non tornano?"
 date: "2026-12-10"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 excerpt: "Food cost ristorante: come controllare ingredienti, porzioni e sprechi, capire i margini e collegare cucina e magazzino con Rush."
 intro: "Il food cost aumenta? Partiamo dal costo dei piatti e vediamo cosa controllare tra cucina e magazzino."
 ctas:
@@ -34,6 +34,16 @@ Facciamo un esempio con prezzi inventati e senza IVA. Vendi un piatto a **12 €
 Tolti gli ingredienti, rimangono **9 €**. Questo è il margine sulle materie prime, prima di personale, affitto, bollette e altre spese. La [guida Lightspeed ai margini dei piatti](https://www.lightspeedhq.com/blog/menu-engineering/) spiega come leggere questo confronto.
 
 **Sapere quanto resta dopo gli ingredienti aiuta a valutare il menu.** Un piatto molto venduto può lasciare poco margine, soprattutto se richiede prodotti costosi o dosi che nessuno ha misurato da tempo.
+
+### Qual è un food cost buono?
+
+Non c'è un numero valido per tutti. [Gambero Rosso](https://www.gamberorosso.it/notizie/che-cose-il-food-cost-di-un-piatto-e-come-si-calcola) indica una media intorno al **30%**, che cambia molto con il tipo di locale. Usala come primo confronto, poi guarda se con il tuo margine paghi tutte le spese.
+
+### A che prezzo vendere un piatto?
+
+Dividi il costo degli ingredienti per il food cost che vuoi ottenere. Con 3 euro di ingredienti e un obiettivo del 30%, il conto è 3 diviso 0,30: **10 euro senza IVA**. Con l'IVA al 10%, sul menu diventano 11 euro.
+
+È un punto di partenza. Controlla anche quanto pagano i tuoi clienti e quanto lavoro richiede il piatto.
 
 ### Dove entra il costo del personale?
 
@@ -140,6 +150,12 @@ Scegli alcuni piatti venduti spesso e verifica che le ricette descrivano il lavo
 2. **Verifica dosi e scarti.** Pesa una porzione e considera quanto prodotto serve prima della pulizia o della cottura.
 3. **Segna gli sprechi.** Annota cosa viene buttato, quanto e per quale motivo.
 4. **Confronta le quantità.** Controlla se il magazzino del programma corrisponde ai prodotti che trovi in cucina.
+
+### Si può fare da soli?
+
+Sì. Per iniziare servono una bilancia, le fatture degli acquisti e un foglio di calcolo. Fogli Google è gratis con un account personale.
+
+Parti con i 5 piatti che vendi di più e fanne 1 alla volta. La prima scheda richiede più tempo, perché devi cercare prezzi e pesare le dosi. Un programma conviene quando aggiornare il foglio ti porta via troppe ore.
 
 Conserva anche le correzioni fatte. Al controllo successivo potrai vedere se il problema era occasionale o se continua a ripetersi. Avrai così elementi concreti per rivedere un acquisto, una preparazione o il prezzo di un piatto.
 
