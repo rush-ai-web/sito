@@ -171,6 +171,11 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
 - Per il controllo editoriale usare `.claude/skills/unslop-seo/SKILL.md`.
   Consultare le skill SEO per struttura e intento di ricerca, evitando di
   gonfiare il testo per raggiungere conteggi di parole o parole chiave.
+- Rispondere alle domande pratiche che il lettore si fa subito dopo: quanto
+  costa, si può fare da soli, quanto tempo serve, conviene. Non chiudere con
+  `chiedilo al professionista` senza aver prima dato la risposta generale, con
+  cifre verificate su fonti ufficiali e un esempio. Il rinvio resta per il caso
+  specifico.
 - Partire da query e dubbi cercati davvero dagli utenti, verificandoli con
   suggerimenti di ricerca, risultati e dati disponibili. Conservare le prove
   della ricerca; non inventare volumi. Il testo deve rispondere alla domanda,

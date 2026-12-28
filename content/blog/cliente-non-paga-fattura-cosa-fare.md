@@ -2,7 +2,7 @@
 title: "Cliente non paga la fattura: cosa fare, passo per passo"
 date: "2026-12-28"
 dateModified: "2026-12-28"
-excerpt: "Cliente che non paga: controlli, sollecito gentile con esempio, messa in mora, interessi e decreto ingiuntivo."
+excerpt: "Cliente che non paga: sollecito gentile, messa in mora, decreto ingiuntivo e quanto costa l'avvocato."
 intro: "La fattura è scaduta e sul conto non è arrivato niente? Ecco cosa fare, in ordine, senza litigare subito."
 image: "/blog/fattura-non-pagata-tipografia-cover.jpg"
 imageAlt: "Tipografo con grembiule che controlla il telefono accanto a una macchina da stampa e ai fogli appena stampati"
@@ -162,13 +162,47 @@ Il decreto va notificato, cioè consegnato ufficialmente al cliente, [entro 60 g
 
 Se il cliente non paga e non si oppone, si può arrivare al pignoramento. Vuol dire prendere soldi o beni con l'intervento della legge.
 
-Prima di partire, fai 3 domande all'avvocato:
+### Si può chiedere senza avvocato?
 
-1. Quanto costa la procedura?
-2. Quanto tempo serve di solito?
-3. Il cliente ha soldi o beni per pagare?
+Sì, ma solo per cifre piccole. Davanti al giudice di pace puoi fare da solo [fino a 1.100 euro](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1940-10-28;1443:1~art82).
 
-La terza risposta pesa molto. Se il cliente non ha nulla, anche un decreto corretto può non farti incassare.
+Sopra quella cifra serve un avvocato. Il giudice di pace può autorizzarti a procedere di persona, ma decide lui caso per caso.
+
+Marco chiede 3.000 euro, quindi va da un avvocato. Il promemoria e la messa in mora, invece, poteva scriverli da solo anche con cifre alte.
+
+### Quanto costa un avvocato per il decreto ingiuntivo?
+
+Per un credito fino a 5.200 euro il compenso di riferimento è di [473 euro](https://www.gazzettaufficiale.it/eli/gu/2022/10/08/236/sg/pdf). Con spese generali, cassa avvocati e IVA diventano circa 690 euro.
+
+Non è un prezzo fisso: tu e l'avvocato potete accordarvi su una cifra più alta o più bassa. Lui deve darti [un preventivo scritto](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2012-12-31;247~art13).
+
+Alla parcella si aggiungono le spese per il tribunale. Questa è la stima per il caso di Marco:
+
+| Voce | Importo indicativo |
+| --- | --- |
+| Avvocato, con spese e IVA | 690 € |
+| Contributo unificato, la tassa per avviare la pratica | 49 € |
+| Spese forfettarie dell'ufficio | 27 € |
+| Imposta di registro sul decreto | 200 € |
+| Totale | **circa 970 €** |
+
+Il contributo è [ridotto a metà per il decreto ingiuntivo](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2002-05-30;115~art13). L'imposta di registro arriva di solito più avanti, con un avviso dell'Agenzia delle Entrate.
+
+Se il giudice accoglie la richiesta, mette le spese a carico del cliente. La cifra che riconosce può essere diversa da quella concordata con il tuo avvocato.
+
+### Quanto tempo serve?
+
+Il giudice dovrebbe firmare il decreto entro 30 giorni dalla richiesta. Poi c'è la notifica e il cliente ha i suoi 40 giorni.
+
+Nel caso migliore passano quindi 2 o 3 mesi. Con uffici lenti o con un'opposizione, i tempi si allungano molto.
+
+### Conviene davvero?
+
+Dipende dalla cifra e dal cliente. Su 3.000 euro, spenderne circa 970 per provarci può avere senso, se poi il cliente paga.
+
+Il rischio è un cliente senza soldi né beni. In quel caso hai in mano un decreto corretto, ma i costi restano a te.
+
+Per questo chiedi all'avvocato di controllare la situazione del cliente prima di partire. Per cifre molto piccole, un accordo a rate può rendere di più.
 
 ## 6. Come evitare la prossima fattura non pagata
 
