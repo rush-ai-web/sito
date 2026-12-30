@@ -155,7 +155,7 @@ Il canone però è solo una parte. Chiedi un preventivo che comprenda anche l'ha
 
 Pochi fornitori pubblicano il listino, e chi lo fa mostra scaglioni molto distanti. Qromo espone 29 € al mese per il piano base, 49 € per quello intermedio e 99 € per quello completo, con pagamento annuale e IVA esclusa.
 
-Altri non mostrano cifre in pagina: il listino di Cassa in Cloud di TeamSystem va richiesto, e RistorantePRO scrive che un prezzo unico non esiste. Rush per la ristorazione parte da 300 € al mese con fatturazione annuale e minimo 12 mesi, oppure 350 € con fatturazione trimestrale, senza IVA da aggiungere. Moduli e integrazioni sono a preventivo.
+Altri non mostrano cifre in pagina: il listino di Cassa in Cloud di TeamSystem va richiesto, e RistorantePRO scrive che un prezzo unico non esiste. Rush per la ristorazione parte da 300 € al mese con fatturazione annuale e minimo 12 mesi, oppure 350 € con fatturazione trimestrale. Moduli e integrazioni sono a preventivo.
 
 Sono prezzi letti a dicembre 2026: ricontrollali prima di scegliere.
 
