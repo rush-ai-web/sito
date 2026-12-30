@@ -176,6 +176,9 @@ indicazione dell'utente prevale sulle linee guida generiche delle skill.
   `chiedilo al professionista` senza aver prima dato la risposta generale, con
   cifre verificate su fonti ufficiali e un esempio. Il rinvio resta per il caso
   specifico.
+- Prezzo di Rush: Rush è in regime forfettario, quindi scrivere `senza IVA da
+  aggiungere`, mai `IVA esclusa` o `+ IVA`. Se il regime cambia, aggiornare tutti
+  gli articoli.
 - Partire da query e dubbi cercati davvero dagli utenti, verificandoli con
   suggerimenti di ricerca, risultati e dati disponibili. Conservare le prove
   della ricerca; non inventare volumi. Il testo deve rispondere alla domanda,

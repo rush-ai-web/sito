@@ -149,7 +149,7 @@ Ecco i punti di partenza, letti a dicembre 2026:
 | **Fogli Google** | 0 € con un account personale |
 | **Excel con Microsoft 365** | Circa 11-12 € al mese a persona, con [piano annuale Business Standard](https://www.microsoft.com/it-it/microsoft-365/business/microsoft-365-business-standard), IVA esclusa |
 | **ERP** | Spesso un canone per utente, più avvio e formazione: chiedi il preventivo |
-| **Rush** | Da 300 € al mese, minimo 12 mesi |
+| **Rush** | Da 300 € al mese, minimo 12 mesi, senza IVA da aggiungere |
 
 Per 3 persone, Microsoft 365 costa circa 400 euro l'anno. Rush parte da 3.600 euro l'anno. Sono cose diverse, quindi guarda quanto tempo ti fanno risparmiare.
 
