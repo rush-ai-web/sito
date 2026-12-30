@@ -1,7 +1,7 @@
 ---
 title: "Alternative a Excel per la tua PMI: 3 opzioni a confronto"
 date: "2026-12-05"
-dateModified: "2026-12-28"
+dateModified: "2026-12-30"
 excerpt: "Excel, ERP o programmi collegati: scopri cosa cambia nel lavoro di ogni giorno e come scegliere."
 intro: "Excel funziona ancora per la tua attività? Vediamo 3 modi per gestire dati e operazioni quando i fogli iniziano a stare stretti."
 ctas:
@@ -148,7 +148,7 @@ Ecco i punti di partenza, letti a dicembre 2026:
 |---|---|
 | **Fogli Google** | 0 € con un account personale |
 | **Excel con Microsoft 365** | Circa 11-12 € al mese a persona, con [piano annuale Business Standard](https://www.microsoft.com/it-it/microsoft-365/business/microsoft-365-business-standard), IVA esclusa |
-| **ERP** | Licenze, avvio e formazione: chiedi il preventivo |
+| **ERP** | Spesso un canone per utente, più avvio e formazione: chiedi il preventivo |
 | **Rush** | Da 300 € al mese, minimo 12 mesi |
 
 Per 3 persone, Microsoft 365 costa circa 400 euro l'anno. Rush parte da 3.600 euro l'anno. Sono cose diverse, quindi guarda quanto tempo ti fanno risparmiare.

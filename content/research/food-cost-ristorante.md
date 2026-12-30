@@ -123,3 +123,7 @@ Use case: illustration-story. Asset: square editorial illustration for an Italia
 
 - Food cost medio circa 30%: risultato di ricerca, pagina non letta. https://www.gamberorosso.it/notizie/che-cose-il-food-cost-di-un-piatto-e-come-si-calcola
 - Prezzo = costo ingredienti / food cost voluto; IVA somministrazione 10%. Esempio inventato.
+
+## Verifica sulle pagine (30 dicembre 2026)
+
+- Gambero Rosso risponde 403 alle letture automatiche; la soglia del 30% e confermata solo da due risultati di ricerca.

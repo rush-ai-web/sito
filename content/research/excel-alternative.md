@@ -7,3 +7,7 @@
 - Fogli Google 0 euro con account personale: fatto generale, non riletto.
 - ERP: nessun prezzo pubblicato, pagina Odoo non letta.
 - Calcolo convenienza (5 ore, 20 euro, 48 settimane): numeri inventati.
+
+## Verifica sulle pagine (30 dicembre 2026)
+
+- odoo.com/it_IT/pricing letta: prezzi per utente mostrati in dollari canadesi, nessun prezzo in euro inserito.

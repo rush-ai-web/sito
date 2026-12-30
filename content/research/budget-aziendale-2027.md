@@ -50,3 +50,7 @@ l'articolo non la promette.
 - D.Lgs 14/2019 art. 3 (letto): misure e assetti per rilevare la crisi, debiti sostenibili nei 12 mesi. https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art3
 - Costo business plan 500-3.000 euro: solo risultato di ricerca da sito commerciale, pagina non letta. https://www.softwarebusinessplan.it/costo-business-plan/
 - Tempi (3 sessioni da 2 ore, 1 ora al mese): proposta nostra, non un dato misurato.
+
+## Verifica sulle pagine (30 dicembre 2026)
+
+- Pagina softwarebusinessplan.it letta: microimpresa 500-2.000, PMI 1.200-3.000 (altrove nella pagina 2.000-5.000). Testo corretto.

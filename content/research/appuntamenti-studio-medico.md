@@ -59,3 +59,10 @@ SDI: l'articolo cita solo fatture dei fornitori.
 - SMS a pacchetto 0,075-0,098 euro IVA esclusa: risultato di ricerca, pagina non letta. https://www.skebby.it/prezzi/pacchetti-invio-sms/
 - WhatsApp Business app gratuita: risultato di ricerca, pagina non letta. https://faq.whatsapp.com/641572844337957/?locale=it_IT
 - 1 minuto per messaggio manuale: ipotesi dichiarata nel testo.
+
+## Verifica sulle pagine (30 dicembre 2026)
+
+- Letto skebby.it: 0,098-0,075 euro a SMS, IVA esclusa.
+- Letto ambulatoriofacile.it/prezzi: 10 euro/mese a professionista annuale, 12 mensile, SMS 0,10.
+- Letto portalmed.it: da 29 euro/mese, SMS 0,03.
+- faq.whatsapp.com: la pagina si apre ma il testo non e leggibile in automatico; la gratuita viene dal risultato di ricerca.

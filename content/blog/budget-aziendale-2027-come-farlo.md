@@ -1,7 +1,7 @@
 ---
 title: "Budget aziendale 2027: come farlo, con un esempio"
 date: "2026-12-27"
-dateModified: "2026-12-28"
+dateModified: "2026-12-30"
 excerpt: "Come fare un budget aziendale 2027 in 5 passi semplici, con un esempio: vendite, costi e soldi in banca."
 intro: "Per fare il budget 2027 non serve la sfera di cristallo. Servono i numeri del 2026 e un po' di ordine."
 image: "/blog/budget-aziendale-laboratorio-cover.jpg"
@@ -209,7 +209,7 @@ Sì, il primo budget puoi farlo da solo. I numeri sono tuoi e li conosci meglio 
 
 Se lo fai tu, non paghi un consulente e con Fogli Google non paghi il programma. Ci metti il tuo tempo.
 
-Se lo affidi a qualcuno, non esiste una tariffa fissa. Il professionista deve darti [un preventivo scritto con tutte le voci](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2012-01-24;1~art9). Per avere un'idea, alcuni siti del settore indicano [da circa 500 a 3.000 euro per un business plan](https://www.softwarebusinessplan.it/costo-business-plan/) di una piccola impresa. È un documento più lungo del budget, e non è un listino ufficiale.
+Se lo affidi a qualcuno, non esiste una tariffa fissa. Il professionista deve darti [un preventivo scritto con tutte le voci](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2012-01-24;1~art9). Per avere un'idea, un sito del settore indica [da circa 500 a 2.000 euro per il business plan di una microimpresa](https://www.softwarebusinessplan.it/costo-business-plan/), e di più per aziende grandi o per le banche. È un documento più ampio del budget, e non è un listino ufficiale.
 
 ### Quanto tempo serve?
 
