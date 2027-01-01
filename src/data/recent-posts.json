@@ -1,5 +1,13 @@
 [
   {
+    "slug": "saldi-invernali-2027-regole-negozianti",
+    "title": "Saldi invernali 2027: le regole per chi ha un negozio",
+    "image": "/blog/saldi-invernali-vetrina-cover.jpg",
+    "imageAlt": "Negoziante che attacca un cartellino a un cappotto color cammello nella vetrina del suo negozio",
+    "date": "2027-01-01",
+    "readingMinutes": 9
+  },
+  {
     "slug": "cliente-non-paga-fattura-cosa-fare",
     "title": "Cliente non paga la fattura: cosa fare, passo per passo",
     "image": "/blog/fattura-non-pagata-tipografia-cover.jpg",
@@ -38,13 +46,5 @@
     "imageAlt": "Scaffali in legno di un negozio con maglioni piegati ordinatamente ed etichette di prezzo visibili",
     "date": "2026-12-13",
     "readingMinutes": 8
-  },
-  {
-    "slug": "food-cost-ristorante-conti-non-tornano",
-    "title": "Food cost ristorante: perché i conti non tornano?",
-    "image": "/blog/food-cost-ristorante-copertina-collage-v2.jpg",
-    "imageAlt": "Collage editoriale visto dall'alto con un piatto di pasta, ingredienti, scarti di preparazione e comande sul pass di cucina",
-    "date": "2026-12-10",
-    "readingMinutes": 9
   }
 ]

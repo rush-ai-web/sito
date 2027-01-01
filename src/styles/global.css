@@ -2253,6 +2253,23 @@ a.chip {
 }
 .reminder-mail__sheet mark { padding: 0 4px; border-radius: 4px; background: var(--accent-soft); color: inherit; }
 
+/* Calendario dei saldi: 3 colonne che stanno nello schermo del telefono */
+@media (max-width: 760px) {
+  .blog-article__body .sales-calendar table { min-width: 0; font-size: 13px; }
+  .blog-article__body .sales-calendar th,
+  .blog-article__body .sales-calendar td { padding: 8px 6px; hyphens: auto; }
+}
+/* Cartellino di saldo: superficie di carta, chiara in entrambi i temi */
+.price-tag__card {
+  display: grid; gap: 10px; max-width: 340px; margin: 16px auto;
+  padding: 20px 22px; border: 2px dashed var(--accent); border-radius: 14px;
+  background: #ffffff; color: #1c1c1c; line-height: 1.5;
+}
+.price-tag__card * { color: #1c1c1c; }
+.price-tag__name { font-weight: 700; }
+.price-tag__row { display: flex; justify-content: space-between; gap: 16px; font-variant-numeric: tabular-nums; }
+.price-tag__final { padding-top: 10px; border-top: 1px solid var(--accent); font-size: 20px; }
+
 .article-cta {
   position: relative;
   isolation: isolate;
