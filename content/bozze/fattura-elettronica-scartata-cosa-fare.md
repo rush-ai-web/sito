@@ -1,7 +1,7 @@
 ---
 title: "Fattura elettronica scartata: cosa fare in 4 passi"
-date: "2027-01-02"
-dateModified: "2027-01-02"
+date: "2027-01-05"
+dateModified: "2027-01-05"
 excerpt: "Fattura elettronica scartata: cosa fare, entro quando rimandarla, i codici di errore più comuni e quanto costa il ritardo."
 intro: "Lo SdI ti ha rimandato indietro una fattura? Hai 5 giorni per correggerla senza multe."
 image: "/blog/fattura-scartata-furgone-cover.jpg"
@@ -26,7 +26,7 @@ Si fa in 4 passi:
 3. Rimanda la fattura.
 4. Controlla che sia arrivata.
 
-Per seguirli usiamo un esempio inventato. Luca è un elettricista e martedì 12 gennaio 2027 sistema l'impianto di un bar. Lo stesso giorno manda la fattura numero 15: 500 euro più 110 di IVA. Mercoledì 13 trova un avviso di scarto.
+Per seguirli usiamo un esempio inventato. Luca è un elettricista e un martedì sistema l'impianto di un bar. Lo stesso giorno manda la fattura numero 15: 500 euro più 110 di IVA. Il mercoledì trova un avviso di scarto.
 
 ## 1. Leggi il motivo dello scarto
 
@@ -114,7 +114,7 @@ Se avevi già registrato la fattura in contabilità, la si sistema con una [corr
 
 ## 3. Rimanda la fattura entro 5 giorni
 
-Hai **5 giorni** da quando ricevi lo scarto. L'Agenzia consiglia di usare la stessa data e lo stesso numero. Per Luca lo scarto è di mercoledì 13 gennaio, quindi la scadenza è lunedì 18.
+Hai **5 giorni** da quando ricevi lo scarto. L'Agenzia consiglia di usare la stessa data e lo stesso numero. Per Luca lo scarto arriva di mercoledì, quindi la scadenza è il lunedì dopo.
 
 Lo SdI non la considera un doppione, perché la prima è stata scartata. Se però non usi il portale dell'Agenzia, cambia il nome del file. Verifica se il tuo programma lo fa da solo.
 
@@ -145,7 +145,7 @@ Queste cifre valgono per le fatture con IVA. Se la tua è senza IVA, la multa è
 
 Rimandare non basta: aspetta la nuova risposta dello SdI. Se arriva la **ricevuta di consegna**, la fattura è al cliente. Se arriva un altro scarto, ricomincia dal passo 1.
 
-Luca corregge tutto il 14 gennaio e rimanda la numero 15. Il giorno dopo vede "consegnata". A questo punto può segnarla tra le fatture da incassare.
+Luca corregge tutto il giovedì e rimanda la numero 15. Il giorno dopo vede "consegnata". A questo punto può segnarla tra le fatture da incassare.
 
 La consegna non vuol dire pagamento. Tieni d'occhio la scadenza e, se il cliente non paga, segui i [passi per recuperare la fattura](/blog/cliente-non-paga-fattura-cosa-fare).
 

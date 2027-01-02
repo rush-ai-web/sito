@@ -1,5 +1,7 @@
 # Note di ricerca: fattura elettronica scartata (bozza, non pubblicata)
 
+Uscita programmata: 5 gennaio 2027 alle 9:00, ora italiana.
+
 Bozza: `content/bozze/fattura-elettronica-scartata-cosa-fare.md`, foto in `content/bozze/immagini/`.
 
 ## Cosa cercano (autocomplete Google, 2 gennaio 2027, senza volumi)
